@@ -5,83 +5,86 @@ import { describe, expect, it } from "vitest";
 import {
   CONTENT_DESCRIPTION_MAX_LENGTH,
   CONTENT_TITLE_MAX_LENGTH,
-  EVENT_TEMPLATE_HERO_IMAGE_SRC,
   HORIZONTAL_IMAGE_RATIO_RANGE,
+  EVENT_TEMPLATE_HERO_IMAGE_SRC as TEMPLATE_HERO_IMAGE_SRC,
 } from "@/app/site-config/content.constants";
-import type { EventContent } from "@/app/site-config/types";
-import { EVENTS } from "./index";
+import type { EventContent as ContentType } from "@/app/site-config/types";
+import { EVENTS as CONTENT_BARREL } from "./index";
 
-const EVENT_DIR = import.meta.dirname;
-const PUBLIC_DIR = path.resolve(EVENT_DIR, "../../../public");
+const CONTENT_TYPE_NAME = "event";
+const CONTENT_DIR = import.meta.dirname;
+const PUBLIC_DIR = path.resolve(CONTENT_DIR, "../../../public");
 
-const eventFiles = await Promise.all(
-  readdirSync(EVENT_DIR)
-    .filter((name) => /^event__.*\.tsx?$/.test(name))
+const contentFiles = await Promise.all(
+  readdirSync(CONTENT_DIR)
+    .filter((name) => new RegExp(`^${CONTENT_TYPE_NAME}__.*\\.tsx?$`).test(name))
     .map(async (file) => ({
       file,
-      id: file.replace(/^event__/, "").replace(/\.tsx?$/, ""),
-      exports: Object.values((await import(`./${file}`)) as Record<string, EventContent>),
+      id: file.replace(new RegExp(`^${CONTENT_TYPE_NAME}__`), "").replace(/\.tsx?$/, ""),
+      exports: Object.values((await import(`./${file}`)) as Record<string, ContentType>),
     })),
 );
 
-describe("EVENTS barrel", () => {
+describe(`${CONTENT_TYPE_NAME} barrel`, () => {
   it.todo("should be typed as EventContent", () => {
-    // Compile-time assertion: EVENTS must remain typed as EventContent[]
-    const _eventsTypeCheck: EventContent[] = EVENTS;
+    // Compile-time assertion: CONTENT_BARREL must remain typed as ContentType[]
+    const _typeCheck: ContentType[] = CONTENT_BARREL;
   });
 
-  it.each(EVENTS)("$id corresponds to a file in the event directory", ({ id }) => {
-    expect(eventFiles.map((f) => f.id)).toContain(id);
+  it.each(CONTENT_BARREL)(`$id corresponds to a file in the ${CONTENT_TYPE_NAME} directory`, ({
+    id,
+  }) => {
+    expect(contentFiles.map((f) => f.id)).toContain(id);
   });
 });
 
-describe.each(eventFiles)("event content file: $file", ({ id, exports }) => {
+describe.each(contentFiles)(`${CONTENT_TYPE_NAME} content file: $file`, ({ id, exports }) => {
   it("exports exactly one variable", () => {
     expect(exports).toHaveLength(1);
   });
 
-  it("is included in the EVENTS barrel", () => {
-    expect(EVENTS).toContain(exports[0]);
+  it(`is included in the ${CONTENT_TYPE_NAME} barrel`, () => {
+    expect(CONTENT_BARREL).toContain(exports[0]);
   });
 
   it("has an id matching the filename-derived id", () => {
-    expect(exports[0].id).toBe(id);
+    expect(id).toBe(exports[0].id);
   });
 });
 
-describe.each(EVENTS)("event $id validation", (event) => {
+describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) => {
   it(`has a title no longer than ${CONTENT_TITLE_MAX_LENGTH} characters`, () => {
-    expect(event.title.length).toBeLessThanOrEqual(CONTENT_TITLE_MAX_LENGTH);
+    expect(content.title.length).toBeLessThanOrEqual(CONTENT_TITLE_MAX_LENGTH);
   });
 
-  it.skipIf(event.description === undefined)(
+  it.skipIf(content.description === undefined)(
     `has a description no longer than ${CONTENT_DESCRIPTION_MAX_LENGTH} characters`,
     () => {
-      expect(event.description?.length).toBeLessThanOrEqual(CONTENT_DESCRIPTION_MAX_LENGTH);
+      expect(content.description?.length).toBeLessThanOrEqual(CONTENT_DESCRIPTION_MAX_LENGTH);
     },
   );
 
   describe("horizontalImage", () => {
-    const isTemplate = event.horizontalImage.src === EVENT_TEMPLATE_HERO_IMAGE_SRC;
+    const isTemplate = content.horizontalImage.src === TEMPLATE_HERO_IMAGE_SRC;
     if (isTemplate) {
-      console.warn(`event '${event.id}' is still using the template hero image`);
+      console.warn(`${CONTENT_TYPE_NAME} '${content.id}' is still using the template hero image`);
     }
 
-    it("is located in /img/event/", () => {
-      expect(path.dirname(event.horizontalImage.src)).toBe("/img/event");
+    it(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
+      expect(path.dirname(content.horizontalImage.src)).toBe(`/img/${CONTENT_TYPE_NAME}`);
     });
 
-    it.skipIf(isTemplate)("has a filename prefixed with the event id", () => {
+    it.skipIf(isTemplate)(`has a filename prefixed with the ${CONTENT_TYPE_NAME} id`, () => {
       const filename = path.basename(
-        event.horizontalImage.src,
-        path.extname(event.horizontalImage.src),
+        content.horizontalImage.src,
+        path.extname(content.horizontalImage.src),
       );
-      expect(filename.startsWith(event.id)).toBe(true);
+      expect(filename.startsWith(content.id)).toBe(true);
     });
 
     it(`has a width-to-height ratio between ${HORIZONTAL_IMAGE_RATIO_RANGE.min} and ${HORIZONTAL_IMAGE_RATIO_RANGE.max}`, () => {
       const { width, height } = imageSize(
-        readFileSync(path.join(PUBLIC_DIR, event.horizontalImage.src)),
+        readFileSync(path.join(PUBLIC_DIR, content.horizontalImage.src)),
       );
       const ratio = width / height;
       expect(ratio).toBeGreaterThanOrEqual(HORIZONTAL_IMAGE_RATIO_RANGE.min);
