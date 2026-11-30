@@ -8,15 +8,15 @@ export const NEWS__DRIVING_HUMANITARIAN_INNOVATION_EARTH_SCIENCE: NewsContent = 
   description:
     "NASA Lifelines uses science, technology, and data to empower humanitarian response, building communities that unlock the power of Earth science to improve humanitarian outcomes around the world.",
   thumbnailImage: {
-    src: "/img/news/driving-humanitarian-innovation.webp",
+    src: "/img/news/driving-humanitarian-innovation-and-action-earth-science.webp",
     alt: "A brightly colored NASA Lifelines mural depicting a satellite, a city street and metro bus, a bird in flight, children pointing at a map of Washington, D.C., and a group of people working together under a satellite map",
   },
   horizontalImage: {
-    src: "/img/news/driving-humanitarian-innovation.webp",
+    src: "/img/news/driving-humanitarian-innovation-and-action-earth-science.webp",
     alt: "A brightly colored NASA Lifelines mural depicting a satellite, a city street and metro bus, a bird in flight, children pointing at a map of Washington, D.C., and a group of people working together under a satellite map",
   },
   verticalImage: {
-    src: "/img/news/driving-humanitarian-innovation.webp",
+    src: "/img/news/driving-humanitarian-innovation-and-action-earth-science.webp",
     alt: "A brightly colored NASA Lifelines mural depicting a satellite, a city street and metro bus, a bird in flight, children pointing at a map of Washington, D.C., and a group of people working together under a satellite map",
   },
   themes: [],
@@ -119,7 +119,7 @@ export const NEWS__DRIVING_HUMANITARIAN_INNOVATION_EARTH_SCIENCE: NewsContent = 
     },
     {
       type: "image",
-      src: "/img/news/driving-humanitarian-innovation.webp",
+      src: "/img/news/driving-humanitarian-innovation-and-action-earth-science.webp",
       alt: "The NASA Lifelines mural painted in vibrant colors, containing imagery of a satellite, a D.C. city street and a metro bus, a bird in flight, two children and a hand pointing at a map of Washington, D.C., a woman staring into the distance, and a group of refugees working together under a satellite map",
       caption:
         "A NASA Lifelines mural located at Washington Metropolitan Area Transit Authority headquarters in Washington, D.C. Credit: NASA / Jacob Reed",
