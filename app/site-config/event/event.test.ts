@@ -31,10 +31,13 @@ describe(`${CONTENT_TYPE_NAME} barrel`, () => {
     const _typeCheck: ContentType[] = CONTENT_BARREL;
   });
 
-  it.each(CONTENT_BARREL)(`$id corresponds to a file in the ${CONTENT_TYPE_NAME} directory`, ({
+  const contentIds = new Set(contentFiles.map((f) => f.id));
+  it.each(
+    CONTENT_BARREL,
+  )(`${CONTENT_TYPE_NAME} barrel file content ($id) exists in the ${CONTENT_TYPE_NAME} directory`, ({
     id,
   }) => {
-    expect(contentFiles.map((f) => f.id)).toContain(id);
+    expect(contentIds).toContain(id);
   });
 });
 
