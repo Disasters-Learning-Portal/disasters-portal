@@ -18,7 +18,6 @@ type ValidatedContent = {
   id: string;
   title: string;
   description?: string;
-  thumbnailImage: Image;
   horizontalImage: Image;
   verticalImage: Image;
 };
@@ -112,8 +111,8 @@ export async function describeContentSuite<T extends ValidatedContent>({
       });
     });
 
-    describe.each(["thumbnailImage", "verticalImage"] as const)("%s", (slot) => {
-      const { src } = content[slot];
+    describe("verticalImage", () => {
+      const { src } = content.verticalImage;
 
       it(`is located in /img/${contentType}/`, () => {
         expect(path.dirname(src)).toBe(`/img/${contentType}`);
