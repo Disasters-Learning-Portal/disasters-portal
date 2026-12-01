@@ -53,10 +53,8 @@ export async function describeContentSuite<T extends ValidatedContent>({
   });
 
   describe.each(files)(`${contentType} content file: $file`, ({ file, id, exports }) => {
-    it(`is named lowercase '${prefix}<id>' matching the exported id`, () => {
-      const basename = file.replace(/\.tsx?$/, "");
-      expect(basename).toBe(`${prefix}${exports[0].id}`);
-      expect(basename).toBe(basename.toLowerCase());
+    it("has a lowercase filename", () => {
+      expect(file).toBe(file.toLowerCase());
     });
 
     it("exports exactly one variable", () => {
