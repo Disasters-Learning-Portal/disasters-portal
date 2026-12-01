@@ -58,7 +58,10 @@ const FACETS: Record<keyof FacetSelection, FacetConfig> = {
     param: "event",
     title: "Event",
     options: EVENTS.map((event) => event.id),
-    getItemValues: (item) => item.events ?? [],
+    getItemValues: (item) => [
+      ...(item.contentType === "event" ? [item.id] : []),
+      ...(item.events ?? []),
+    ],
   },
   contentTypes: {
     param: "type",
