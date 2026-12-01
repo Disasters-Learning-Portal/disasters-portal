@@ -177,8 +177,8 @@ export type InternalCardContent = {
   verticalImage: Image;
   themes: Theme[];
   categories: Category[];
-  description?: string;
   events?: string[];
+  description?: string;
 };
 
 export type ExternalCardContent = InternalCardContent & { url: string };
