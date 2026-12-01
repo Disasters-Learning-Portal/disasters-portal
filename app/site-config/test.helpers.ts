@@ -11,9 +11,6 @@ import type { ContentType, Image } from "@/app/site-config/types";
 
 const PUBLIC_DIR = path.resolve(import.meta.dirname, "../../public");
 
-/** Files that live beside content files but are not content. */
-const NON_CONTENT_FILE = /^(index\.ts|.*\.(helpers|test)\.tsx?|toplevel-page__.*)$/;
-
 type ValidatedContent = {
   id: string;
   title: string;
@@ -41,7 +38,7 @@ export async function describeContentSuite<T extends ValidatedContent>({
   const prefix = `${contentType}__`;
   const files = await Promise.all(
     readdirSync(dir)
-      .filter((name) => /\.tsx?$/.test(name) && !NON_CONTENT_FILE.test(name))
+      .filter((name) => new RegExp(`^${prefix}.*\\.tsx?$`).test(name))
       .map(async (file) => ({
         file,
         id: file.replace(/\.tsx?$/, "").replace(new RegExp(`^${prefix}`), ""),
