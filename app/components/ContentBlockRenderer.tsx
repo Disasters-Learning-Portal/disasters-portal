@@ -192,6 +192,7 @@ export const ContentBlockRenderer = ({
               </SectionHeading>
             )
           }
+          maxCardsPerRow={isMultiColumnLayout ? 3 : 4}
           cards={cards}
         />
       );
