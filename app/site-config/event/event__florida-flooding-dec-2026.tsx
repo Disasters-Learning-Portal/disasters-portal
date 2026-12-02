@@ -10,7 +10,7 @@ export const EVENT__FLORIDA_FLOODING_DEC_2026: EventContent = {
   title: "Florida Flooding December 2026",
 
   description:
-    "Multiple rounds of heavy rain occurred along the Atlantic Coast of Florida during the first few weeks of November 2025, prompting NASA to support federal and state response partners to assess flooding and other impacts from the heavy rain in the region.",
+    "Multiple rounds of heavy rain occurred along the Atlantic Coast of Florida during the first few weeks of November 2026, prompting NASA to support federal and state response partners to assess flooding and other impacts from the heavy rain in the region.",
 
   dateUpdated: "2026-12-02",
 
