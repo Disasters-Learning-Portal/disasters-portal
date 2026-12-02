@@ -1,4 +1,3 @@
-
 import type { DataContent } from "@/app/site-config/types";
 
 export const DATA__SPORT_LIS_RSM: DataContent = {

@@ -1,4 +1,3 @@
-
 import type { DataContent } from "@/app/site-config/types";
 
 export const DATA__GOES_SEVERE_STORM_SIGNATURE_DETECTION: DataContent = {
@@ -28,14 +27,7 @@ export const DATA__GOES_SEVERE_STORM_SIGNATURE_DETECTION: DataContent = {
 
   themes: ["respond", "recover"],
 
-  categories: [
-    "flood",
-    "severe weather",
-    "tropical cyclone",
-    "hurricane",
-    "typhoon",
-    "cyclone",
-  ],
+  categories: ["flood", "severe weather", "tropical cyclone", "hurricane", "typhoon", "cyclone"],
 
   relatedContent: [],
 
