@@ -1,7 +1,7 @@
 import { CARTO_DARK_WITH_LABELS_BASEMAP_STYLE } from "@teamimpact/veda-ui-blocks";
 import { DATASTORY__TOOLS_YOU_CAN_USE_MAPPING_FLOOD_IMPACTS } from "@/app/site-config/datastory/datastory__tools-you-can-use-mapping-flood-impacts";
 import { withBasePath } from "@/app/site-config/env.helpers";
-import { DATA__FLORIDA_FLOODING_DEC_2026 } from "@/app/site-config/event/event__florida-flooding-dec-2026";
+import { EVENT__FLORIDA_FLOODING_DEC_2026 } from "@/app/site-config/event/event__florida-flooding-dec-2026";
 import { EVENT__HURRICANE_ISAIAS_OCT_2026 } from "@/app/site-config/event/event__hurricane-isaias-oct-2026";
 import { EVENT__TYPHOON_SINLAKU_APR_2026 } from "@/app/site-config/event/event__typhoon-sinlaku-apr-2026";
 import { EVENT__VENEZUELA_EQ_JUN_2026 } from "@/app/site-config/event/event__venezuela-earthquake-jun-2026";
@@ -66,7 +66,7 @@ export const RESPOND_STORIES: (NewsContent | StoryContent | EventContent)[] = [
 
 // TODO: these would be fetched based on content id
 export const RESPOND_EVENTS: EventContent[] = [
-  DATA__FLORIDA_FLOODING_DEC_2026,
+  EVENT__FLORIDA_FLOODING_DEC_2026,
   EVENT__HURRICANE_ISAIAS_OCT_2026,
   EVENT__VENEZUELA_EQ_JUN_2026,
   EVENT__TYPHOON_SINLAKU_APR_2026,
