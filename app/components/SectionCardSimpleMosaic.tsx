@@ -24,7 +24,7 @@ export const SectionCardSimpleMosaic = ({
   ...sectionProps
 }: SectionCardSimpleMosaicProps) => {
   const [
-    { verticalImage: v0, horizontalImage: _h0, ...rest0 },
+    { verticalImage: _v0, horizontalImage: h0, ...rest0 },
     { verticalImage: v1, horizontalImage: _h1, ...rest1 },
     { verticalImage: _v2, horizontalImage: h2, ...rest2 },
     { verticalImage: _v3, horizontalImage: h3, ...rest3 },
@@ -35,7 +35,7 @@ export const SectionCardSimpleMosaic = ({
       <div className="grid-row grid-gap-2 margin-bottom-neg-2">
         {/* Featured card: full-width → desktop: 2 of 4 cols */}
         <div className="grid-col-12 desktop:grid-col-6 margin-bottom-2 height-card-md">
-          <CardSimple {...rest0} image={v0} colorMode="dark" />
+          <CardSimple {...rest0} image={h0} colorMode="dark" />
         </div>
         {/* Regular card: full-width → tablet: half → desktop: 1 of 4 cols */}
         <div className="grid-col-12 tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2 height-card-md">
