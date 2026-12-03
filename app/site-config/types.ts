@@ -177,6 +177,7 @@ export type InternalCardContent = {
   verticalImage: Image;
   themes: Theme[];
   categories: Category[];
+  events?: string[];
   description?: string;
 };
 
