@@ -28,7 +28,6 @@ export const DATA__SPORT_LIS_RSM: DataContent = {
   themes: ["respond", "resilience", "prepare", "recover"],
 
   categories: [
-    "earthquake",
     "fire",
     "flood",
     "heat",
@@ -38,7 +37,6 @@ export const DATA__SPORT_LIS_RSM: DataContent = {
     "hurricane",
     "typhoon",
     "cyclone",
-    "volcano",
     "tsunami",
     "winter weather",
   ],
