@@ -157,7 +157,8 @@ export const makeCardFeaturedProps = (
 };
 
 /**
- * Project a content entry down to the card fields the Gallery needs.
+ * Project a content entry down to the card fields the Gallery needs
+ * including fields not rendered on the card, and instead used for filtering.
  * Gallery is a client component, so pages (server components) can only
  * pass it serializable props: Content extras like ContentBlock bodies
  * carry JSX and cannot cross the server -> client boundary.
@@ -174,6 +175,7 @@ export const makeGalleryCardContent = (content: Content): GalleryCardContent => 
     "horizontalImage",
     "themes",
     "categories",
+    "events",
   ]);
   return isInternalContent(content) ? base : { ...base, url: content.url };
 };
