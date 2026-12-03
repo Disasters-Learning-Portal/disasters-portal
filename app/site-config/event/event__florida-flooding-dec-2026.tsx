@@ -19,12 +19,7 @@ export const EVENT__FLORIDA_FLOODING_DEC_2026: EventContent = {
     alt: "Florida Flooding December 2026",
   },
 
-  horizontalImage: {
-    src: "/img/event/template-hero.webp",
-    alt: "Florida Flooding December 2026",
-  },
-
-  verticalImage: {
+  mastheadImage: {
     src: "/img/event/template-hero.webp",
     alt: "Florida Flooding December 2026",
   },

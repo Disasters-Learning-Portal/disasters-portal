@@ -23,8 +23,7 @@ import type {
 
 export const RESPOND_CONTENT: ThemeContent = {
   id: "respond",
-  horizontalImage: { alt: "", src: "/img/theme/respond-masthead.webp" },
-  verticalImage: { alt: "", src: "/img/theme/respond-masthead.webp" },
+  mastheadImage: { alt: "", src: "/img/theme/respond-masthead.webp" },
   subtitle: "Support real-time decisions with timely insights",
   theme: "respond",
   body: [
