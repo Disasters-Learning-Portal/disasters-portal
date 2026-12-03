@@ -35,8 +35,6 @@ Let's use this issue to coordinate work across teams, track handoffs, and monito
 | Horizontal Image caption    | `horizontalImage.alt`      | ---                                  |         |
 | Vertical Image URL          | `verticalImage.src`        | ---                                  |         |
 | Vertical Image caption      | `verticalImage.alt`        | ---                                  |         |
-| Masthead Image URL          | `mastheadImage.src`        | ---                                  |         |
-| Masthead Image caption      | `mastheadImage.alt`        | ---                                  |         |
 
 ### **Optional** (could be updated at a later date)
 
