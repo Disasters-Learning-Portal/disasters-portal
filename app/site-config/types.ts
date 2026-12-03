@@ -155,7 +155,7 @@ export type ContentBlock =
         id: string;
         title: string;
         description?: string;
-        thumbnailImage: { src: string; alt: string };
+        image: { src: string; alt: string };
         /** Rendered as a Tag above the title. */
         tag?: string;
       }[];
@@ -212,6 +212,7 @@ export type InternalCardContent = {
    * @label HAZARD
    */
   categories: Category[];
+  events?: string[];
   /**
    * Shown on cards, except for Event pages, where its shown on the masthead.
    * @maxLength 200
