@@ -24,7 +24,7 @@ Then, to convert an image, run:
 cwebp [options] input_file -o output_file.webp
 ```
 
-### General Recommedations
+### General Recommendations
 
 - Do not bake text, logos, or legends into photos: they get cropped and screen readers can't read them.
 - Don't reuse one tight crop for both the masthead and cards. Upload a large original and set a focal point instead.
