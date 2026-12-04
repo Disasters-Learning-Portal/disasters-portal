@@ -105,6 +105,9 @@ describe("matchesFacets", () => {
 
   it("requires a match in every selected facet", () => {
     expect(
+      matchesFacets(floodNews, { ...EMPTY_FACETS, themes: ["respond"], hazards: ["flood"] }),
+    ).toBe(true);
+    expect(
       matchesFacets(floodNews, { ...EMPTY_FACETS, themes: ["respond"], hazards: ["fire"] }),
     ).toBe(false);
   });
