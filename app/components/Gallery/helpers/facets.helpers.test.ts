@@ -44,12 +44,21 @@ describe("parseFacets", () => {
 
   it("drops unknown values", () => {
     const params = new URLSearchParams("theme=unknown&hazard=meteor&type=podcast");
-    expect(parseFacets(params)).toEqual(EMPTY_FACETS);
+    expect(parseFacets(params)).toStrictEqual({ themes: [], hazards: [], contentTypes: [] });
   });
 
   it("keeps known values next to unknown ones", () => {
     const params = new URLSearchParams("theme=prepare&theme=unknown");
     expect(parseFacets(params).themes).toEqual(["prepare"]);
+  });
+
+  it("ignores params that are not facets", () => {
+    const params = new URLSearchParams("q=flood&unknown=prepare&theme=prepare&page=2");
+    expect(parseFacets(params)).toStrictEqual({
+      themes: ["prepare"],
+      hazards: [],
+      contentTypes: [],
+    });
   });
 });
 
@@ -94,7 +103,11 @@ describe("collectAvailableFacets", () => {
   });
 
   it("returns empty facets for no items", () => {
-    expect(collectAvailableFacets([])).toEqual(EMPTY_FACETS);
+    expect(collectAvailableFacets([])).toStrictEqual({
+      themes: [],
+      hazards: [],
+      contentTypes: [],
+    });
   });
 });
 
