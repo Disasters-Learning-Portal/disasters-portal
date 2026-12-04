@@ -6,6 +6,7 @@ pre-commit:
     typecheck:
       run: pnpm typecheck
     docs-update:
+      glob: "app/site-config/types.ts"
       run: pnpm docs:specs
       stage_fixed: true
     actions-lock:
