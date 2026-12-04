@@ -33,8 +33,10 @@ describe("applyFilters", () => {
   });
 
   it("requires both the query and the facets to match", () => {
-    const filters = { query: "data", facets: { ...EMPTY_FACETS, hazards: ["flood" as const] } };
-    expect(applyFilters(items, filters)).toStrictEqual([]);
+    const fire = { ...EMPTY_FACETS, hazards: ["fire" as const] };
+    const flood = { ...EMPTY_FACETS, hazards: ["flood" as const] };
+    expect(applyFilters(items, { query: "data", facets: fire })).toStrictEqual([fireData]);
+    expect(applyFilters(items, { query: "data", facets: flood })).toStrictEqual([]);
   });
 });
 

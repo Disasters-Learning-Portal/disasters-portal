@@ -57,9 +57,9 @@ describe("parseFacets", () => {
   });
 
   it("ignores params that are not facets", () => {
-    const params = new URLSearchParams("q=flood&unknown=prepare&theme=prepare&page=2");
+    const params = new URLSearchParams("q=flood&unknown=prepare&theme=respond&page=2");
     expect(parseFacets(params)).toStrictEqual({
-      themes: ["prepare"],
+      themes: ["respond"],
       hazards: [],
       contentTypes: [],
     });
