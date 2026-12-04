@@ -74,24 +74,21 @@ function GalleryInner({ items }: GalleryProps) {
         onApply={setFacets}
       />
       <div className="grid-row grid-gap">
-        {/* remove subtitle and events from rendering on card but keep it available to search */}
-        {/* TODO - disasters-portal#704 - remove horizontalImage and verticalImage temporarily from rendering on card */}
-        {pageItems.map(
-          ({ subtitle, description, events, horizontalImage, verticalImage, ...item }) => {
-            const { id, ...cardProps } = makeCardDetailedProps({
-              ...item,
-              description: subtitle ?? description,
-            });
-            return (
-              <div
-                key={id}
-                className="display-flex grid-col-12 tablet:grid-col-6 desktop:grid-col-4 margin-y-1 desktop:margin-y-2"
-              >
-                <CardDetailed {...cardProps} />
-              </div>
-            );
-          },
-        )}
+        {/* remove subtitle from rendering on card but keep it available to search */}
+        {pageItems.map(({ subtitle, description, ...item }) => {
+          const { id, ...cardProps } = makeCardDetailedProps({
+            ...item,
+            description: subtitle ?? description,
+          });
+          return (
+            <div
+              key={id}
+              className="display-flex grid-col-12 tablet:grid-col-6 desktop:grid-col-4 margin-y-1 desktop:margin-y-2"
+            >
+              <CardDetailed {...cardProps} />
+            </div>
+          );
+        })}
       </div>
       {totalPages > 1 && (
         <Pagination
