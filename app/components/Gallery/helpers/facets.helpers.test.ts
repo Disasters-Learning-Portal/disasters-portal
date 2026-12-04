@@ -60,6 +60,16 @@ describe("parseFacets", () => {
       contentTypes: [],
     });
   });
+
+  it("drops values that differ in letter case", () => {
+    const params = new URLSearchParams("theme=Prepare&hazard=FLOOD&type=News");
+    expect(parseFacets(params)).toStrictEqual({ themes: [], hazards: [], contentTypes: [] });
+  });
+
+  it("ignores param names that differ in letter case", () => {
+    const params = new URLSearchParams("Theme=prepare&HAZARD=flood&Type=news");
+    expect(parseFacets(params)).toStrictEqual({ themes: [], hazards: [], contentTypes: [] });
+  });
 });
 
 describe("setFacetParams", () => {
