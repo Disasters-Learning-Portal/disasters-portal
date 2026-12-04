@@ -204,7 +204,6 @@ export type InternalCardContent = {
    * @deprecated
    */
   subtitle?: string;
-  thumbnailImage: Image;
   horizontalImage: Image;
   verticalImage: Image;
   themes: Theme[];
