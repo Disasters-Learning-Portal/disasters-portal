@@ -330,7 +330,13 @@ export type ThemeContent = {
   body: ContentBlock[];
 };
 
-type Image = {
+/**
+ * Utility Types
+ */
+
+export type IterableItemWithId<T> = T & { id: string };
+
+export type Image = {
   /**
    * Follow the guidelines in [images.md](images.md)
    */
