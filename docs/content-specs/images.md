@@ -1,10 +1,28 @@
 ## Images
 
-| Image slot                   | Used on page types     | Recommended upload (px) | Max size | Crop rule                                                                      | Alt text    |
-| ---------------------------- | ---------------------- | ----------------------- | -------- | ------------------------------------------------------------------------------ | ----------- |
-| Masthead (Wide / Horizontal) | Story, Event, Training | 3840 × 1600             | 250 KB   | Scale to fill, crop around focal point.                                        | Informative |
-| Thumbnail (Tall / Vertical)  | Story, Event, Training | 1600 × 1067             | 100 KB   | Used if set; otherwise crops the masthead image around the center focal point. | Informative |
-| Person photo                 | About (team)           | 800 × 800               | 60 KB    | Center crop to square.                                                         | Name only   |
+Images are used across different components across the site:
+
+| Image slot             | Used on page types     | Alt text    |
+| ---------------------- | ---------------------- | ----------- |
+| Horizontal (Landscape) | Story, Event, Training | Informative |
+| Vertical (Portrait)    | Story, Event, Training | Informative |
+| Person photo           | About (team)           | Name only   |
+
+### Formatting
+
+Images need to be encoded as [WebP](https://en.wikipedia.org/wiki/WebP) files. This can be done via command line on MacOS, by using the webp package.
+
+Before using [the webp package](https://developers.google.com/speed/webp/docs/cwebp), install it via Homebrew:
+
+```sh
+brew install webp
+```
+
+Then, to convert an image, run:
+
+```sh
+cwebp [options] input_file -o output_file.webp
+```
 
 ### General Recommedations
 
