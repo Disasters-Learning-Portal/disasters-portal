@@ -272,12 +272,12 @@ export type EventContent = Omit<InternalCardContent, "contentType"> &
     /** Adds the `active` tag to the event's card, except in the gallery. */
     isLatest?: boolean;
     /**
-     * Activation Date: when NASA Disasters began responding to the Disaster.
+     * Activation Start Date: when NASA Disasters began responding to the Disaster.
      * @label START DATE
      */
     startDate: DateString;
     /**
-     * End Activation Date: when NASA Disasters stops responding to the Disaster.
+     * Activation End Date: when NASA Disasters stops responding to the Disaster.
      * @label END DATE
      */
     activationEndDate?: DateString;

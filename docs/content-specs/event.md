@@ -18,8 +18,8 @@
 | `dateUpdated` | Updated | Yes | Date (YYYY-MM-DD) |  | Last time this content changed. (Update on every edit.) Shown only on the masthead. |
 | `contentType` |  | Auto | "event" |  |  |
 | `isLatest` |  | No | boolean |  | Adds the `active` tag to the event's card, except in the gallery. |
-| `startDate` | START DATE | Yes | Date (YYYY-MM-DD) |  | Activation Date: when NASA Disasters began responding to the Disaster. |
-| `activationEndDate` | END DATE | No | Date (YYYY-MM-DD) |  | End Activation Date: when NASA Disasters stops responding to the Disaster. |
+| `startDate` | START DATE | Yes | Date (YYYY-MM-DD) |  | Activation Start Date: when NASA Disasters began responding to the Disaster. |
+| `activationEndDate` | END DATE | No | Date (YYYY-MM-DD) |  | Activation End Date: when NASA Disasters stops responding to the Disaster. |
 | `region` | REGION | Yes | string |  | Locations impacted. Comma-delimited list. Shown in the sidebar. |
 | `linkDHSFEMA` | What DHS and FEMA are doing | No | Link (label and href) |  | Shown in the event overview. |
 | `linkUSGovernment` | What the U.S. government is doing | No | Link (label and href) |  | Shown in the event overview. |
