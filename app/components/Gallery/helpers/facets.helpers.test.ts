@@ -35,7 +35,7 @@ describe("getFacetLabel", () => {
 describe("parseFacets", () => {
   it("reads repeated params into each facet", () => {
     const params = new URLSearchParams("theme=prepare&theme=respond&hazard=flood&type=news");
-    expect(parseFacets(params)).toEqual({
+    expect(parseFacets(params)).toStrictEqual({
       themes: ["prepare", "respond"],
       hazards: ["flood"],
       contentTypes: ["news"],
@@ -49,7 +49,11 @@ describe("parseFacets", () => {
 
   it("keeps known values next to unknown ones", () => {
     const params = new URLSearchParams("theme=prepare&theme=unknown");
-    expect(parseFacets(params).themes).toEqual(["prepare"]);
+    expect(parseFacets(params)).toStrictEqual({
+      themes: ["prepare"],
+      hazards: [],
+      contentTypes: [],
+    });
   });
 
   it("ignores params that are not facets", () => {
@@ -120,7 +124,7 @@ describe("matchesFacets", () => {
 
 describe("collectAvailableFacets", () => {
   it("lists the values present in the items, in registry order", () => {
-    expect(collectAvailableFacets([floodNews, fireData])).toEqual({
+    expect(collectAvailableFacets([floodNews, fireData])).toStrictEqual({
       themes: ["prepare", "respond", "recover"],
       hazards: ["fire", "flood"],
       contentTypes: ["data", "news"],
@@ -138,18 +142,26 @@ describe("collectAvailableFacets", () => {
 
 describe("toggleFacetValue", () => {
   it("adds a value that is not selected", () => {
-    expect(toggleFacetValue(EMPTY_FACETS, "hazards", "fire").hazards).toEqual(["fire"]);
+    expect(toggleFacetValue(EMPTY_FACETS, "hazards", "fire")).toStrictEqual({
+      themes: [],
+      hazards: ["fire"],
+      contentTypes: [],
+    });
   });
 
   it("removes a value that is selected", () => {
     const facets = { ...EMPTY_FACETS, hazards: ["fire" as const, "flood" as const] };
-    expect(toggleFacetValue(facets, "hazards", "fire").hazards).toEqual(["flood"]);
+    expect(toggleFacetValue(facets, "hazards", "fire")).toStrictEqual({
+      themes: [],
+      hazards: ["flood"],
+      contentTypes: [],
+    });
   });
 
   it("does not change the selection it is given", () => {
     const facets = { ...EMPTY_FACETS, hazards: ["fire" as const] };
     toggleFacetValue(facets, "hazards", "flood");
-    expect(facets.hazards).toEqual(["fire"]);
+    expect(facets).toStrictEqual({ themes: [], hazards: ["fire"], contentTypes: [] });
   });
 });
 
@@ -157,7 +169,7 @@ describe("listSelectedFacetValues", () => {
   it("flattens selected values in registry order", () => {
     expect(
       listSelectedFacetValues({ contentTypes: ["news"], hazards: ["fire"], themes: ["respond"] }),
-    ).toEqual([
+    ).toStrictEqual([
       { key: "themes", value: "respond" },
       { key: "hazards", value: "fire" },
       { key: "contentTypes", value: "news" },
@@ -165,7 +177,7 @@ describe("listSelectedFacetValues", () => {
   });
 
   it("returns an empty list when nothing is selected", () => {
-    expect(listSelectedFacetValues(EMPTY_FACETS)).toEqual([]);
+    expect(listSelectedFacetValues(EMPTY_FACETS)).toStrictEqual([]);
   });
 });
 
@@ -177,7 +189,7 @@ describe("listFacetOptions", () => {
       contentTypes: [],
     };
     const selection = { ...EMPTY_FACETS, themes: ["respond" as const] };
-    expect(listFacetOptions(selection, available)).toEqual([
+    expect(listFacetOptions(selection, available)).toStrictEqual([
       {
         key: "themes",
         param: "theme",
@@ -192,8 +204,13 @@ describe("listFacetOptions", () => {
 
   it("keeps a selected value that is no longer available", () => {
     const selection = { ...EMPTY_FACETS, hazards: ["fire" as const] };
-    expect(listFacetOptions(selection, EMPTY_FACETS)[0].options).toEqual([
-      { value: "fire", selected: true },
+    expect(listFacetOptions(selection, EMPTY_FACETS)).toStrictEqual([
+      {
+        key: "hazards",
+        param: "hazard",
+        title: "Hazard",
+        options: [{ value: "fire", selected: true }],
+      },
     ]);
   });
 
@@ -203,15 +220,28 @@ describe("listFacetOptions", () => {
       hazards: ["fire" as const],
       contentTypes: ["news" as const],
     };
-    expect(listFacetOptions(EMPTY_FACETS, available).map((group) => group.key)).toEqual([
-      "hazards",
+    expect(listFacetOptions(EMPTY_FACETS, available)).toStrictEqual([
+      {
+        key: "hazards",
+        param: "hazard",
+        title: "Hazard",
+        options: [{ value: "fire", selected: false }],
+      },
     ]);
   });
 
   it("shows the content type facet when two or more types are available", () => {
     const available = { ...EMPTY_FACETS, contentTypes: ["data" as const, "news" as const] };
-    expect(listFacetOptions(EMPTY_FACETS, available).map((group) => group.key)).toEqual([
-      "contentTypes",
+    expect(listFacetOptions(EMPTY_FACETS, available)).toStrictEqual([
+      {
+        key: "contentTypes",
+        param: "type",
+        title: "Content Type",
+        options: [
+          { value: "data", selected: false },
+          { value: "news", selected: false },
+        ],
+      },
     ]);
   });
 });
