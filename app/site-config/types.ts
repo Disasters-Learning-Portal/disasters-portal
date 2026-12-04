@@ -195,8 +195,8 @@ export type InternalCardContent = {
   /**
    * Shown on the masthead and on every card, so it must fit the narrowest card or expect it to be truncated.
    * @label Title
-   * @maxLength 100
-   * @recommendedLength 75
+   * @maxLength 60
+   * @recommendedLength 35
    */
   title: string;
   /**
@@ -214,8 +214,7 @@ export type InternalCardContent = {
   events?: string[];
   /**
    * Shown on cards, except for Event pages, where it's shown on the masthead.
-   * @maxLength 200
-   * @recommendedLength 150
+   * @maxLength 160
    */
   description?: string;
 };
@@ -298,7 +297,7 @@ export type EventContent = Omit<InternalCardContent, "contentType"> &
     linkUSGovernment?: { label: string; href: string };
     /**
      * Provided by the Disasters team as part of an Event Activation.
-     * Example [EGIS Data Gallery Page URL](https://gis.earthdata.nasa.gov/portal/home/group.html?id=15f22eae89184fb38eaa2118b957bfe9)
+     * Example: [EGIS Data Gallery Page URL](https://gis.earthdata.nasa.gov/portal/home/group.html?id=15f22eae89184fb38eaa2118b957bfe9)
      */
     egisDataGalleryUrl?: string;
     body?: ContentBlock[]; // TODO: require body

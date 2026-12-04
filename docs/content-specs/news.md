@@ -5,7 +5,7 @@
 | Field | Label | Required | Type | Length | Notes |
 |---|---|---|---|---|---|
 | `id` | URL slug | Yes | string |  | Lowercase words separated by hyphens; usually a shortened title. |
-| `title` | Title | Yes | string | max 100, aim for 75 | Shown on the masthead and on every card, so it must fit the narrowest card or expect it to be truncated. |
+| `title` | Title | Yes | string | max 60, aim for 35 | Shown on the masthead and on every card, so it must fit the narrowest card or expect it to be truncated. |
 | `subtitle` |  | No | string |  | **Deprecated.** |
 | `horizontalImage.src` |  | Yes | string |  | Follow the guidelines in [images.md](images.md) |
 | `horizontalImage.alt` |  | Yes | string |  |  |
@@ -14,7 +14,7 @@
 | `themes` |  | Yes | One or more of the allowed values |  | Values: `prepare`, `respond`, `recover`, `resilience` |
 | `categories` | HAZARD | Yes | One or more of the allowed values |  | Values: `cyclone`, `earthquake`, `fire`, `flood`, `heat`, `hurricane`, `landslide`, `severe weather`, `tropical cyclone`, `tsunami`, `typhoon`, `volcano`, `winter weather` |
 | `events` |  | No | string[] |  |  |
-| `description` |  | No | string | max 200, aim for 150 | Shown on cards, except for Event pages, where it's shown on the masthead. |
+| `description` |  | No | string | max 160 | Shown on cards, except for Event pages, where it's shown on the masthead. |
 | `datePublished` | Published | Yes | Date (YYYY-MM-DD) |  | When this content went live. (This date will not change.) Shown only on the masthead. |
 | `contentType` |  | Auto | "news" |  |  |
 | `body` |  | No | Content blocks |  |  |
