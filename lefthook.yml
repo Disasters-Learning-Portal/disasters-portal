@@ -5,6 +5,8 @@ pre-commit:
       run: pnpm lint:staged {staged_files}
     typecheck:
       run: pnpm typecheck
+    docs-update:
+      run: pnpm docs:specs
     actions-lock:
       glob: ".github/workflows/*.{yml,yaml,lock}"
       run: gh actions-lock --verify-local
