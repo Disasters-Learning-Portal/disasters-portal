@@ -1,4 +1,7 @@
+import { createElement } from "react";
 import { describe, expect, it } from "vitest";
+import { AppImage } from "@/app/components/AppImage";
+import { AppLink } from "@/app/components/AppLink";
 import type { EventContent } from "@/app/site-config/types";
 import {
   transformEventToCardSimpleProps,
@@ -7,14 +10,15 @@ import {
   transformEventToSectionOverviewProps,
 } from "./event.helpers";
 
-const event: EventContent = {
+const horizontalImage = { src: "/horizontal.jpg", alt: "Horizontal" };
+const verticalImage = { src: "/vertical.jpg", alt: "Vertical" };
+
+const requiredOnlyEvent: EventContent = {
   id: "texas-floods",
   contentType: "event",
   title: "Texas Floods",
-  description: "Flooding in central Texas",
-  thumbnailImage: { src: "/thumb.jpg", alt: "Thumbnail" },
-  horizontalImage: { src: "/horizontal.jpg", alt: "Horizontal" },
-  verticalImage: { src: "/vertical.jpg", alt: "Vertical" },
+  horizontalImage,
+  verticalImage,
   themes: ["respond"],
   categories: ["flood"],
   dateUpdated: "2025-07-10",
@@ -22,37 +26,91 @@ const event: EventContent = {
   region: "Texas, USA",
 };
 
+const linkUSGovernment = { label: "Government response", href: "https://usa.gov" };
+const linkDHSFEMA = { label: "FEMA response", href: "https://fema.gov" };
+
+const fullEvent: EventContent = {
+  ...requiredOnlyEvent,
+  subtitle: "Subtitle",
+  description: "Flooding in central Texas",
+  isLatest: false,
+  linkUSGovernment,
+  linkDHSFEMA,
+  body: [{ type: "note", text: "Body" }],
+  relatedContent: ["related-story"],
+};
+
 describe("transformEventToCardSimpleProps", () => {
-  it("links to the event page and tags it with its content type", () => {
-    const props = transformEventToCardSimpleProps(event);
-    expect(props.href).toBe("/news-events-stories/texas-floods");
-    expect(props.title).toBe("Texas Floods");
-    expect(props.tag).toMatchObject({ label: "Event" });
+  const cardImageProps = { fill: true, sizes: "(max-width: 1400px) 100vw, 1400px" };
+  const cardProps = {
+    id: "texas-floods",
+    title: "Texas Floods",
+    horizontalImage: createElement(AppImage, { ...horizontalImage, ...cardImageProps }),
+    verticalImage: createElement(AppImage, { ...verticalImage, ...cardImageProps }),
+    colorMode: "dark",
+    tag: { label: "Event", variant: "text" },
+    href: "/news-events-stories/texas-floods",
+    isExternal: false,
+    as: AppLink,
+    description: undefined,
+  };
+
+  it("returns only the card props and drops the rest of the event", () => {
+    expect(transformEventToCardSimpleProps(fullEvent)).toStrictEqual(cardProps);
+  });
+
+  it("returns the same card props when the optional fields are left out", () => {
+    expect(transformEventToCardSimpleProps(requiredOnlyEvent)).toStrictEqual(cardProps);
   });
 
   it("tags the latest event as active", () => {
-    const props = transformEventToCardSimpleProps({ ...event, isLatest: true });
-    expect(props.tag).toMatchObject({ label: "Active" });
+    expect(transformEventToCardSimpleProps({ ...fullEvent, isLatest: true })).toStrictEqual({
+      ...cardProps,
+      tag: { label: "Active", variant: "text" },
+    });
   });
 });
 
 describe("transformEventToPageMastHeadProps", () => {
-  it("uses the title, the updated date and the description when there is no subtitle", () => {
-    const props = transformEventToPageMastHeadProps(event);
-    expect(props.title).toBe("Texas Floods");
-    expect(props.description).toBe("Flooding in central Texas");
-    expect(props.tag).toMatchObject({ label: "Updated: July 10, 2025" });
+  const mastHeadProps = {
+    className: "blocks-card--contentpage",
+    image: createElement(AppImage, {
+      ...horizontalImage,
+      sizes: "100vw",
+      fill: true,
+      preload: true,
+    }),
+    tag: { label: "Updated: July 10, 2025", variant: "text" },
+    title: "Texas Floods",
+    description: undefined,
+    callToAction: undefined,
+    colorMode: "dark",
+    isMastHead: true,
+  };
+
+  it("returns only the masthead props, with the subtitle as the description", () => {
+    expect(transformEventToPageMastHeadProps(fullEvent)).toStrictEqual({
+      ...mastHeadProps,
+      description: "Subtitle",
+    });
   });
 
-  it("prefers the subtitle over the description", () => {
-    const props = transformEventToPageMastHeadProps({ ...event, subtitle: "Subtitle" });
-    expect(props.description).toBe("Subtitle");
+  it("falls back to the description when there is no subtitle", () => {
+    const event = { ...requiredOnlyEvent, description: "Flooding in central Texas" };
+    expect(transformEventToPageMastHeadProps(event)).toStrictEqual({
+      ...mastHeadProps,
+      description: "Flooding in central Texas",
+    });
+  });
+
+  it("has no description when the subtitle and the description are left out", () => {
+    expect(transformEventToPageMastHeadProps(requiredOnlyEvent)).toStrictEqual(mastHeadProps);
   });
 });
 
 describe("transformEventToPageSidebarDetails", () => {
   it("lists the region and the formatted start date", () => {
-    expect(transformEventToPageSidebarDetails(event)).toEqual([
+    expect(transformEventToPageSidebarDetails(fullEvent)).toStrictEqual([
       { label: "Region", content: "Texas, USA" },
       { label: "Start Date", content: "July 4, 2025" },
     ]);
@@ -60,35 +118,44 @@ describe("transformEventToPageSidebarDetails", () => {
 });
 
 describe("transformEventToSectionOverviewProps", () => {
-  it("returns no items when the event has no links", () => {
-    expect(transformEventToSectionOverviewProps(event)).toEqual({ items: [] });
-  });
+  const usGovernmentItem = {
+    label: "What the U.S. government is doing",
+    link: {
+      className: "text-bold",
+      isExternal: true,
+      href: "https://usa.gov",
+      label: "Government response",
+    },
+  };
+  const dhsFemaItem = {
+    label: "What DHS and FEMA are doing",
+    link: {
+      className: "text-bold",
+      isExternal: true,
+      href: "https://fema.gov",
+      label: "FEMA response",
+    },
+  };
 
   it("lists the U.S. government link before the DHS/FEMA link", () => {
-    const props = transformEventToSectionOverviewProps({
-      ...event,
-      linkDHSFEMA: { label: "FEMA response", href: "https://fema.gov" },
-      linkUSGovernment: { label: "Government response", href: "https://usa.gov" },
+    expect(transformEventToSectionOverviewProps(fullEvent)).toStrictEqual({
+      items: [usGovernmentItem, dhsFemaItem],
     });
-    expect(props.items).toEqual([
-      {
-        label: "What the U.S. government is doing",
-        link: {
-          className: "text-bold",
-          isExternal: true,
-          href: "https://usa.gov",
-          label: "Government response",
-        },
-      },
-      {
-        label: "What DHS and FEMA are doing",
-        link: {
-          className: "text-bold",
-          isExternal: true,
-          href: "https://fema.gov",
-          label: "FEMA response",
-        },
-      },
-    ]);
+  });
+
+  it("lists only the U.S. government link when the DHS/FEMA link is undefined", () => {
+    const event = { ...requiredOnlyEvent, linkUSGovernment };
+    expect(transformEventToSectionOverviewProps(event)).toStrictEqual({
+      items: [usGovernmentItem],
+    });
+  });
+
+  it("lists only the DHS/FEMA link when the U.S. government link is undefined", () => {
+    const event = { ...requiredOnlyEvent, linkDHSFEMA };
+    expect(transformEventToSectionOverviewProps(event)).toStrictEqual({ items: [dhsFemaItem] });
+  });
+
+  it("returns no items when both links are undefined", () => {
+    expect(transformEventToSectionOverviewProps(requiredOnlyEvent)).toStrictEqual({ items: [] });
   });
 });
