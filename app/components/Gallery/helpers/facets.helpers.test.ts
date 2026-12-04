@@ -78,6 +78,18 @@ describe("setFacetParams", () => {
     setFacetParams(params, { ...EMPTY_FACETS, themes: ["respond"], hazards: ["fire"] });
     expect(params.toString()).toBe("q=flood&theme=respond&hazard=fire");
   });
+
+  it("leaves params that are not facets untouched", () => {
+    const params = new URLSearchParams("q=flood&unknown=prepare&theme=prepare&page=2");
+    setFacetParams(params, { ...EMPTY_FACETS, themes: ["respond"], hazards: ["fire"] });
+    expect(params.toString()).toBe("q=flood&unknown=prepare&page=2&theme=respond&hazard=fire");
+  });
+
+  it("removes the facet params when nothing is selected", () => {
+    const params = new URLSearchParams("q=flood&theme=prepare&hazard=fire&type=news");
+    setFacetParams(params, EMPTY_FACETS);
+    expect(params.toString()).toBe("q=flood");
+  });
 });
 
 describe("matchesFacets", () => {
