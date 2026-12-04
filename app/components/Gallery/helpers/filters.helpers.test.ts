@@ -19,18 +19,22 @@ const items = [floodNews, fireData];
 
 describe("applyFilters", () => {
   it("returns every item when no filter is set", () => {
-    expect(applyFilters(items, { query: "", facets: EMPTY_FACETS })).toEqual(items);
+    expect(applyFilters(items, { query: "", facets: EMPTY_FACETS })).toStrictEqual(items);
   });
 
   it("matches the query case-insensitively in title, subtitle or description", () => {
-    expect(applyFilters(items, { query: "news", facets: EMPTY_FACETS })).toEqual([floodNews]);
-    expect(applyFilters(items, { query: "RIVERS", facets: EMPTY_FACETS })).toEqual([floodNews]);
-    expect(applyFilters(items, { query: "burn scar", facets: EMPTY_FACETS })).toEqual([fireData]);
+    expect(applyFilters(items, { query: "news", facets: EMPTY_FACETS })).toStrictEqual([floodNews]);
+    expect(applyFilters(items, { query: "RIVERS", facets: EMPTY_FACETS })).toStrictEqual([
+      floodNews,
+    ]);
+    expect(applyFilters(items, { query: "burn scar", facets: EMPTY_FACETS })).toStrictEqual([
+      fireData,
+    ]);
   });
 
   it("requires both the query and the facets to match", () => {
     const filters = { query: "data", facets: { ...EMPTY_FACETS, hazards: ["flood" as const] } };
-    expect(applyFilters(items, filters)).toEqual([]);
+    expect(applyFilters(items, filters)).toStrictEqual([]);
   });
 });
 
@@ -41,31 +45,33 @@ describe("buildAppliedFilters", () => {
   };
 
   it("lists the query pill first, then facet pills", () => {
-    const pills = buildAppliedFilters(filters, () => {});
-    expect(pills.map(({ id, value }) => ({ id, value }))).toEqual([
-      { id: "query", value: "Text: “flood”" },
-      { id: "themes-respond", value: "respond" },
-      { id: "themes-recover", value: "recover" },
-      { id: "hazards-fire", value: "fire" },
+    expect(buildAppliedFilters(filters, () => {})).toStrictEqual([
+      { id: "query", value: "Text: “flood”", remove: expect.any(Function) },
+      { id: "themes-respond", value: "respond", remove: expect.any(Function) },
+      { id: "themes-recover", value: "recover", remove: expect.any(Function) },
+      { id: "hazards-fire", value: "fire", remove: expect.any(Function) },
     ]);
   });
 
   it("returns no pills when no filter is set", () => {
-    expect(buildAppliedFilters({ query: "", facets: EMPTY_FACETS }, () => {})).toEqual([]);
+    expect(buildAppliedFilters({ query: "", facets: EMPTY_FACETS }, () => {})).toStrictEqual([]);
   });
 
   it("removing the query pill clears only the query", () => {
     const setFilters = vi.fn();
     buildAppliedFilters(filters, setFilters)[0].remove();
-    expect(setFilters).toHaveBeenCalledWith({ ...filters, query: "" });
+    expect(setFilters).toHaveBeenCalledExactlyOnceWith({
+      query: "",
+      facets: { themes: ["respond", "recover"], hazards: ["fire"], contentTypes: [] },
+    });
   });
 
   it("removing a facet pill deselects only that value", () => {
     const setFilters = vi.fn();
     buildAppliedFilters(filters, setFilters)[1].remove();
-    expect(setFilters).toHaveBeenCalledWith({
-      ...filters,
-      facets: { ...filters.facets, themes: ["recover"] },
+    expect(setFilters).toHaveBeenCalledExactlyOnceWith({
+      query: "flood",
+      facets: { themes: ["recover"], hazards: ["fire"], contentTypes: [] },
     });
   });
 });
