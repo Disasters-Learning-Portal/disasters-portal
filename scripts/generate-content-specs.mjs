@@ -16,7 +16,7 @@ const SPECS = {
 // Keyed by the type as written in types.ts.
 const TYPE_LABELS = {
   DateString: "Date (YYYY-MM-DD)",
-  "ContentBlock[]": "Content blocks (see blocks table)",
+  "ContentBlock[]": "Content blocks",
   "{ label: string; href: string }": "Link (label and href)",
 };
 

@@ -167,14 +167,14 @@ export type ContentBlock =
       card: Omit<CardFeaturedPropsArgs, "title"> & { title: string };
     };
 
-type PublishedContent = {
+type WithDatePublished = {
   /**
    * When this content went live. (This date will not change.) Shown only on the masthead.
    * @label Published
    */
   datePublished: DateString;
 };
-type UpdatedContent = {
+type WithDateUpdated = {
   /**
    * Last time this content changed. (Update on every edit.) Shown only on the masthead.
    * @label Updated
@@ -213,7 +213,7 @@ export type InternalCardContent = {
   categories: Category[];
   events?: string[];
   /**
-   * Shown on cards, except for Event pages, where its shown on the masthead.
+   * Shown on cards, except for Event pages, where it's shown on the masthead.
    * @maxLength 200
    * @recommendedLength 150
    */
@@ -225,7 +225,7 @@ export type ExternalCardContent = InternalCardContent & { url: string };
 export type GalleryCardContent = InternalCardContent | ExternalCardContent;
 
 export type TrainingContent = Omit<InternalCardContent, "contentType"> &
-  UpdatedContent & {
+  WithDateUpdated & {
     contentType: "training";
     body?: ContentBlock[]; // TODO: require body
     relatedContent?: string[];
@@ -245,19 +245,19 @@ export type DataContent = Omit<InternalCardContent, "contentType"> & {
 };
 
 export type NewsContent = Omit<InternalCardContent, "contentType"> &
-  PublishedContent & {
+  WithDatePublished & {
     contentType: "news";
     body?: ContentBlock[]; // TODO: require body
   };
 
 export type StoryContent = Omit<InternalCardContent, "contentType"> &
-  PublishedContent & {
+  WithDatePublished & {
     contentType: "story";
     body?: ContentBlock[]; // TODO: require body
   };
 
 export type DataStoryContent = Omit<InternalCardContent, "contentType"> &
-  PublishedContent & {
+  WithDatePublished & {
     contentType: "datastory";
     body?: ContentBlock[]; // TODO: require body
   };
@@ -267,7 +267,7 @@ export type DataStoryContentExternal = Omit<ExternalCardContent, "contentType"> 
 };
 
 export type EventContent = Omit<InternalCardContent, "contentType"> &
-  UpdatedContent & {
+  WithDateUpdated & {
     contentType: "event";
     /** Adds the `active` tag to the event's card, except in the gallery. */
     isLatest?: boolean;
@@ -280,7 +280,7 @@ export type EventContent = Omit<InternalCardContent, "contentType"> &
      * End Activation Date: when NASA Disasters stops responding to the Disaster.
      * @label END DATE
      */
-    endActivationDate?: DateString;
+    activationEndDate?: DateString;
     /**
      * Locations impacted. Comma-delimited list. Shown in the sidebar.
      * @label REGION
