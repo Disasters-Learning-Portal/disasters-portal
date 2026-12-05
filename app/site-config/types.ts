@@ -155,7 +155,7 @@ export type ContentBlock =
         id: string;
         title: string;
         description?: string;
-        thumbnailImage: { src: string; alt: string };
+        image: { src: string; alt: string };
         /** Rendered as a Tag above the title. */
         tag?: string;
       }[];
@@ -172,11 +172,11 @@ export type InternalCardContent = {
   contentType: ContentType;
   title: string;
   subtitle?: string;
-  thumbnailImage: Image;
   horizontalImage: Image;
   verticalImage: Image;
   themes: Theme[];
   categories: Category[];
+  events?: string[];
   description?: string;
 };
 

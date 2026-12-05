@@ -154,12 +154,23 @@ export const ContentBlockRenderer = ({
 
     case "sectionCardSimple": {
       const cards = block.cards.map(
-        ({ id, contentType, themes, thumbnailImage, title, subtitle, description, ...rest }) => ({
+        ({
+          id,
+          contentType,
+          themes,
+          horizontalImage,
+          verticalImage,
+          title,
+          subtitle,
+          description,
+          ...rest
+        }) => ({
           ...makeCardSimpleProps({
             id,
             contentType,
             themes,
-            thumbnailImage,
+            horizontalImage,
+            verticalImage,
             title,
             subtitle,
             description,
@@ -181,6 +192,7 @@ export const ContentBlockRenderer = ({
               </SectionHeading>
             )
           }
+          maxCardsPerRow={isMultiColumnLayout ? 3 : 4}
           cards={cards}
         />
       );
@@ -188,7 +200,17 @@ export const ContentBlockRenderer = ({
 
     case "sectionCardGallery": {
       const cards = block.cards.map(
-        ({ id, contentType, title, description, thumbnailImage, categories, themes, ...rest }) =>
+        ({
+          id,
+          contentType,
+          title,
+          description,
+          horizontalImage,
+          verticalImage,
+          categories,
+          themes,
+          ...rest
+        }) =>
           makeCardDetailedImageLeftProps({
             id,
             contentType,
@@ -201,7 +223,8 @@ export const ContentBlockRenderer = ({
               </h3>
             ),
             description,
-            thumbnailImage,
+            horizontalImage,
+            verticalImage,
             themes,
             categories,
             url: "url" in rest ? rest.url : undefined,
@@ -231,11 +254,11 @@ export const ContentBlockRenderer = ({
           )}
           <Carousel
             maxVisibleItems={block.maxVisibleItems ?? 2}
-            items={block.items.map(({ title, description, thumbnailImage, tag }) => ({
+            items={block.items.map(({ title, description, image, tag }) => ({
               // The section heading is h2, so card titles must be h3.
               title: <h3 className="blocks-card__title">{title}</h3>,
               description,
-              image: <AppImage {...thumbnailImage} fill sizes="(max-width: 640px) 100vw, 50vw" />,
+              image: <AppImage {...image} fill sizes="(max-width: 640px) 100vw, 50vw" />,
               ...(tag ? { tag: { label: tag } } : {}),
             }))}
           />
