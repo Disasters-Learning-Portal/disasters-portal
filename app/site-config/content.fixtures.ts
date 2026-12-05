@@ -8,7 +8,6 @@ export function createTestCard(
     id,
     contentType: "news",
     title: `Test Card (${id})`,
-    thumbnailImage: { src: "/thumb.jpg", alt: "Thumbnail" },
     horizontalImage: { src: "/horizontal.jpg", alt: "Horizontal" },
     verticalImage: { src: "/vertical.jpg", alt: "Vertical" },
     themes: [],

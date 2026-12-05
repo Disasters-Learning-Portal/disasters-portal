@@ -38,13 +38,19 @@ describe("parseFacets", () => {
     expect(parseFacets(params)).toStrictEqual({
       themes: ["prepare", "respond"],
       hazards: ["flood"],
+      events: [],
       contentTypes: ["news"],
     });
   });
 
   it("drops unknown values", () => {
     const params = new URLSearchParams("theme=unknown&hazard=meteor&type=podcast");
-    expect(parseFacets(params)).toStrictEqual({ themes: [], hazards: [], contentTypes: [] });
+    expect(parseFacets(params)).toStrictEqual({
+      themes: [],
+      hazards: [],
+      events: [],
+      contentTypes: [],
+    });
   });
 
   it("keeps known values next to unknown ones", () => {
@@ -52,6 +58,7 @@ describe("parseFacets", () => {
     expect(parseFacets(params)).toStrictEqual({
       themes: ["prepare"],
       hazards: [],
+      events: [],
       contentTypes: [],
     });
   });
@@ -61,18 +68,29 @@ describe("parseFacets", () => {
     expect(parseFacets(params)).toStrictEqual({
       themes: ["respond"],
       hazards: [],
+      events: [],
       contentTypes: [],
     });
   });
 
   it("drops values that differ in letter case", () => {
     const params = new URLSearchParams("theme=Prepare&hazard=FLOOD&type=News");
-    expect(parseFacets(params)).toStrictEqual({ themes: [], hazards: [], contentTypes: [] });
+    expect(parseFacets(params)).toStrictEqual({
+      themes: [],
+      hazards: [],
+      events: [],
+      contentTypes: [],
+    });
   });
 
   it("ignores param names that differ in letter case", () => {
     const params = new URLSearchParams("Theme=prepare&HAZARD=flood&Type=news");
-    expect(parseFacets(params)).toStrictEqual({ themes: [], hazards: [], contentTypes: [] });
+    expect(parseFacets(params)).toStrictEqual({
+      themes: [],
+      hazards: [],
+      events: [],
+      contentTypes: [],
+    });
   });
 });
 
@@ -127,6 +145,7 @@ describe("collectAvailableFacets", () => {
     expect(collectAvailableFacets([floodNews, fireData])).toStrictEqual({
       themes: ["prepare", "respond", "recover"],
       hazards: ["fire", "flood"],
+      events: [],
       contentTypes: ["data", "news"],
     });
   });
@@ -135,6 +154,7 @@ describe("collectAvailableFacets", () => {
     expect(collectAvailableFacets([])).toStrictEqual({
       themes: [],
       hazards: [],
+      events: [],
       contentTypes: [],
     });
   });
@@ -145,6 +165,7 @@ describe("toggleFacetValue", () => {
     expect(toggleFacetValue(EMPTY_FACETS, "hazards", "fire")).toStrictEqual({
       themes: [],
       hazards: ["fire"],
+      events: [],
       contentTypes: [],
     });
   });
@@ -154,6 +175,7 @@ describe("toggleFacetValue", () => {
     expect(toggleFacetValue(facets, "hazards", "fire")).toStrictEqual({
       themes: [],
       hazards: ["flood"],
+      events: [],
       contentTypes: [],
     });
   });
@@ -161,14 +183,19 @@ describe("toggleFacetValue", () => {
   it("does not change the selection it is given", () => {
     const facets = { ...EMPTY_FACETS, hazards: ["fire" as const] };
     toggleFacetValue(facets, "hazards", "flood");
-    expect(facets).toStrictEqual({ themes: [], hazards: ["fire"], contentTypes: [] });
+    expect(facets).toStrictEqual({ themes: [], hazards: ["fire"], events: [], contentTypes: [] });
   });
 });
 
 describe("listSelectedFacetValues", () => {
   it("flattens selected values in registry order", () => {
     expect(
-      listSelectedFacetValues({ contentTypes: ["news"], hazards: ["fire"], themes: ["respond"] }),
+      listSelectedFacetValues({
+        contentTypes: ["news"],
+        events: [],
+        hazards: ["fire"],
+        themes: ["respond"],
+      }),
     ).toStrictEqual([
       { key: "themes", value: "respond" },
       { key: "hazards", value: "fire" },
@@ -186,6 +213,7 @@ describe("listFacetOptions", () => {
     const available = {
       themes: ["prepare" as const, "respond" as const],
       hazards: [],
+      events: [],
       contentTypes: [],
     };
     const selection = { ...EMPTY_FACETS, themes: ["respond" as const] };

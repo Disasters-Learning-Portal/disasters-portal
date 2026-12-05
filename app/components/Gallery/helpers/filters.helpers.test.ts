@@ -64,7 +64,7 @@ describe("buildAppliedFilters", () => {
     buildAppliedFilters(filters, setFilters)[0].remove();
     expect(setFilters).toHaveBeenCalledExactlyOnceWith({
       query: "",
-      facets: { themes: ["respond", "recover"], hazards: ["fire"], contentTypes: [] },
+      facets: { themes: ["respond", "recover"], hazards: ["fire"], events: [], contentTypes: [] },
     });
   });
 
@@ -73,7 +73,7 @@ describe("buildAppliedFilters", () => {
     buildAppliedFilters(filters, setFilters)[1].remove();
     expect(setFilters).toHaveBeenCalledExactlyOnceWith({
       query: "flood",
-      facets: { themes: ["recover"], hazards: ["fire"], contentTypes: [] },
+      facets: { themes: ["recover"], hazards: ["fire"], events: [], contentTypes: [] },
     });
   });
 });
