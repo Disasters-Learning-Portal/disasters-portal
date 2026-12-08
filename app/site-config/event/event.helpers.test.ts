@@ -4,7 +4,7 @@ import { AppImage } from "@/app/components/AppImage";
 import { AppLink } from "@/app/components/AppLink";
 import type { EventContent } from "@/app/site-config/types";
 import {
-  transformEventToCardSimpleProps,
+  transformEventToCardSimpleMiniProps,
   transformEventToPageMastHeadProps,
   transformEventToPageSidebarDetails,
   transformEventToSectionOverviewProps,
@@ -40,7 +40,7 @@ const fullEvent: EventContent = {
   relatedContent: ["related-story"],
 };
 
-describe("transformEventToCardSimpleProps", () => {
+describe("transformEventToCardSimpleMiniProps", () => {
   const cardImageProps = { fill: true, sizes: "(max-width: 1400px) 100vw, 1400px" };
   const cardProps = {
     id: "texas-floods",
@@ -55,16 +55,16 @@ describe("transformEventToCardSimpleProps", () => {
     description: undefined,
   };
 
-  it("returns only the card props and drops the rest of the event", () => {
-    expect(transformEventToCardSimpleProps(fullEvent)).toStrictEqual(cardProps);
+  it("returns only the card mini props and drops the rest of the event", () => {
+    expect(transformEventToCardSimpleMiniProps(fullEvent)).toStrictEqual(cardProps);
   });
 
-  it("returns the same card props when the optional fields are left out", () => {
-    expect(transformEventToCardSimpleProps(requiredOnlyEvent)).toStrictEqual(cardProps);
+  it("returns the same card mini props when the optional fields are left out", () => {
+    expect(transformEventToCardSimpleMiniProps(requiredOnlyEvent)).toStrictEqual(cardProps);
   });
 
   it("tags the latest event as active", () => {
-    expect(transformEventToCardSimpleProps({ ...fullEvent, isLatest: true })).toStrictEqual({
+    expect(transformEventToCardSimpleMiniProps({ ...fullEvent, isLatest: true })).toStrictEqual({
       ...cardProps,
       tag: { label: "Active", variant: "text" },
     });
