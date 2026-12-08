@@ -95,7 +95,7 @@ describe("parseFacets", () => {
 });
 
 describe("setFacetParams", () => {
-  it("replaces existing facet params and keeps other params", () => {
+  it("replaces existing url facet params with updated facet params", () => {
     const params = new URLSearchParams("q=flood&theme=prepare");
     setFacetParams(params, { ...EMPTY_FACETS, themes: ["respond"], hazards: ["fire"] });
     expect(params.toString()).toBe("q=flood&theme=respond&hazard=fire");
