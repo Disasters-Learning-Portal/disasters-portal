@@ -10,7 +10,7 @@ import {
   makeCardMastHeadProps,
   makeCardSimpleProps,
 } from "@/app/site-config/content.helpers";
-import { transformEventToCardSimpleProps } from "@/app/site-config/event/event.helpers";
+import { transformEventToCardSimpleMiniProps } from "@/app/site-config/event/event.helpers";
 import {
   RESPOND_CONTENT,
   RESPOND_DATASTORIES,
@@ -64,7 +64,7 @@ export default function RespondPage() {
             Latest Events
           </SectionHeading>
         }
-        cards={typedMap(RESPOND_EVENTS, transformEventToCardSimpleProps)}
+        cards={typedMap(RESPOND_EVENTS, transformEventToCardSimpleMiniProps)}
       />
       <SectionCardSimple
         sectionHeading={
