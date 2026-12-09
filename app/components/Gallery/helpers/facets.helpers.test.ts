@@ -182,7 +182,8 @@ describe("toggleFacetValue", () => {
 
   it("does not change the selection it is given", () => {
     const facets = { ...EMPTY_FACETS, hazards: ["fire" as const] };
-    toggleFacetValue(facets, "hazards", "flood");
+    const toggled = toggleFacetValue(facets, "hazards", "flood");
+    expect(toggled.hazards).toStrictEqual(["fire", "flood"]);
     expect(facets).toStrictEqual({ themes: [], hazards: ["fire"], events: [], contentTypes: [] });
   });
 });
