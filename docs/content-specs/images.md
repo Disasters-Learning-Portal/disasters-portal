@@ -2,11 +2,11 @@
 
 Images are used across different components across the site:
 
-| Image slot             | Used on page types     | Alt text    |
-| ---------------------- | ---------------------- | ----------- |
-| Horizontal (Landscape) | Story, Event, Training | Informative |
-| Vertical (Portrait)    | Story, Event, Training | Informative |
-| Person photo           | About (team)           | Name only   |
+| Image slot             | Used on page types                         | Alt text    |
+| ---------------------- | ------------------------------------------ | ----------- |
+| Horizontal (Landscape) | Data, Story, News, Data Story, Event, Training | Informative |
+| Vertical (Portrait)    | Data, Story, News, Data Story, Event, Training | Informative |
+| Person photo           | About (team)                               | Name only   |
 
 ### Formatting
 
