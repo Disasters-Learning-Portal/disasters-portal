@@ -211,6 +211,9 @@ export type InternalCardContent = {
    * @label HAZARD
    */
   categories: Category[];
+  /**
+   * One or more event ids.
+   */
   events?: string[];
   /**
    * Shown on cards, except for Event pages, where it's shown on the masthead.
