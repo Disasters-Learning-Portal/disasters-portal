@@ -8,6 +8,7 @@ const OUT_DIR = "docs/content-specs";
 const SPECS = {
   StoryContent: "story.md",
   EventContent: "event.md",
+  DataContent: "data.md",
   NewsContent: "news.md",
   DataStoryContent: "data-story.md",
   TrainingContent: "training.md",
