@@ -18,7 +18,7 @@
     "dead-code": "fallow dead-code"
   },
   "dependencies": {
-    "@teamimpact/veda-ui-blocks": "0.1.0-beta.26",
+    "@teamimpact/veda-ui-blocks": "0.1.0-beta.27",
     "image-size": "^2.1.0",
     "next": "16.4.5",
     "react": "19.2.3",
