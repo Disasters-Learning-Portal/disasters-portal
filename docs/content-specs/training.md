@@ -16,7 +16,7 @@
 | `events` |  | No | string[] |  | One or more event ids. |
 | `description` |  | No | string | max 160 | Shown on cards, except for Event pages, where it's shown on the masthead. |
 | `dateUpdated` | Updated | Yes | Date (YYYY-MM-DD) |  | Last time this content changed. (Update on every edit.) Shown only on the masthead. |
-| `contentType` |  | Auto | "training" |  |  |
+| `contentType` | TYPE | Auto | "training" |  |  |
 | `body` |  | No | Content blocks |  |  |
 | `relatedContent` |  | No | string[] |  |  |
 | `pdfLink` |  | No | Link (label and href) |  |  |

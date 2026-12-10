@@ -16,5 +16,5 @@
 | `events` |  | No | string[] |  | One or more event ids. |
 | `description` |  | No | string | max 160 | Shown on cards, except for Event pages, where it's shown on the masthead. |
 | `datePublished` | Published | Yes | Date (YYYY-MM-DD) |  | When this content went live. (This date will not change.) Shown only on the masthead. |
-| `contentType` |  | Auto | "story" |  |  |
+| `contentType` | TYPE | Auto | "story" |  |  |
 | `body` |  | No | Content blocks |  |  |

@@ -188,9 +188,6 @@ export type InternalCardContent = {
    * @label URL slug
    */
   id: string;
-  /**
-   * @label TYPE
-   */
   contentType: ContentType;
   /**
    * Shown on the masthead and on every card, so it must fit the narrowest card or expect it to be truncated.
@@ -228,6 +225,7 @@ export type GalleryCardContent = InternalCardContent | ExternalCardContent;
 
 export type TrainingContent = Omit<InternalCardContent, "contentType"> &
   WithDateUpdated & {
+    /** @label TYPE */
     contentType: "training";
     body?: ContentBlock[]; // TODO: require body
     relatedContent?: string[];
@@ -248,18 +246,21 @@ export type DataContent = Omit<InternalCardContent, "contentType"> & {
 
 export type NewsContent = Omit<InternalCardContent, "contentType"> &
   WithDatePublished & {
+    /** @label TYPE */
     contentType: "news";
     body?: ContentBlock[]; // TODO: require body
   };
 
 export type StoryContent = Omit<InternalCardContent, "contentType"> &
   WithDatePublished & {
+    /** @label TYPE */
     contentType: "story";
     body?: ContentBlock[]; // TODO: require body
   };
 
 export type DataStoryContent = Omit<InternalCardContent, "contentType"> &
   WithDatePublished & {
+    /** @label TYPE */
     contentType: "datastory";
     body?: ContentBlock[]; // TODO: require body
   };
@@ -270,6 +271,7 @@ export type DataStoryContentExternal = Omit<ExternalCardContent, "contentType"> 
 
 export type EventContent = Omit<InternalCardContent, "contentType"> &
   WithDateUpdated & {
+    /** @label TYPE */
     contentType: "event";
     /** Adds the `active` tag to the event's card, except in the gallery. */
     isLatest?: boolean;
@@ -299,7 +301,7 @@ export type EventContent = Omit<InternalCardContent, "contentType"> &
      */
     linkUSGovernment?: { label: string; href: string };
     /**
-    * Provided by the Disasters team as part of an Event Activation.
+     * Provided by the Disasters team as part of an Event Activation.
      * Example: [EGIS Data Gallery Page URL](https://gis.earthdata.nasa.gov/portal/home/group.html?id=15f22eae89184fb38eaa2118b957bfe9)
      * @label EGIS Data Gallery URL
      */
