@@ -15,7 +15,7 @@
 | `categories` | HAZARD | Yes | One or more of the allowed values |  | Values: `cyclone`, `earthquake`, `fire`, `flood`, `heat`, `hurricane`, `landslide`, `severe weather`, `tropical cyclone`, `tsunami`, `typhoon`, `volcano`, `winter weather` |
 | `events` |  | No | string[] |  | One or more event ids. |
 | `description` |  | No | string | max 160 | Shown on cards, except for Event pages, where it's shown on the masthead. |
-| `contentType` |  | Auto | "data" |  |  |
+| `contentType` | TYPE | Auto | "data" |  |  |
 | `body` |  | No | Content blocks |  |  |
 | `relatedContent` |  | No | string[] |  |  |
 | `exploreDataUrl` |  | No | string |  | The sidebar CTA renders only when this is set. |

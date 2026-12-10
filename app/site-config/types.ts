@@ -237,6 +237,7 @@ export type TrainingContentExternal = Omit<ExternalCardContent, "contentType"> &
 };
 
 export type DataContent = Omit<InternalCardContent, "contentType"> & {
+  /** @label TYPE */
   contentType: "data";
   body?: ContentBlock[]; // TODO: require body
   relatedContent?: string[];
