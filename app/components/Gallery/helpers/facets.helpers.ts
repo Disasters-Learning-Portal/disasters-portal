@@ -1,6 +1,6 @@
 import { toTitleCase } from "@/app/site-config/content.helpers";
 import { EVENTS } from "@/app/site-config/event";
-import { isContentType, isTheme } from "@/app/site-config/typed.helpers";
+import { getTypedEntries, isContentType, isTheme } from "@/app/site-config/typed.helpers";
 import {
   type Category,
   CONTENT_CATEGORIES,
@@ -80,7 +80,7 @@ export function getFacetLabel(value: string): string {
   return toTitleCase(value);
 }
 
-const FACET_KEYS = Object.keys(FACETS) as (keyof FacetSelection)[];
+const FACET_KEYS = getTypedEntries(FACETS).map(([key]) => key);
 
 export const FACET_PARAMS = FACET_KEYS.map((key) => FACETS[key].param);
 
