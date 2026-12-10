@@ -20,6 +20,12 @@ import {
 } from "@/app/site-config/types";
 import { isImage, isInternalContent, pickKeys } from "./typed.helpers";
 
+// Takes in prop object with `children`, and rekeys as `label` for components with nested component props.
+const childrenToLabel = <T extends { children: string }>({ children, ...rest }: T) => ({
+  label: children,
+  ...rest,
+});
+
 export const makeOutlineTagProps = (
   tag: string,
   tagProps?: Omit<TagProps, "variant" | "size" | "children">,
@@ -52,10 +58,28 @@ export const makeContentTypeTagProps = (tag: ContentType) => {
   return label;
 };
 
-// Takes in prop object with `children`, and rekeys as `label` for components with nested component props.
-const childrenToLabel = <T extends { children: string }>({ children, ...rest }: T) => ({
-  label: children,
-  ...rest,
+const makeCardTagProps = (themes: Theme[] = [], categories: Category[] = [], type: ContentType) =>
+  [
+    ...themes.map((t) => makeOutlineTagProps(makeThemeTagProps(t))),
+    ...categories.map((c) => makeOutlineTagProps(c)),
+    makeOutlineTagProps(makeContentTypeTagProps(type)),
+  ].map(childrenToLabel);
+
+const makeCardCTAProps = ({
+  id,
+  contentType,
+  url,
+}: {
+  id: string;
+  contentType: ContentType;
+  url?: string;
+}) => ({
+  href: url ? url : `${CONTENT_TYPES[contentType].route}/${id}`,
+  label: `View ${toTitleCase(CONTENT_TYPES[contentType].label)}`,
+  variant: "arrow" as const,
+  color: "secondary" as const,
+  isExternal: !!url,
+  as: AppLink,
 });
 
 export type CardMastheadPropsArgs = Omit<
@@ -157,7 +181,8 @@ export const makeCardFeaturedProps = (
 };
 
 /**
- * Project a content entry down to the card fields the Gallery needs.
+ * Project a content entry down to the card fields the Gallery needs
+ * including fields not rendered on the card, and instead used for filtering.
  * Gallery is a client component, so pages (server components) can only
  * pass it serializable props: Content extras like ContentBlock bodies
  * carry JSX and cannot cross the server -> client boundary.
@@ -169,11 +194,11 @@ export const makeGalleryCardContent = (content: Content): GalleryCardContent => 
     "title",
     "subtitle",
     "description",
-    "thumbnailImage",
     "verticalImage",
     "horizontalImage",
     "themes",
     "categories",
+    "events",
   ]);
   return isInternalContent(content) ? base : { ...base, url: content.url };
 };
@@ -184,7 +209,11 @@ export type CardDetailedPropsArgs = Omit<
 > & {
   id: string;
   contentType: ContentType;
-  thumbnailImage: {
+  horizontalImage: {
+    alt: string;
+    src: string;
+  };
+  verticalImage: {
     alt: string;
     src: string;
   };
@@ -193,34 +222,11 @@ export type CardDetailedPropsArgs = Omit<
   url?: string;
 };
 
-const makeCardCTAProps = ({
-  id,
-  contentType,
-  url,
-}: {
-  id: string;
-  contentType: ContentType;
-  url?: string;
-}) => ({
-  href: url ? url : `${CONTENT_TYPES[contentType].route}/${id}`,
-  label: `View ${toTitleCase(CONTENT_TYPES[contentType].label)}`,
-  variant: "arrow" as const,
-  color: "secondary" as const,
-  isExternal: !!url,
-  as: AppLink,
-});
-
-const makeCardTagProps = (themes: Theme[] = [], categories: Category[] = [], type: ContentType) =>
-  [
-    ...themes.map((t) => makeOutlineTagProps(makeThemeTagProps(t))),
-    ...categories.map((c) => makeOutlineTagProps(c)),
-    makeOutlineTagProps(makeContentTypeTagProps(type)),
-  ].map(childrenToLabel);
-
 export const makeCardDetailedProps = ({
   id,
   contentType,
-  thumbnailImage,
+  horizontalImage,
+  verticalImage,
   themes,
   categories,
   url,
@@ -229,7 +235,7 @@ export const makeCardDetailedProps = ({
   id,
   image: (
     <AppImage
-      {...thumbnailImage}
+      {...horizontalImage}
       fill
       sizes="(max-width: 640px) 100vw, (max-width: 1400px) 50vw, 700px"
     />
@@ -243,14 +249,15 @@ export const makeCardDetailedProps = ({
 export const makeCardDetailedImageLeftProps = ({
   id,
   contentType,
-  thumbnailImage,
+  horizontalImage,
+  verticalImage,
   themes,
   categories,
   url,
   ...rest
 }: CardDetailedPropsArgs): IterableItemWithId<CardDetailedProps<typeof AppLink>> => ({
   id,
-  image: <AppImage {...thumbnailImage} fill sizes="200px" />,
+  image: <AppImage {...verticalImage} fill sizes="200px" />,
   imagePosition: "left",
   tags: makeCardTagProps(themes, categories, contentType),
   callToAction: makeCardCTAProps({ id, contentType, url }),
@@ -310,42 +317,6 @@ export const makeCardSimpleProps = ({
   isExternal: !!url,
   as: AppLink,
   description: subtitle ?? description,
-  ...rest,
-});
-
-type CardCarouselPropsArgs = Omit<
-  CardProps,
-  "image" | "imagePosition" | "tag" | "callToAction" | "colorMode"
-> & {
-  id: string;
-  contentType: ContentType;
-  thumbnailImage: {
-    alt: string;
-    src: string;
-  };
-  url?: string;
-};
-
-/** @expected-unused */
-export const makeCardCarouselProps = ({
-  id,
-  contentType,
-  thumbnailImage,
-  url,
-  ...rest
-}: CardCarouselPropsArgs): IterableItemWithId<CardProps<typeof AppLink>> => ({
-  id,
-  image: (
-    <AppImage
-      {...thumbnailImage}
-      fill
-      sizes="(max-width: 640px) 100vw, (max-width: 1400px) 50vw, 700px"
-    />
-  ),
-  tag: childrenToLabel(makeOutlineTagProps(makeContentTypeTagProps(contentType))),
-  callToAction: makeCardCTAProps({ id, contentType, url }),
-  imagePosition: "cover",
-  colorMode: "dark",
   ...rest,
 });
 

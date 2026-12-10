@@ -172,11 +172,11 @@ export type InternalCardContent = {
   contentType: ContentType;
   title: string;
   subtitle?: string;
-  thumbnailImage: Image;
   horizontalImage: Image;
   verticalImage: Image;
   themes: Theme[];
   categories: Category[];
+  events?: string[];
   description?: string;
 };
 
