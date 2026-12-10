@@ -10,11 +10,6 @@ export const DATA__SPORT_LIS_RSM: DataContent = {
   description:
     "The NASA SPoRT Land Information System (SPoRT-LIS) Relative Soil Moisture (RSM) product characterizes soil wetness relative to the wilting point and saturation limits of different soil types. This near-real-time product provides normalized soil moisture estimates at multiple soil depths, supporting drought monitoring, agricultural assessment, wildfire risk assessment, and evaluation of flood potential associated with saturated soils.",
 
-  thumbnailImage: {
-    src: "/img/event/template-hero.webp",
-    alt: "SPoRT LIS Relative Soil Moisture",
-  },
-
   horizontalImage: {
     src: "/img/event/template-hero.webp",
     alt: "SPoRT LIS Relative Soil Moisture",

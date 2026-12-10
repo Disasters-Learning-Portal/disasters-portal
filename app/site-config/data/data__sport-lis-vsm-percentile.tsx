@@ -10,11 +10,6 @@ export const DATA__SPORT_LIS_VSM_PCT: DataContent = {
   description:
     "The NASA SPoRT Land Information System (SPoRT-LIS) Volumetric Soil Moisture (VSM) Percentile product characterizes how unusually wet or dry current soil conditions are relative to a 33-year (1981–2013) historical climatology. This near-real-time product provides soil moisture percentiles at multiple soil depths, supporting drought monitoring, agricultural assessment, wildfire risk assessment, and flood potential analysis.",
 
-  thumbnailImage: {
-    src: "/img/event/template-hero.webp",
-    alt: "SPoRT LIS VSM Percentile",
-  },
-
   horizontalImage: {
     src: "/img/event/template-hero.webp",
     alt: "SPoRT LIS VSM Percentile",

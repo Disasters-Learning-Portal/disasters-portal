@@ -10,11 +10,6 @@ export const DATA__GOES_SEVERE_STORM_SIGNATURE_DETECTION: DataContent = {
   description:
     "The NASA Severe Storm Signature Detection product uses deep learning and geostationary satellite imagery to identify overshooting tops (OTs) and above-anvil cirrus plumes (AACPs) associated with intense thunderstorms. These cloud-top signatures provide near-real-time situational awareness of locations where severe weather, including heavy rainfall, damaging winds, hail, and tornadoes, may have occurred, particularly in regions with limited ground-based observations.",
 
-  thumbnailImage: {
-    src: "/img/event/template-hero.webp",
-    alt: "Severe Storm Signature Detection",
-  },
-
   horizontalImage: {
     src: "/img/event/template-hero.webp",
     alt: "Severe Storm Signature Detection",
