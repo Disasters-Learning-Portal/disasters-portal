@@ -344,7 +344,7 @@ export type IterableItemWithId<T> = T & { id: string };
 
 export type Image = {
   /**
-   * Follow the guidelines in [images.md](../docs/images.md)
+   * Follow the guidelines in [images.md](../images.md)
    */
   src: string;
   alt: string;
