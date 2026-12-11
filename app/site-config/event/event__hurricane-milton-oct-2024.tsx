@@ -30,7 +30,8 @@ export const EVENT__HURRICANE_MILTON_OCT_2024: EventContent = {
 
   region: "Florida",
 
-  startDate: "2024-10-05",
+  activationStartDate: "2024-10-05T04:00:00Z",
+  activationEndDate: "2024-10-05T04:00:00Z",
 
   linkUSGovernment: {
     label: "Learn more",

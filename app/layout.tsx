@@ -2,8 +2,9 @@ import { Footer } from "@teamimpact/veda-ui-blocks";
 import type { Metadata } from "next";
 import "@teamimpact/veda-ui-blocks/hds.css";
 
-import { AppLink, HeaderWithCurrentPath } from "@/app/components";
+import { AppLink, EventNotices, HeaderWithCurrentPath } from "@/app/components";
 import { withBasePath } from "@/app/site-config/env.helpers";
+import { EVENTS } from "@/app/site-config/event";
 import { MOCK_FOOTER_PROPS } from "@/app/site-config/footer";
 
 export const metadata: Metadata = {
@@ -30,9 +31,18 @@ export default function RootLayout({
         className="minh-viewport"
         style={{
           display: "grid",
-          gridTemplateRows: "auto auto 1fr auto" /* banner, header, main, footer */,
+          gridTemplateRows:
+            "auto auto auto 1fr auto" /* banner, event notices, header, main, footer */,
         }}
       >
+        <EventNotices
+          events={EVENTS.map(({ id, title, activationStartDate, activationEndDate }) => ({
+            id,
+            title,
+            activationStartDate,
+            activationEndDate,
+          }))}
+        />
         <HeaderWithCurrentPath />
         <main>{children}</main>
         <Footer {...MOCK_FOOTER_PROPS} linksAs={AppLink} />

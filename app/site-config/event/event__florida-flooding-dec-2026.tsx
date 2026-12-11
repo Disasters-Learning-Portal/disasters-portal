@@ -30,7 +30,7 @@ export const EVENT__FLORIDA_FLOODING_DEC_2026: EventContent = {
 
   region: "Florida",
 
-  startDate: "2026-12-01",
+  activationStartDate: "2026-12-01T05:00:00Z",
 
   linkUSGovernment: {
     label: "Learn more",

@@ -230,7 +230,9 @@ export type EventContent = Omit<InternalCardContent, "contentType"> & {
   contentType: "event";
   dateUpdated: DateString;
   isLatest?: boolean;
-  startDate: DateString;
+  /** Every page shows a notice for the event from the start until the end, if there is one. */
+  activationStartDate: UTCDateTimeString;
+  activationEndDate?: UTCDateTimeString;
   region: string;
   linkDHSFEMA?: { label: string; href: string };
   linkUSGovernment?: { label: string; href: string };
@@ -284,3 +286,6 @@ type YYYY = `20${ZeroToNine}${ZeroToNine}`;
 type MM = `0${OneToNine}` | `1${0 | 1 | 2}`;
 type DD = `0${OneToNine}` | `${1 | 2}${ZeroToNine}` | `3${0 | 1}`;
 export type DateString = `${YYYY}-${MM}-${DD}`;
+
+/** The time part stays loose to avoid ts2590, so the content tests check it. */
+export type UTCDateTimeString = `${DateString}T${string}Z`;

@@ -25,7 +25,8 @@ export const EVENT__SOUTHERN_CALIFORNIA_FIRE_JAN_2025: EventContent = {
   themes: ["respond"],
   categories: ["fire"],
   region: " Los Angeles County, North America",
-  startDate: "2025-01-10",
+  activationStartDate: "2025-01-10T05:00:00Z",
+  activationEndDate: "2025-01-10T05:00:00Z",
   linkUSGovernment: {
     label: "Learn more",
     href: "https://www.usa.gov/california-wildfires",
