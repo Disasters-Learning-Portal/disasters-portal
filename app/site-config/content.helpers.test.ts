@@ -1,0 +1,420 @@
+import type { CardProps } from "@teamimpact/veda-ui-blocks";
+import { createElement } from "react";
+import { describe, expect, it } from "vitest";
+import { AppImage } from "@/app/components/AppImage";
+import { AppLink } from "@/app/components/AppLink";
+import { PrintLink } from "@/app/components/PrintLink";
+import {
+  type CardDetailedPropsArgs,
+  type CardSimplePropsArgs,
+  makeCardDetailedImageLeftProps,
+  makeCardDetailedProps,
+  makeCardFeaturedProps,
+  makeCardMastHeadProps,
+  makeCardSimpleProps,
+  makeGalleryCardContent,
+  toNASAStyleDate,
+  toTitleCase,
+} from "./content.helpers";
+import type { DataStoryContentExternal, NewsContent } from "./types";
+
+const horizontalImage = { src: "/horizontal.jpg", alt: "Horizontal" };
+const verticalImage = { src: "/vertical.jpg", alt: "Vertical" };
+
+describe("toNASAStyleDate", () => {
+  it("formats a date in NASA style", () => {
+    expect(toNASAStyleDate("2026-11-09")).toBe("Nov. 9, 2026");
+  });
+
+  it("spells out short month names", () => {
+    expect(toNASAStyleDate("2025-06-30")).toBe("June 30, 2025");
+  });
+
+  it("abbreviates September as Sept.", () => {
+    expect(toNASAStyleDate("2024-09-01")).toBe("Sept. 1, 2024");
+  });
+});
+
+describe("toTitleCase", () => {
+  it("capitalizes the first letter of each word", () => {
+    expect(toTitleCase("severe weather")).toBe("Severe Weather");
+  });
+
+  it("lowercases the rest of each word", () => {
+    expect(toTitleCase("DATA STORY")).toBe("Data Story");
+  });
+
+  it("returns an empty string unchanged", () => {
+    expect(toTitleCase("")).toBe("");
+  });
+});
+
+describe("makeGalleryCardContent", () => {
+  const requiredOnlyNews: NewsContent = {
+    id: "card-1",
+    contentType: "news",
+    title: "Card",
+    horizontalImage,
+    verticalImage,
+    themes: ["respond"],
+    categories: ["flood"],
+    datePublished: "2026-01-01",
+  };
+
+  const fullNews: NewsContent = {
+    ...requiredOnlyNews,
+    subtitle: "Subtitle",
+    description: "Description",
+    events: ["texas-floods"],
+    body: [{ type: "note", text: "Body" }],
+  };
+
+  const galleryCard = {
+    id: "card-1",
+    contentType: "news",
+    title: "Card",
+    subtitle: "Subtitle",
+    description: "Description",
+    horizontalImage,
+    verticalImage,
+    themes: ["respond"],
+    categories: ["flood"],
+    events: ["texas-floods"],
+  };
+
+  it("keeps only the card fields of internal content", () => {
+    expect(makeGalleryCardContent(fullNews)).toStrictEqual(galleryCard);
+  });
+
+  it("leaves the optional card fields undefined when they are left out", () => {
+    expect(makeGalleryCardContent(requiredOnlyNews)).toStrictEqual({
+      ...galleryCard,
+      subtitle: undefined,
+      description: undefined,
+      events: undefined,
+    });
+  });
+
+  it("keeps the url of external content", () => {
+    const story: DataStoryContentExternal = {
+      id: "card-1",
+      contentType: "datastory",
+      title: "Card",
+      subtitle: "Subtitle",
+      description: "Description",
+      horizontalImage,
+      verticalImage,
+      themes: ["respond"],
+      categories: ["flood"],
+      events: ["texas-floods"],
+      url: "https://example.com/story",
+    };
+    expect(makeGalleryCardContent(story)).toStrictEqual({
+      ...galleryCard,
+      contentType: "datastory",
+      url: "https://example.com/story",
+    });
+  });
+});
+
+describe("makeCardSimpleProps", () => {
+  const card: CardSimplePropsArgs = {
+    id: "story-1",
+    contentType: "story",
+    title: "Story",
+    horizontalImage,
+    verticalImage,
+  };
+
+  const cardImageProps = { fill: true, sizes: "(max-width: 1400px) 100vw, 1400px" };
+  const cardProps = {
+    id: "story-1",
+    title: "Story",
+    horizontalImage: createElement(AppImage, { ...horizontalImage, ...cardImageProps }),
+    verticalImage: createElement(AppImage, { ...verticalImage, ...cardImageProps }),
+    colorMode: "dark",
+    tag: { label: "Story", variant: "text" },
+    href: "/news-events-stories/story-1",
+    isExternal: false,
+    as: AppLink,
+    description: undefined,
+  };
+
+  it("links to the content page when there is no url", () => {
+    expect(makeCardSimpleProps(card)).toStrictEqual(cardProps);
+  });
+
+  it("links to the url and marks it external", () => {
+    const props = makeCardSimpleProps({ ...card, url: "https://example.com" });
+    expect(props).toStrictEqual({ ...cardProps, href: "https://example.com", isExternal: true });
+  });
+
+  it("tags with the explicit tag, then the first theme, then the content type", () => {
+    const withTagAndTheme = makeCardSimpleProps({ ...card, tag: "active", themes: ["respond"] });
+    expect(withTagAndTheme).toStrictEqual({
+      ...cardProps,
+      tag: { label: "Active", variant: "text" },
+    });
+    expect(makeCardSimpleProps({ ...card, themes: ["resilience"] })).toStrictEqual({
+      ...cardProps,
+      tag: { label: "Build Resilience", variant: "text" },
+    });
+    expect(makeCardSimpleProps(card)).toStrictEqual(cardProps);
+  });
+
+  it("shows the subtitle, falling back to the description", () => {
+    const withBoth = { ...card, subtitle: "Subtitle", description: "Description" };
+    expect(makeCardSimpleProps(withBoth)).toStrictEqual({ ...cardProps, description: "Subtitle" });
+    expect(makeCardSimpleProps({ ...card, description: "Description" })).toStrictEqual({
+      ...cardProps,
+      description: "Description",
+    });
+  });
+});
+
+describe("makeCardDetailedProps", () => {
+  const card: CardDetailedPropsArgs = {
+    id: "story-1",
+    contentType: "datastory",
+    title: "Data Story",
+    horizontalImage,
+    verticalImage,
+  };
+
+  const contentTypeTag = { label: "Data Story", variant: "outline", borderColor: "base-light" };
+  const cardProps = {
+    id: "story-1",
+    title: "Data Story",
+    image: createElement(AppImage, {
+      ...horizontalImage,
+      fill: true,
+      sizes: "(max-width: 640px) 100vw, (max-width: 1400px) 50vw, 700px",
+    }),
+    imagePosition: "top",
+    tags: [contentTypeTag],
+    callToAction: {
+      href: "/news-events-stories/story-1",
+      label: "View Data Story",
+      variant: "arrow",
+      color: "secondary",
+      isExternal: false,
+      as: AppLink,
+    },
+  };
+
+  it("tags themes, categories and content type, and links to the content page", () => {
+    const props = makeCardDetailedProps({
+      ...card,
+      themes: ["prepare"],
+      categories: ["severe weather"],
+    });
+    expect(props).toStrictEqual({
+      ...cardProps,
+      tags: [
+        { label: "Prepare", variant: "outline", borderColor: "base-light" },
+        { label: "Severe Weather", variant: "outline", borderColor: "base-light" },
+        contentTypeTag,
+      ],
+    });
+  });
+
+  it("tags only the content type when themes and categories are left out", () => {
+    expect(makeCardDetailedProps(card)).toStrictEqual(cardProps);
+  });
+
+  it("links to the url and marks it external", () => {
+    const props = makeCardDetailedProps({ ...card, url: "https://example.com" });
+    expect(props).toStrictEqual({
+      ...cardProps,
+      callToAction: { ...cardProps.callToAction, href: "https://example.com", isExternal: true },
+    });
+  });
+});
+
+describe("makeCardDetailedImageLeftProps", () => {
+  it("puts the vertical image on the left, with the tags and the link", () => {
+    const props = makeCardDetailedImageLeftProps({
+      id: "story-1",
+      contentType: "datastory",
+      title: "Data Story",
+      horizontalImage,
+      verticalImage,
+      themes: ["prepare"],
+      categories: ["severe weather"],
+      url: "https://example.com",
+    });
+    expect(props).toStrictEqual({
+      id: "story-1",
+      title: "Data Story",
+      image: createElement(AppImage, { ...verticalImage, fill: true, sizes: "200px" }),
+      imagePosition: "left",
+      tags: [
+        { label: "Prepare", variant: "outline", borderColor: "base-light" },
+        { label: "Severe Weather", variant: "outline", borderColor: "base-light" },
+        { label: "Data Story", variant: "outline", borderColor: "base-light" },
+      ],
+      callToAction: {
+        href: "https://example.com",
+        label: "View Data Story",
+        variant: "arrow",
+        color: "secondary",
+        isExternal: true,
+        as: AppLink,
+      },
+    });
+  });
+});
+
+describe("makeCardFeaturedProps", () => {
+  const callToAction = { label: "Read more", href: "/news-events-stories" };
+  const callToActionSecondary = { label: "Learn more", href: "/about" };
+  const image = { src: "/featured.jpg", alt: "Featured" };
+
+  const featuredProps = {
+    id: "featured-1",
+    callToAction: { ...callToAction, variant: "arrow", color: "secondary", as: AppLink },
+    callToActionSecondary: {
+      ...callToActionSecondary,
+      variant: "arrow",
+      color: "secondary",
+      as: AppLink,
+    },
+    image: createElement(AppImage, {
+      ...image,
+      sizes: "(max-width: 640px) 100vw, (max-width: 1400px) 50vw, 700px",
+      fill: true,
+      style: { objectFit: "cover" },
+    }),
+    imagePosition: "right",
+    title: "Featured",
+  };
+
+  it("styles links as arrows and puts the image on the right by default", () => {
+    const props = makeCardFeaturedProps({
+      id: "featured-1",
+      title: "Featured",
+      callToAction,
+      callToActionSecondary,
+      image,
+    });
+    expect(props).toStrictEqual(featuredProps);
+  });
+
+  it("puts the image on the left when asked", () => {
+    const props = makeCardFeaturedProps({
+      id: "featured-1",
+      title: "Featured",
+      callToAction,
+      callToActionSecondary,
+      image,
+      imagePosition: "left",
+    });
+    expect(props).toStrictEqual({ ...featuredProps, imagePosition: "left" });
+  });
+
+  it("has no image position without an image", () => {
+    const props = makeCardFeaturedProps({
+      id: "featured-1",
+      title: "Featured",
+      imagePosition: "left",
+    });
+    expect(props).toStrictEqual({
+      id: "featured-1",
+      callToAction: undefined,
+      callToActionSecondary: undefined,
+      image: undefined,
+      imagePosition: undefined,
+      title: "Featured",
+    });
+  });
+});
+
+describe("makeCardMastHeadProps", () => {
+  const image = { src: "/masthead.jpg", alt: "Masthead" };
+
+  const mastHeadProps = {
+    className: "blocks-card--contentpage",
+    image: createElement(AppImage, { ...image, sizes: "100vw", fill: true, preload: true }),
+    tag: undefined,
+    title: "Title",
+    description: undefined,
+    callToAction: undefined,
+    colorMode: "dark",
+    isMastHead: true,
+  };
+
+  it("shows the published date over the updated date", () => {
+    const props = makeCardMastHeadProps({
+      image,
+      title: "Title",
+      datePublished: "2026-01-05",
+      dateUpdated: "2026-02-10",
+    });
+    expect(props).toStrictEqual({
+      ...mastHeadProps,
+      tag: { label: "Published: Jan. 5, 2026", variant: "text" },
+    });
+  });
+
+  it("shows the updated date when there is no published date", () => {
+    const props = makeCardMastHeadProps({
+      image,
+      title: "Title",
+      dateUpdated: "2026-02-10",
+    });
+    expect(props).toStrictEqual({
+      ...mastHeadProps,
+      tag: { label: "Updated: Feb. 10, 2026", variant: "text" },
+    });
+  });
+
+  it("has no tag when both dates are left out", () => {
+    expect(makeCardMastHeadProps({ image, title: "Title" })).toStrictEqual(mastHeadProps);
+  });
+
+  it("falls back to the theme label when there is no title", () => {
+    expect(makeCardMastHeadProps({ image, theme: "recover" })).toStrictEqual({
+      ...mastHeadProps,
+      title: "Recover",
+    });
+  });
+
+  it("uses the title over the theme label", () => {
+    const props = makeCardMastHeadProps({ image, title: "Title", theme: "recover" });
+    expect(props).toStrictEqual(mastHeadProps);
+  });
+
+  it("has no title when the title and the theme are left out", () => {
+    expect(makeCardMastHeadProps({ image })).toStrictEqual({ ...mastHeadProps, title: undefined });
+  });
+
+  it("shows the subtitle as the description", () => {
+    const props = makeCardMastHeadProps({ image, title: "Title", subtitle: "Subtitle" });
+    expect(props).toStrictEqual({ ...mastHeadProps, description: "Subtitle" });
+  });
+
+  it("styles the call to action as a secondary button", () => {
+    const callToAction = { label: "Read more", href: "/news-events-stories" };
+    const props = makeCardMastHeadProps({ image, title: "Title", callToAction });
+    expect(props).toStrictEqual({
+      ...mastHeadProps,
+      callToAction: { ...callToAction, variant: "button", color: "secondary", as: AppLink },
+    });
+  });
+
+  it("keeps the link component given for the call to action", () => {
+    const callToAction = { label: "Download PDF", href: "/training.pdf", as: PrintLink };
+    const props = makeCardMastHeadProps({ image, title: "Title", callToAction });
+    expect(props).toStrictEqual({
+      ...mastHeadProps,
+      callToAction: { ...callToAction, variant: "button", color: "secondary" },
+    });
+  });
+
+  it("passes through an image that is already an element", () => {
+    // createElement's return type is wider than the card's image type.
+    const element = createElement("img", { alt: "Masthead" }) as CardProps["image"];
+    const props = makeCardMastHeadProps({ image: element, title: "Title" });
+    expect(props).toStrictEqual({ ...mastHeadProps, image: element });
+  });
+});
