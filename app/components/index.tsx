@@ -7,6 +7,7 @@ export { AppImage } from "./AppImage";
 export { AppLink, AppLinkStyled } from "./AppLink";
 export { ContentBlockRenderer } from "./ContentBlockRenderer";
 export { ContentPageLayout } from "./ContentPageLayout";
+export { EventNotices } from "./EventNotices";
 export { Gallery, type GalleryProps } from "./Gallery/Gallery";
 export { HeaderWithCurrentPath } from "./HeaderWithCurrentPath";
 export { ImageComparison } from "./ImageComparison";

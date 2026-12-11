@@ -22,7 +22,8 @@ export const EVENT__TYPHOON_SINLAKU_APR_2026: EventContent = {
   themes: ["respond"],
   categories: ["tropical cyclone"],
   region: "Northern Mariana Islands, Oceania",
-  startDate: "2026-04-14",
+  activationStartDate: "2026-04-14T04:00:00Z",
+  activationEndDate: "2026-04-14T04:00:00Z",
   linkUSGovernment: {
     label: "Learn more",
     href: "https://www.fema.gov/disaster/3644",

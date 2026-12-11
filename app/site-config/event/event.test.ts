@@ -67,6 +67,13 @@ describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) =
     },
   );
 
+  it.each(
+    (["activationStartDate", "activationEndDate"] as const).filter((field) => content[field]),
+  )("has a real UTC %s, as YYYY-MM-DDTHH:mm:ssZ", (field) => {
+    const date = String(content[field]);
+    expect(new Date(date).toISOString()).toBe(date.replace("Z", ".000Z"));
+  });
+
   describe("horizontalImage", () => {
     const isTemplate = content.horizontalImage.src === TEMPLATE_HERO_IMAGE_SRC;
     if (isTemplate) {

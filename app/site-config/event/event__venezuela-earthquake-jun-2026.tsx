@@ -33,7 +33,8 @@ export const EVENT__VENEZUELA_EQ_JUN_2026: EventContent = {
 
   region: "Venezuela, South America",
 
-  startDate: "2026-06-24",
+  activationStartDate: "2026-06-24T04:00:00Z",
+  activationEndDate: "2026-06-24T04:00:00Z",
 
   linkUSGovernment: {
     label: "Learn more",

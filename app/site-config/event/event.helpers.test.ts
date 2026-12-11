@@ -4,6 +4,7 @@ import { AppImage } from "@/app/components/AppImage";
 import { AppLink } from "@/app/components/AppLink";
 import type { EventContent } from "@/app/site-config/types";
 import {
+  isEventActive,
   transformEventToCardSimpleMiniProps,
   transformEventToPageMastHeadProps,
   transformEventToPageSidebarDetails,
@@ -22,7 +23,7 @@ const requiredOnlyEvent: EventContent = {
   themes: ["respond"],
   categories: ["flood"],
   dateUpdated: "2025-07-10",
-  startDate: "2025-07-04",
+  activationStartDate: "2025-07-05T02:00:00Z",
   region: "Texas, USA",
 };
 
@@ -39,6 +40,31 @@ const fullEvent: EventContent = {
   body: [{ type: "note", text: "Body" }],
   relatedContent: ["related-story"],
 };
+
+describe("isEventActive", () => {
+  const activationStartDate = "2026-12-10T18:00:00Z";
+  const event = { activationStartDate, activationEndDate: "2026-12-11T18:00:00Z" } as const;
+
+  it("is inactive before the activation start date", () => {
+    expect(isEventActive(event, Date.parse("2026-12-10T17:59:59.999Z"))).toBe(false);
+  });
+
+  it("is active from the activation start date on", () => {
+    expect(isEventActive(event, Date.parse("2026-12-10T18:00:00Z"))).toBe(true);
+  });
+
+  it("is active when there is no activation end date", () => {
+    expect(isEventActive({ activationStartDate }, Date.parse("2027-12-11T12:00:00Z"))).toBe(true);
+  });
+
+  it("is active before the activation end date", () => {
+    expect(isEventActive(event, Date.parse("2026-12-11T17:59:59.999Z"))).toBe(true);
+  });
+
+  it("is inactive from the activation end date on", () => {
+    expect(isEventActive(event, Date.parse("2026-12-11T18:00:00Z"))).toBe(false);
+  });
+});
 
 describe("transformEventToCardSimpleMiniProps", () => {
   const cardImageProps = { fill: true, sizes: "(max-width: 1400px) 100vw, 1400px" };
@@ -109,7 +135,7 @@ describe("transformEventToPageMastHeadProps", () => {
 });
 
 describe("transformEventToPageSidebarDetails", () => {
-  it("lists the region and the formatted start date", () => {
+  it("lists the region and the start date as the day in Eastern time", () => {
     expect(transformEventToPageSidebarDetails(fullEvent)).toStrictEqual([
       { label: "Region", content: "Texas, USA" },
       { label: "Start Date", content: "July 4, 2025" },

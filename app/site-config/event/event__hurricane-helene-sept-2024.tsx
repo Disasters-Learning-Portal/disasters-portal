@@ -30,7 +30,8 @@ export const EVENT__HURRICANE_HELENE_SEPT_2024: EventContent = {
 
   region: "Southeastern U.S.",
 
-  startDate: "2024-09-25",
+  activationStartDate: "2024-09-25T04:00:00Z",
+  activationEndDate: "2024-09-25T04:00:00Z",
 
   linkUSGovernment: {
     label: "Learn more",
