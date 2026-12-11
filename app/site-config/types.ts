@@ -192,7 +192,7 @@ export type InternalCardContent = {
   /**
    * Shown on the masthead and on every card, so it must fit the narrowest card or expect it to be truncated.
    * @label Title
-   * @maxLength 60
+   * @maxLength 50
    * @recommendedLength 35
    */
   title: string;
@@ -214,7 +214,7 @@ export type InternalCardContent = {
   events?: string[];
   /**
    * Shown on cards, except for Event pages, where it's shown on the masthead.
-   * @maxLength 160
+   * @maxLength 265
    */
   description?: string;
 };
@@ -344,7 +344,7 @@ export type IterableItemWithId<T> = T & { id: string };
 
 export type Image = {
   /**
-   * Follow the guidelines in [image-specs.md](../image-specs.md)
+   * Follow the guidelines in [images.md](../docs/images.md)
    */
   src: string;
   alt: string;
