@@ -4,8 +4,8 @@ Images are used across different components across the site:
 
 | Image slot             | Used on page types                             | Alt text    |
 | ---------------------- | ---------------------------------------------- | ----------- |
-| Horizontal (Landscape) | Data, Story, News, Data Story, Event, Training | Informative |
-| Vertical (Portrait)    | Data, Story, News, Data Story, Event, Training | Informative |
+| Horizontal (Landscape) | Theme, Data, Story, News, Data Story, Event, Training | Informative |
+| Vertical (Portrait)    | Theme, Data, Story, News, Data Story, Event, Training | Informative |
 | Person photo           | About (team)                                   | Name only   |
 
 ### Size, crop and proportions
