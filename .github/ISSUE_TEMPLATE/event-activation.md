@@ -15,42 +15,14 @@ Let's use this issue to coordinate work across teams, track handoffs, and monito
 
 ## Event Details
 
-\*\* Not yet in the schema
+### Event Data Requirements (by the code or [the program])
 
-### **Minimum Required** (by the code or [the program])
-
-| Header                      | `EventContent` field       | formatting                           | value   |
-| --------------------------- | -------------------------- | ------------------------------------ | ------- |
-| Event Name                  | `title`                    | ---                                  |         |
-| Sub-title                   | `description`              | ---                                  |         |
-| Activation Date             | `startDate`                | YYYY-MM-DD, NASA response start      |         |
-| Page Updated Date           | `dateUpdated`              | YYYY-MM-DD, last page change         |         |
-| Intro descriptive paragraph | Overview `paragraphs`      | ---                                  |         |
-| Locations impacted          | `region`                   | comma-delimited                      |         |
-| EGIS Gallery Page URL       | `egisDataGalleryUrl` \*\*  | ---                                  |         |
-| Theme                       | `themes`                   | ---                                  | respond |
-| Hazards                     | `categories`               | comma-delimited, see Hazards options |         |
-| Data                        | Event Data Gallery `cards` | comma-delimited                      |         |
-| Horizontal Image URL        | `horizontalImage.src`      | ---                                  |         |
-| Horizontal Image caption    | `horizontalImage.alt`      | ---                                  |         |
-| Vertical Image URL          | `verticalImage.src`        | ---                                  |         |
-| Vertical Image caption      | `verticalImage.alt`        | ---                                  |         |
-
-### **Optional** (could be updated at a later date)
-
-| Item                            | `EventContent` field     | formatting | value      |
-| ------------------------------- | ------------------------ | ---------- | ---------- |
-| End (Deactivation) Date         | `endActivationDate` \*\* | YYYY-MM-DD |            |
-| What the US Gov't is doing link | `linkUSGovernment.href`  | ---        |            |
-| Government link label           | `linkUSGovernment.label` | ---        | Learn more |
-| FEMA link                       | `linkDHSFEMA.href`       | ---        | Learn more |
-| FEMA link label                 | `linkDHSFEMA.label`      | ---        | Learn more |
+These can be found in the documented specifications for [`EventContent`](https://github.com/Disasters-Learning-Portal/disasters-portal/blob/develop/docs/content-specs/event.md) pages.
 
 ### **Reference**
 
 - Example [EGIS Data Gallery Page URL](https://gis.earthdata.nasa.gov/portal/home/group.html?id=15f22eae89184fb38eaa2118b957bfe9)
 - Possible [`DATA` layers](https://github.com/Disasters-Learning-Portal/disasters-portal/blob/main/app/site-config/data/index.ts)
-- Possible Hazard options are [`CONTENT_CATEGORIES`](https://github.com/Disasters-Learning-Portal/disasters-portal/blob/main/app/site-config/types.ts)
 - Image URLs should be relative, like `/img/event/template-hero.webp`
 
 ## Tasks per Team
