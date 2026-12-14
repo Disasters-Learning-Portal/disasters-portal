@@ -10,13 +10,23 @@ Images are used across different components across the site:
 
 ### Size, crop and proportions
 
-The size and crop an end user sees most depends on their device and cannot be predicted. The Portal website is responsive, and Next.js resizes each image dynamically to the user's device, so we don't need to export one per anticipated size.
+The size and crop an end user sees most depends on their device and cannot be predicted. The Portal website is responsive, and Next.js serves an appropriate file size dynamically based on the user's device. As such, we don't need to provide different images with filesizes optimized per device.
 
-- **Cropping:** Center the subject (the focal point) vertically and horizontally, and check that the image still makes sense cropped to a square at its center.
+- **File size:** Each image should not exceed 500 KB. Horizontal images (used as page mastheads) should remain sharp at widths of no less than 1600px.
+Vertical images should remain sharp at heights of no less than 625px.
+
+- **Cropping:** Center the subject (the focal point) vertically and horizontally, and check that the image still makes sense cropped to a square at its center. The ratios below are intended to preserve more than 75% of the area across most of the image slots on site, with priority given to the desktop view.
+
 - **Width-to-height ratios:**
-  - **Horizontal: 2.1 to 2.3** - This range keeps about 78% of the image across the full range of possible dynamic crops.
-  - **Vertical: 0.9 to 1** - This range favors the portrait layouts used on desktop.
-- **File size:** Each image should not exceed 500 KB.
+  - **Horizontal (landscape): 2.1 to 2.3**  
+  - **Vertical (portrait): 0.9 to 1** 
+
+#### Horizontal Image Cropping Diagram
+![Horizontal image spec example](img/spec-images-horizontal.webp)
+
+#### Vertical Image Cropping Diagram
+![Vertical image spec example](img/spec-images-vertical.webp)
+
 
 ### Formatting
 
