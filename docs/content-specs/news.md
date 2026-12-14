@@ -14,7 +14,7 @@
 | `themes` |  | Yes | One or more of the allowed values |  | Values: `prepare`, `respond`, `recover`, `resilience` |
 | `categories` | HAZARD | Yes | One or more of the allowed values |  | Values: `cyclone`, `earthquake`, `fire`, `flood`, `heat`, `hurricane`, `landslide`, `severe weather`, `tropical cyclone`, `tsunami`, `typhoon`, `volcano`, `winter weather` |
 | `events` |  | No | string[] |  | One or more event ids. |
-| `description` |  | No | string | max 265 | Shown on cards, except for Event pages, where it's shown on the masthead. |
+| `description` |  | No | string | max 130 | Shown on cards, except for Event pages, where it's shown on the masthead. |
 | `datePublished` | Published | Yes | Date (YYYY-MM-DD) |  | When this content went live. (This date will not change.) Shown only on the masthead. |
 | `contentType` | TYPE | Auto | "news" |  |  |
 | `body` |  | No | Content blocks |  |  |

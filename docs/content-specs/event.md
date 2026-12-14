@@ -14,7 +14,7 @@
 | `themes` |  | Yes | One or more of the allowed values |  | Values: `prepare`, `respond`, `recover`, `resilience` |
 | `categories` | HAZARD | Yes | One or more of the allowed values |  | Values: `cyclone`, `earthquake`, `fire`, `flood`, `heat`, `hurricane`, `landslide`, `severe weather`, `tropical cyclone`, `tsunami`, `typhoon`, `volcano`, `winter weather` |
 | `events` |  | No | string[] |  | One or more event ids. |
-| `description` |  | No | string | max 265 | Shown on cards, except for Event pages, where it's shown on the masthead. |
+| `description` |  | No | string | max 130 | Shown on cards, except for Event pages, where it's shown on the masthead. |
 | `dateUpdated` | Updated | Yes | Date (YYYY-MM-DD) |  | Last time this content changed. (Update on every edit.) Shown only on the masthead. |
 | `contentType` | TYPE | Auto | "event" |  |  |
 | `isLatest` |  | No | boolean |  | Adds the `active` tag to the event's card, except in the gallery. |
