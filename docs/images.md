@@ -2,31 +2,32 @@
 
 Images are used across different components across the site:
 
-| Image slot             | Used on page types                             | Alt text    |
-| ---------------------- | ---------------------------------------------- | ----------- |
+| Image slot             | Used on page types                                    | Alt text    |
+| ---------------------- | ----------------------------------------------------- | ----------- |
 | Horizontal (Landscape) | Theme, Data, Story, News, Data Story, Event, Training | Informative |
 | Vertical (Portrait)    | Theme, Data, Story, News, Data Story, Event, Training | Informative |
-| Person photo           | About (team)                                   | Name only   |
+| Person photo           | About (team)                                          | Name only   |
 
 ### Size, crop and proportions
 
-The size and crop an end user sees most depends on their device and cannot be predicted. The Portal website is responsive, and Next.js serves an appropriate file size dynamically based on the user's device. As such, we don't need to provide different images with filesizes optimized per device.
+We cannot predict the exact size or crop a user will see, since it depends on their screen size, window size, and zoom level. The Portal website is responsive, and to keep downloads light, [Next.js automatically serves a resized, compressed version of each image](https://nextjs.org/docs/app/getting-started/images) that's close to the size the user's screen needs. That means we don't need to supply separate, device-optimized versions of each image.
 
 - **File size:** Each image should not exceed 500 KB. Horizontal images (used as page mastheads) should remain sharp at widths of no less than 1600px.
-Vertical images should remain sharp at heights of no less than 625px.
+  Vertical images should remain sharp at heights of no less than 625px.
 
 - **Cropping:** Center the subject (the focal point) vertically and horizontally, and check that the image still makes sense cropped to a square at its center. The ratios below are intended to preserve more than 75% of the area across most of the image slots on site, with priority given to the desktop view.
 
-- **Width-to-height ratios:**
-  - **Horizontal (landscape): 2.1 to 2.3**  
-  - **Vertical (portrait): 0.9 to 1** 
+- **Width-to-height ratios**
+  - **Horizontal (landscape): 2.1 to 2.3**
+  - **Vertical (portrait): 0.9 to 1**
 
 #### Horizontal Image Cropping Diagram
+
 ![Horizontal image spec example](img/spec-images-horizontal.webp)
 
 #### Vertical Image Cropping Diagram
-![Vertical image spec example](img/spec-images-vertical.webp)
 
+![Vertical image spec example](img/spec-images-vertical.webp)
 
 ### Formatting
 
