@@ -4,20 +4,25 @@ import { getPaginationState } from "./pagination.helpers";
 const items = Array.from({ length: 14 }, (_, i) => i + 1);
 
 describe("getPaginationState", () => {
-  it("returns the six items of the requested page", () => {
-    expect(getPaginationState(items, 2)).toEqual({
+  it("returns the expected page items, total pages and current page given 6 items per page", () => {
+    expect(getPaginationState(items, 2)).toStrictEqual({
       pageItems: [7, 8, 9, 10, 11, 12],
       totalPages: 3,
       currentPage: 2,
     });
   });
 
-  it("returns the remaining items on the last page", () => {
-    expect(getPaginationState(items, 3).pageItems).toEqual([13, 14]);
-  });
-
-  it("does not add an empty page when the items fill the last page exactly", () => {
-    expect(getPaginationState(items.slice(0, 12), 1).totalPages).toBe(2);
+  it("returns the remaining items on the last page, without adding an empty page when the items fill it exactly", () => {
+    expect(getPaginationState(items, 3)).toStrictEqual({
+      pageItems: [13, 14],
+      totalPages: 3,
+      currentPage: 3,
+    });
+    expect(getPaginationState(items.slice(0, 12), 2)).toStrictEqual({
+      pageItems: [7, 8, 9, 10, 11, 12],
+      totalPages: 2,
+      currentPage: 2,
+    });
   });
 
   it("clamps a page past the end to the last page", () => {
