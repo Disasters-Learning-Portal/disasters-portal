@@ -33,8 +33,24 @@ describe("getPaginationState", () => {
     });
   });
 
+  it("clamps an Infinity page to the last page", () => {
+    expect(getPaginationState(items, Number.POSITIVE_INFINITY)).toStrictEqual({
+      pageItems: [13, 14],
+      totalPages: 3,
+      currentPage: 3,
+    });
+  });
+
   it("clamps a page below one to the first page", () => {
     expect(getPaginationState(items, 0)).toEqual({
+      pageItems: [1, 2, 3, 4, 5, 6],
+      totalPages: 3,
+      currentPage: 1,
+    });
+  });
+
+  it("clamps a -Infinity page to the first page", () => {
+    expect(getPaginationState(items, Number.NEGATIVE_INFINITY)).toStrictEqual({
       pageItems: [1, 2, 3, 4, 5, 6],
       totalPages: 3,
       currentPage: 1,
