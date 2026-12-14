@@ -28,6 +28,6 @@ cwebp [options] input_file -o output_file.webp
 
 - Do not bake text, logos, or legends into photos: they get cropped and screen readers can't read them.
 - Don't reuse one tight crop for both the masthead and cards. Upload a large original and set a focal point instead.
-- Masthead images sit behind a fade and text: avoid very bright or busy images.
+- Images often sit behind a fade and text: avoid very bright or busy images.
 - Every image needs rights cleared under the NASA Image Use Policy.
 - File format should be webp export.

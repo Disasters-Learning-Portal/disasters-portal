@@ -214,7 +214,7 @@ export type InternalCardContent = {
   events?: string[];
   /**
    * Shown on cards, except for Event pages, where it's shown on the masthead.
-   * @maxLength 265
+   * @maxLength 130
    */
   description?: string;
 };
