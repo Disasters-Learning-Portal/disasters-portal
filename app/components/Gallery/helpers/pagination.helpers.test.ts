@@ -26,7 +26,7 @@ describe("getPaginationState", () => {
   });
 
   it("clamps a page past the end to the last page", () => {
-    expect(getPaginationState(items, 99)).toEqual({
+    expect(getPaginationState(items, 99)).toStrictEqual({
       pageItems: [13, 14],
       totalPages: 3,
       currentPage: 3,
@@ -42,7 +42,7 @@ describe("getPaginationState", () => {
   });
 
   it("clamps a page below one to the first page", () => {
-    expect(getPaginationState(items, 0)).toEqual({
+    expect(getPaginationState(items, 0)).toStrictEqual({
       pageItems: [1, 2, 3, 4, 5, 6],
       totalPages: 3,
       currentPage: 1,
@@ -58,6 +58,10 @@ describe("getPaginationState", () => {
   });
 
   it("has one empty page when there are no items", () => {
-    expect(getPaginationState([], 1)).toEqual({ pageItems: [], totalPages: 1, currentPage: 1 });
+    expect(getPaginationState([], 1)).toStrictEqual({
+      pageItems: [],
+      totalPages: 1,
+      currentPage: 1,
+    });
   });
 });
