@@ -6,7 +6,7 @@ import {
 } from "@/app/site-config/content.helpers";
 import type { EventContent } from "@/app/site-config/types";
 
-export const transformEventToCardSimpleProps = (
+export const transformEventToCardSimpleMiniProps = (
   event: EventContent,
 ): ReturnType<typeof makeCardSimpleProps> => {
   const { isLatest, id, contentType, horizontalImage, verticalImage, title } = event;
