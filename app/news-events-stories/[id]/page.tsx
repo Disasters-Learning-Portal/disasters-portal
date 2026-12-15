@@ -4,6 +4,7 @@ import { makeCardMastHeadProps } from "@/app/site-config/content.helpers";
 import { DATASTORIES } from "@/app/site-config/datastory";
 import { EVENTS } from "@/app/site-config/event";
 import {
+  transformEventToBody,
   transformEventToPageMastHeadProps,
   transformEventToPageSidebarDetails,
   transformEventToSectionOverviewProps,
@@ -47,7 +48,7 @@ export default async function NewsEventsStoriesItemPage(
       themes={themes}
       categories={categories}
       details={isEvent ? transformEventToPageSidebarDetails(contentItem) : undefined}
-      body={body}
+      body={isEvent ? transformEventToBody(contentItem) : body}
     >
       {isEvent && (
         <SectionOverview

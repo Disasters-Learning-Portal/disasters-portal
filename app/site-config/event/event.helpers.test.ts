@@ -2,8 +2,9 @@ import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { AppImage } from "@/app/components/AppImage";
 import { AppLink } from "@/app/components/AppLink";
-import type { EventContent } from "@/app/site-config/types";
+import type { ContentBlock, EventContent } from "@/app/site-config/types";
 import {
+  transformEventToBody,
   transformEventToCardSimpleMiniProps,
   transformEventToPageMastHeadProps,
   transformEventToPageSidebarDetails,
@@ -157,5 +158,34 @@ describe("transformEventToSectionOverviewProps", () => {
 
   it("returns no items when both links are undefined", () => {
     expect(transformEventToSectionOverviewProps(requiredOnlyEvent)).toStrictEqual({ items: [] });
+  });
+});
+
+describe("transformEventToBody", () => {
+  const gallery: ContentBlock = {
+    type: "sectionCardGallery",
+    heading: "Event Data Gallery",
+    cards: [],
+  };
+  const note: ContentBlock = { type: "note", text: "Body" };
+  const egisDataGalleryUrl = "https://example.com?id=abc";
+  const externalLink = { href: egisDataGalleryUrl, label: "View GIS Services" };
+
+  it("adds the EGIS link to the first gallery block only", () => {
+    const event = { ...requiredOnlyEvent, egisDataGalleryUrl, body: [note, gallery, gallery] };
+    expect(transformEventToBody(event)).toStrictEqual([
+      note,
+      { ...gallery, externalLink },
+      gallery,
+    ]);
+  });
+
+  it("returns the body unchanged when there is no EGIS URL", () => {
+    const body = [note, gallery];
+    expect(transformEventToBody({ ...requiredOnlyEvent, body })).toBe(body);
+  });
+
+  it("returns undefined when there is no body", () => {
+    expect(transformEventToBody({ ...requiredOnlyEvent, egisDataGalleryUrl })).toBeUndefined();
   });
 });

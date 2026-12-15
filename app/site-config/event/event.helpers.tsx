@@ -4,7 +4,20 @@ import {
   makeCardSimpleProps,
   toNASAStyleDate,
 } from "@/app/site-config/content.helpers";
-import type { EventContent } from "@/app/site-config/types";
+import type { ContentBlock, EventContent } from "@/app/site-config/types";
+
+/** Adds the event's EGIS link to the first gallery block in its body. */
+export const transformEventToBody = (event: EventContent): ContentBlock[] | undefined => {
+  const { body, egisDataGalleryUrl } = event;
+  if (!body || !egisDataGalleryUrl) return body;
+
+  const galleryIndex = body.findIndex((block) => block.type === "sectionCardGallery");
+  return body.map((block, i) =>
+    i === galleryIndex && block.type === "sectionCardGallery"
+      ? { ...block, externalLink: { href: egisDataGalleryUrl, label: "View GIS Services" } }
+      : block,
+  );
+};
 
 export const transformEventToCardSimpleMiniProps = (
   event: EventContent,
