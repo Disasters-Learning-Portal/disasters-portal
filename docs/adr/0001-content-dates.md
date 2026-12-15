@@ -1,0 +1,64 @@
+---
+status: proposed
+date: 2026-12-15
+decision-makers: "@vgeorge @ifsimicoded @emmalu"
+---
+
+# Content dates are Eastern calendar days
+
+## Context and Problem Statement
+
+Content date fields are `datePublished`, `dateUpdated`, `activationStartDate` and `activationEndDate`. Activation dates also decide when every page shows an event site alert ([#671](https://github.com/Disasters-Learning-Portal/disasters-portal/issues/671)).
+
+The site is a static export, so the alert check runs in the browser. A date with no timezone is a different day in Hawaii than in New York. [#763](https://github.com/Disasters-Learning-Portal/disasters-portal/pull/763) first used UTC timestamps for activation dates only, leaving two date formats.
+
+Open questions are storage format and whether the end date is inclusive. The NASA Stylebook settles the timezone.
+
+## Decision Criteria
+
+* Same alert start and end moment for every visitor
+* No offsets or daylight saving time for editors
+* One format for all content dates
+* NASA style
+
+## Considered Options
+
+### Storage
+
+| Option | Example | Same moment for all | No offset math for editors | One format | Time within a day |
+|---|---|---|---|---|---|
+| Plain day | `2024-10-24` | Yes, with Eastern "today" | Yes | Yes | No |
+| UTC timestamp | `2024-10-24T04:00:00Z` | Yes | No | After backfill | Yes |
+| Timestamp with offset | `2024-10-24T00:00:00-04:00` | Yes | No, offset changes with DST | After backfill | Yes |
+| Mixed | Days and UTC timestamps | Yes | No, for activation dates | No | Activation dates only |
+
+No content uses a time of day. Every activation date so far is midnight Eastern.
+
+### End date
+
+With `activationEndDate: "2024-10-24"`:
+
+| Option | End date means | Last day shown | First day hidden | Notes |
+|---|---|---|---|---|
+| Inclusive | Last day of the response | Oct 24 | Oct 25 | Matches the spreadsheet, "responded through Oct 24" |
+| Exclusive | First day after the response | Oct 23 | Oct 24 | Usual for timestamp ranges, authors writing "ends Oct 24" lose a day |
+
+## Decision Outcome
+
+Chosen option: plain day, Eastern "today", inclusive end date.
+
+Rationale:
+
+* Eastern per the [NASA Stylebook and Communications Manual, 13th ed. (Feb 2025)](https://developmentseed.slack.com/archives/C07JY4J68SX/p1790180540777019?thread_ts=1790180286.574459&cid=C07JY4J68SX), `time` entry and Social media section
+* Rejected timezones: UTC switches alerts the evening before, Central has no NASA source, visitor's local day differs by location
+* Eastern "today" gives every visitor the same moment without timestamps
+* One format for all content dates
+
+## Consequences
+
+* Every content date is a `DateString`, its JSDoc links here
+* `CONTENT_TIMEZONE` in `app/site-config/content.constants.ts` sets the timezone. Changing it needs a new ADR
+* `contentToday()` in `app/site-config/content.helpers.tsx` is the only reader of today's date
+* Alert shows while `activationStartDate <= today <= activationEndDate`, or from start when there is no end date
+* Alerts within a day need a new ADR
+* TinaCMS date fields must store a day only, see [#576](https://github.com/Disasters-Learning-Portal/disasters-portal/issues/576)
