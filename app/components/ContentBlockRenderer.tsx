@@ -236,9 +236,21 @@ export const ContentBlockRenderer = ({
           isMultiColumnLayout={isMultiColumnLayout}
           sectionHeading={
             block.heading && (
-              <SectionHeading headingAs={block.headingLevel} linkProps={block.link}>
-                {block.heading}
-              </SectionHeading>
+              <>
+                <SectionHeading headingAs={block.headingLevel} linkProps={block.link}>
+                  {block.heading}
+                </SectionHeading>
+                {block.externalLink && (
+                  <AppLinkStyled
+                    href={block.externalLink.href}
+                    isExternal
+                    variant="text"
+                    className="display-inline-block margin-bottom-3 text-bold"
+                  >
+                    {block.externalLink.label}
+                  </AppLinkStyled>
+                )}
+              </>
             )
           }
           cards={cards}

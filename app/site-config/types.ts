@@ -142,6 +142,10 @@ export type ContentBlock =
       type: "sectionCardGallery";
       heading?: string;
       headingLevel?: "h2" | "h3" | "h4";
+      externalLink?: {
+        href: string;
+        label: string;
+      };
       link?: { href: GalleryRoute; label?: string };
       cards: (Omit<CardDetailedPropsArgs, "title"> & { title: string })[];
     }
