@@ -80,7 +80,7 @@ export function getFacetLabel(value: string): string {
   return toTitleCase(value);
 }
 
-export const FACET_KEYS = getTypedEntries(FACETS).map(([key]) => key);
+const FACET_KEYS = getTypedEntries(FACETS).map(([key]) => key);
 
 export const FACET_PARAMS = FACET_KEYS.map((key) => FACETS[key].param);
 
