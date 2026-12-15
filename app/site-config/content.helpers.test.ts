@@ -22,16 +22,25 @@ const horizontalImage = { src: "/horizontal.jpg", alt: "Horizontal" };
 const verticalImage = { src: "/vertical.jpg", alt: "Vertical" };
 
 describe("toNASAStyleDate", () => {
-  it("formats a date in NASA style", () => {
-    expect(toNASAStyleDate("2026-11-09")).toBe("Nov. 9, 2026");
+  it.each([
+    ["2025-01-01", "Jan. 1, 2025"],
+    ["2025-02-02", "Feb. 2, 2025"],
+    ["2025-03-03", "March 3, 2025"],
+    ["2025-04-04", "April 4, 2025"],
+    ["2025-05-05", "May 5, 2025"],
+    ["2025-06-06", "June 6, 2025"],
+    ["2025-07-07", "July 7, 2025"],
+    ["2025-08-08", "Aug. 8, 2025"],
+    ["2025-09-09", "Sept. 9, 2025"],
+    ["2025-10-10", "Oct. 10, 2025"],
+    ["2025-11-11", "Nov. 11, 2025"],
+    ["2025-12-12", "Dec. 12, 2025"],
+  ] as const)("formats %s as %s", (date, formatted) => {
+    expect(toNASAStyleDate(date)).toBe(formatted);
   });
 
-  it("spells out short month names", () => {
-    expect(toNASAStyleDate("2025-06-30")).toBe("June 30, 2025");
-  });
-
-  it("abbreviates September as Sept.", () => {
-    expect(toNASAStyleDate("2024-09-01")).toBe("Sept. 1, 2024");
+  it("drifts a date that does not exist to the next real date", () => {
+    expect(toNASAStyleDate("2026-02-30")).toBe("March 2, 2026");
   });
 });
 
