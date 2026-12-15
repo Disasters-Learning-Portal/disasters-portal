@@ -231,7 +231,7 @@ describe("makeCardDetailedProps", () => {
   const card: CardDetailedPropsArgs = {
     id: "story-1",
     contentType: "datastory",
-    title: "Data Story",
+    title: "Flooding in Texas",
     horizontalImage,
     verticalImage,
   };
@@ -239,7 +239,7 @@ describe("makeCardDetailedProps", () => {
   const contentTypeTag = { label: "Data Story", variant: "outline", borderColor: "base-light" };
   const cardProps = {
     id: "story-1",
-    title: "Data Story",
+    title: "Flooding in Texas",
     image: createElement(AppImage, {
       ...horizontalImage,
       fill: true,
@@ -257,51 +257,97 @@ describe("makeCardDetailedProps", () => {
     },
   };
 
-  it("tags themes, categories and content type, and links to the content page", () => {
+  it("returns only the card props", () => {
     const props = makeCardDetailedProps({
       ...card,
+      description: "Description",
       themes: ["prepare"],
       categories: ["severe weather"],
+      url: "https://example.com",
     });
     expect(props).toStrictEqual({
       ...cardProps,
+      description: "Description",
       tags: [
         { label: "Prepare", variant: "outline", borderColor: "base-light" },
         { label: "Severe Weather", variant: "outline", borderColor: "base-light" },
         contentTypeTag,
       ],
+      callToAction: { ...cardProps.callToAction, href: "https://example.com", isExternal: true },
     });
+  });
+
+  it("passes through card props (id, title, description) and native element props (style)", () => {
+    const props = makeCardDetailedProps({
+      ...card,
+      description: "Description",
+      style: { color: "red" },
+    });
+    expect(props.id).toBe(card.id);
+    expect(props.title).toBe(card.title);
+    expect(props.description).toBe("Description");
+    expect(props.style).toStrictEqual({ color: "red" });
+  });
+
+  it("wraps the horizontal image in AppImage and puts it on top", () => {
+    const props = makeCardDetailedProps(card);
+    expect(props.image).toStrictEqual(cardProps.image);
+    expect(props.imagePosition).toBe("top");
+  });
+
+  it("tags the themes, then the categories, then the content type", () => {
+    const props = makeCardDetailedProps({
+      ...card,
+      themes: ["prepare", "resilience"],
+      categories: ["severe weather"],
+    });
+    expect(props.tags).toStrictEqual([
+      { label: "Prepare", variant: "outline", borderColor: "base-light" },
+      { label: "Build Resilience", variant: "outline", borderColor: "base-light" },
+      { label: "Severe Weather", variant: "outline", borderColor: "base-light" },
+      contentTypeTag,
+    ]);
   });
 
   it("tags only the content type when themes and categories are left out", () => {
-    expect(makeCardDetailedProps(card)).toStrictEqual(cardProps);
+    expect(makeCardDetailedProps(card).tags).toStrictEqual([contentTypeTag]);
+  });
+
+  it("links to the content page with AppLink when there is no url", () => {
+    expect(makeCardDetailedProps(card).callToAction).toStrictEqual(cardProps.callToAction);
   });
 
   it("links to the url and marks it external", () => {
-    const props = makeCardDetailedProps({ ...card, url: "https://example.com" });
-    expect(props).toStrictEqual({
-      ...cardProps,
-      callToAction: { ...cardProps.callToAction, href: "https://example.com", isExternal: true },
-    });
+    const { callToAction } = makeCardDetailedProps({ ...card, url: "https://example.com" });
+    expect(callToAction?.href).toBe("https://example.com");
+    expect(callToAction?.isExternal).toBe(true);
   });
 });
 
 describe("makeCardDetailedImageLeftProps", () => {
-  it("puts the vertical image on the left, with the tags and the link", () => {
+  const card: CardDetailedPropsArgs = {
+    id: "story-1",
+    contentType: "datastory",
+    title: "Flooding in Texas",
+    horizontalImage,
+    verticalImage,
+  };
+
+  const image = createElement(AppImage, { ...verticalImage, fill: true, sizes: "200px" });
+
+  it("returns only the card props", () => {
     const props = makeCardDetailedImageLeftProps({
-      id: "story-1",
-      contentType: "datastory",
-      title: "Data Story",
-      horizontalImage,
-      verticalImage,
+      ...card,
+      description: "Description",
       themes: ["prepare"],
       categories: ["severe weather"],
       url: "https://example.com",
     });
     expect(props).toStrictEqual({
       id: "story-1",
-      title: "Data Story",
-      image: createElement(AppImage, { ...verticalImage, fill: true, sizes: "200px" }),
+      title: "Flooding in Texas",
+      description: "Description",
+      image,
       imagePosition: "left",
       tags: [
         { label: "Prepare", variant: "outline", borderColor: "base-light" },
@@ -316,6 +362,23 @@ describe("makeCardDetailedImageLeftProps", () => {
         isExternal: true,
         as: AppLink,
       },
+    });
+  });
+
+  it("wraps the vertical image in AppImage and puts it on the left", () => {
+    const props = makeCardDetailedImageLeftProps(card);
+    expect(props.image).toStrictEqual(image);
+    expect(props.imagePosition).toBe("left");
+  });
+
+  it("links to the content page with AppLink when there is no url", () => {
+    expect(makeCardDetailedImageLeftProps(card).callToAction).toStrictEqual({
+      href: "/news-events-stories/story-1",
+      label: "View Data Story",
+      variant: "arrow",
+      color: "secondary",
+      isExternal: false,
+      as: AppLink,
     });
   });
 });
