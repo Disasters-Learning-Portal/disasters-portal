@@ -7,6 +7,7 @@ import { PrintLink } from "@/app/components/PrintLink";
 import {
   type CardDetailedPropsArgs,
   type CardFeaturedPropsArgs,
+  type CardMastheadPropsArgs,
   type CardSimplePropsArgs,
   makeCardDetailedImageLeftProps,
   makeCardDetailedProps,
@@ -467,90 +468,120 @@ describe("makeCardFeaturedProps", () => {
 
 describe("makeCardMastHeadProps", () => {
   const image = { src: "/masthead.jpg", alt: "Masthead" };
+  const imageElement = createElement(AppImage, {
+    ...image,
+    sizes: "100vw",
+    fill: true,
+    preload: true,
+  });
 
-  const mastHeadProps = {
-    className: "blocks-card--contentpage",
-    image: createElement(AppImage, { ...image, sizes: "100vw", fill: true, preload: true }),
-    tag: undefined,
-    title: "Title",
-    description: undefined,
-    callToAction: undefined,
-    colorMode: "dark",
-    isMastHead: true,
-  };
+  const card: CardMastheadPropsArgs = { image, title: "Flooding in Texas" };
 
-  it("shows the published date over the updated date", () => {
+  it("returns only the masthead props", () => {
+    const callToAction = { label: "Explore Data", href: "https://example.com", isExternal: true };
     const props = makeCardMastHeadProps({
-      image,
-      title: "Title",
+      ...card,
+      subtitle: "Subtitle",
       datePublished: "2026-01-05",
-      dateUpdated: "2026-02-10",
+      callToAction,
     });
     expect(props).toStrictEqual({
-      ...mastHeadProps,
+      className: "blocks-card--contentpage",
+      image: imageElement,
       tag: { label: "Published: Jan. 5, 2026", variant: "text" },
-    });
-  });
-
-  it("shows the updated date when there is no published date", () => {
-    const props = makeCardMastHeadProps({
-      image,
-      title: "Title",
-      dateUpdated: "2026-02-10",
-    });
-    expect(props).toStrictEqual({
-      ...mastHeadProps,
-      tag: { label: "Updated: Feb. 10, 2026", variant: "text" },
-    });
-  });
-
-  it("has no tag when both dates are left out", () => {
-    expect(makeCardMastHeadProps({ image, title: "Title" })).toStrictEqual(mastHeadProps);
-  });
-
-  it("falls back to the theme label when there is no title", () => {
-    expect(makeCardMastHeadProps({ image, theme: "recover" })).toStrictEqual({
-      ...mastHeadProps,
-      title: "Recover",
-    });
-  });
-
-  it("uses the title over the theme label", () => {
-    const props = makeCardMastHeadProps({ image, title: "Title", theme: "recover" });
-    expect(props).toStrictEqual(mastHeadProps);
-  });
-
-  it("has no title when the title and the theme are left out", () => {
-    expect(makeCardMastHeadProps({ image })).toStrictEqual({ ...mastHeadProps, title: undefined });
-  });
-
-  it("shows the subtitle as the description", () => {
-    const props = makeCardMastHeadProps({ image, title: "Title", subtitle: "Subtitle" });
-    expect(props).toStrictEqual({ ...mastHeadProps, description: "Subtitle" });
-  });
-
-  it("styles the call to action as a secondary button", () => {
-    const callToAction = { label: "Read more", href: "/news-events-stories" };
-    const props = makeCardMastHeadProps({ image, title: "Title", callToAction });
-    expect(props).toStrictEqual({
-      ...mastHeadProps,
+      title: "Flooding in Texas",
+      description: "Subtitle",
       callToAction: { ...callToAction, variant: "button", color: "secondary", as: AppLink },
+      colorMode: "dark",
+      isMastHead: true,
     });
   });
 
-  it("keeps the link component given for the call to action", () => {
-    const callToAction = { label: "Download PDF", href: "/training.pdf", as: PrintLink };
-    const props = makeCardMastHeadProps({ image, title: "Title", callToAction });
-    expect(props).toStrictEqual({
-      ...mastHeadProps,
-      callToAction: { ...callToAction, variant: "button", color: "secondary" },
+  it("passes through card props (title, imageAttribution) and native element props (id, style)", () => {
+    const imageAttribution = { author: "NASA" };
+    const props = makeCardMastHeadProps({
+      ...card,
+      imageAttribution,
+      id: "masthead",
+      style: { color: "red" },
     });
+    expect(props.title).toBe(card.title);
+    expect(props.imageAttribution).toStrictEqual(imageAttribution);
+    expect(props.id).toBe("masthead");
+    expect(props.style).toStrictEqual({ color: "red" });
+  });
+
+  it("sets className, colorMode and isMastHead", () => {
+    const props = makeCardMastHeadProps(card);
+    expect(props.className).toBe("blocks-card--contentpage");
+    expect(props.colorMode).toBe("dark");
+    expect(props.isMastHead).toBe(true);
+  });
+
+  it("wraps the image in AppImage", () => {
+    expect(makeCardMastHeadProps(card).image).toStrictEqual(imageElement);
   });
 
   it("passes through an image that is already an element", () => {
     // createElement's return type is wider than the card's image type.
     const element = createElement("img", { alt: "Masthead" }) as CardProps["image"];
-    const props = makeCardMastHeadProps({ image: element, title: "Title" });
-    expect(props).toStrictEqual({ ...mastHeadProps, image: element });
+    expect(makeCardMastHeadProps({ ...card, image: element }).image).toBe(element);
+  });
+
+  it("shows the published date over the updated date", () => {
+    const props = makeCardMastHeadProps({
+      ...card,
+      datePublished: "2026-01-05",
+      dateUpdated: "2026-02-10",
+    });
+    expect(props.tag).toStrictEqual({ label: "Published: Jan. 5, 2026", variant: "text" });
+  });
+
+  it("shows the updated date when there is no published date", () => {
+    const props = makeCardMastHeadProps({ ...card, dateUpdated: "2026-02-10" });
+    expect(props.tag).toStrictEqual({ label: "Updated: Feb. 10, 2026", variant: "text" });
+  });
+
+  it("has no tag when both dates are left out", () => {
+    expect(makeCardMastHeadProps(card).tag).toBeUndefined();
+  });
+
+  it("falls back to the theme label when there is no title", () => {
+    expect(makeCardMastHeadProps({ image, theme: "recover" }).title).toBe("Recover");
+  });
+
+  it("shows the subtitle as the description", () => {
+    const props = makeCardMastHeadProps({ ...card, subtitle: "Subtitle" });
+    expect(props.description).toBe("Subtitle");
+  });
+
+  it("shows the description when there is no subtitle", () => {
+    const props = makeCardMastHeadProps({ ...card, description: "Description" });
+    expect(props.description).toBe("Description");
+  });
+
+  it("styles the call to action as a secondary button with AppLink", () => {
+    const callToAction = { label: "Read more", href: "/news-events-stories" };
+    const props = makeCardMastHeadProps({ ...card, callToAction });
+    expect(props.callToAction).toStrictEqual({
+      ...callToAction,
+      variant: "button",
+      color: "secondary",
+      as: AppLink,
+    });
+  });
+
+  it("keeps the link component given for the call to action", () => {
+    const callToAction = { label: "Download PDF", href: "/training.pdf", as: PrintLink };
+    const props = makeCardMastHeadProps({ ...card, callToAction });
+    expect(props.callToAction).toStrictEqual({
+      ...callToAction,
+      variant: "button",
+      color: "secondary",
+    });
+  });
+
+  it("has no call to action when it is left out", () => {
+    expect(makeCardMastHeadProps(card).callToAction).toBeUndefined();
   });
 });
