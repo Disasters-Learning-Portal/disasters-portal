@@ -24,4 +24,5 @@ export const VERTICAL_IMAGE_RATIO_RANGE = { min: 1.49, max: 2.55 }; // TODO: set
  * Placeholder image src used while authoring new content. Validation tests
  * that enforce filename conventions skip entries still using this.
  */
-export const EVENT_TEMPLATE_HERO_IMAGE_SRC = "/img/event/template-hero.webp";
+export const PLACEHOLDER_HORIZONTAL_SRC = "/img/placeholder/template-horizontal.webp";
+export const PLACEHOLDER_VERTICAL_SRC = "/img/placeholder/template-vertical.webp";
