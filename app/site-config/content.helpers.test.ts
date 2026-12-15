@@ -6,6 +6,7 @@ import { AppLink } from "@/app/components/AppLink";
 import { PrintLink } from "@/app/components/PrintLink";
 import {
   type CardDetailedPropsArgs,
+  type CardFeaturedPropsArgs,
   type CardSimplePropsArgs,
   makeCardDetailedImageLeftProps,
   makeCardDetailedProps,
@@ -384,66 +385,83 @@ describe("makeCardDetailedImageLeftProps", () => {
 });
 
 describe("makeCardFeaturedProps", () => {
-  const callToAction = { label: "Read more", href: "/news-events-stories" };
-  const callToActionSecondary = { label: "Learn more", href: "/about" };
+  const callToAction = { label: "Learn More", href: "/news-events-stories/finding-floods" };
+  const callToActionSecondary = { label: "View Data", href: "/data-gallery" };
   const image = { src: "/featured.jpg", alt: "Featured" };
 
-  const featuredProps = {
-    id: "featured-1",
-    callToAction: { ...callToAction, variant: "arrow", color: "secondary", as: AppLink },
-    callToActionSecondary: {
-      ...callToActionSecondary,
-      variant: "arrow",
-      color: "secondary",
-      as: AppLink,
-    },
-    image: createElement(AppImage, {
-      ...image,
-      sizes: "(max-width: 640px) 100vw, (max-width: 1400px) 50vw, 700px",
-      fill: true,
-      style: { objectFit: "cover" },
-    }),
-    imagePosition: "right",
-    title: "Featured",
-  };
+  const card: CardFeaturedPropsArgs = { id: "finding-floods", title: "Finding the Floods" };
 
-  it("styles links as arrows and puts the image on the right by default", () => {
-    const props = makeCardFeaturedProps({
-      id: "featured-1",
-      title: "Featured",
-      callToAction,
-      callToActionSecondary,
-      image,
-    });
-    expect(props).toStrictEqual(featuredProps);
+  const arrowLinkProps = { variant: "arrow", color: "secondary", as: AppLink };
+  const imageElement = createElement(AppImage, {
+    ...image,
+    sizes: "(max-width: 640px) 100vw, (max-width: 1400px) 50vw, 700px",
+    fill: true,
+    style: { objectFit: "cover" },
   });
 
-  it("puts the image on the left when asked", () => {
+  it("returns only the card props", () => {
     const props = makeCardFeaturedProps({
-      id: "featured-1",
-      title: "Featured",
+      ...card,
+      description: "Description",
       callToAction,
-      callToActionSecondary,
       image,
-      imagePosition: "left",
+      imagePosition: "right",
     });
-    expect(props).toStrictEqual({ ...featuredProps, imagePosition: "left" });
+    expect(props).toStrictEqual({
+      id: "finding-floods",
+      title: "Finding the Floods",
+      description: "Description",
+      callToAction: { ...callToAction, ...arrowLinkProps },
+      callToActionSecondary: undefined,
+      image: imageElement,
+      imagePosition: "right",
+    });
+  });
+
+  it("passes through card props (id, title, description, imageAttribution) and native element props (style)", () => {
+    const imageAttribution = { author: "NASA" };
+    const props = makeCardFeaturedProps({
+      ...card,
+      description: "Description",
+      imageAttribution,
+      style: { color: "red" },
+    });
+    expect(props.id).toBe(card.id);
+    expect(props.title).toBe(card.title);
+    expect(props.description).toBe("Description");
+    expect(props.imageAttribution).toStrictEqual(imageAttribution);
+    expect(props.style).toStrictEqual({ color: "red" });
+  });
+
+  it("styles the call to action as an arrow link with AppLink", () => {
+    const props = makeCardFeaturedProps({ ...card, callToAction });
+    expect(props.callToAction).toStrictEqual({ ...callToAction, ...arrowLinkProps });
+  });
+
+  it("styles the secondary call to action as an arrow link with AppLink", () => {
+    const props = makeCardFeaturedProps({ ...card, callToActionSecondary });
+    expect(props.callToActionSecondary).toStrictEqual({
+      ...callToActionSecondary,
+      ...arrowLinkProps,
+    });
+  });
+
+  it("has no calls to action when they are left out", () => {
+    const props = makeCardFeaturedProps(card);
+    expect(props.callToAction).toBeUndefined();
+    expect(props.callToActionSecondary).toBeUndefined();
+  });
+
+  it("wraps the image in AppImage and puts it on the right by default", () => {
+    const props = makeCardFeaturedProps({ ...card, image });
+    expect(props.image).toStrictEqual(imageElement);
+    expect(props.imagePosition).toBe("right");
   });
 
   it("has no image position without an image", () => {
-    const props = makeCardFeaturedProps({
-      id: "featured-1",
-      title: "Featured",
-      imagePosition: "left",
-    });
-    expect(props).toStrictEqual({
-      id: "featured-1",
-      callToAction: undefined,
-      callToActionSecondary: undefined,
-      image: undefined,
-      imagePosition: undefined,
-      title: "Featured",
-    });
+    const props = makeCardFeaturedProps({ ...card, imagePosition: "left" });
+    expect(props.image).toBeUndefined();
+    expect(props.imagePosition).toBeUndefined();
   });
 });
 
