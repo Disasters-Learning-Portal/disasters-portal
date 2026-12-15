@@ -130,7 +130,7 @@ describe("makeCardSimpleProps", () => {
   const card: CardSimplePropsArgs = {
     id: "story-1",
     contentType: "story",
-    title: "Story",
+    title: "Flooding in Texas",
     horizontalImage,
     verticalImage,
   };
@@ -138,7 +138,7 @@ describe("makeCardSimpleProps", () => {
   const cardImageProps = { fill: true, sizes: "(max-width: 1400px) 100vw, 1400px" };
   const cardProps = {
     id: "story-1",
-    title: "Story",
+    title: "Flooding in Texas",
     horizontalImage: createElement(AppImage, { ...horizontalImage, ...cardImageProps }),
     verticalImage: createElement(AppImage, { ...verticalImage, ...cardImageProps }),
     colorMode: "dark",
@@ -149,35 +149,81 @@ describe("makeCardSimpleProps", () => {
     description: undefined,
   };
 
-  it("links to the content page when there is no url", () => {
-    expect(makeCardSimpleProps(card)).toStrictEqual(cardProps);
+  it("returns only the card props", () => {
+    const props = makeCardSimpleProps({
+      ...card,
+      themes: ["respond", "recover"],
+      subtitle: "Subtitle",
+      url: "https://example.com",
+    });
+    expect(props).toStrictEqual({
+      ...cardProps,
+      tag: { label: "Respond", variant: "text" },
+      href: "https://example.com",
+      isExternal: true,
+      description: "Subtitle",
+    });
   });
 
-  it("links to the url and marks it external", () => {
+  it("passes through card props (id, title, titleAs) and native element props (style)", () => {
+    const props = makeCardSimpleProps({ ...card, titleAs: "h4", style: { color: "red" } });
+    expect(props.id).toBe(card.id);
+    expect(props.title).toBe(card.title);
+    expect(props.titleAs).toBe("h4");
+    expect(props.style).toStrictEqual({ color: "red" });
+  });
+
+  it("sets colorMode to dark", () => {
+    expect(makeCardSimpleProps(card).colorMode).toBe("dark");
+  });
+
+  it("wraps both images in AppImage", () => {
+    const props = makeCardSimpleProps(card);
+    expect(props.horizontalImage).toStrictEqual(cardProps.horizontalImage);
+    expect(props.verticalImage).toStrictEqual(cardProps.verticalImage);
+  });
+
+  it("links to the content page with AppLink when there is no url", () => {
+    const props = makeCardSimpleProps(card);
+    expect(props.href).toBe("/news-events-stories/story-1");
+    expect(props.isExternal).toBe(false);
+    expect(props.as).toBe(AppLink);
+  });
+
+  it("links to the url with AppLink and marks it external", () => {
     const props = makeCardSimpleProps({ ...card, url: "https://example.com" });
-    expect(props).toStrictEqual({ ...cardProps, href: "https://example.com", isExternal: true });
+    expect(props.href).toBe("https://example.com");
+    expect(props.isExternal).toBe(true);
+    expect(props.as).toBe(AppLink);
   });
 
-  it("tags with the explicit tag, then the first theme, then the content type", () => {
-    const withTagAndTheme = makeCardSimpleProps({ ...card, tag: "active", themes: ["respond"] });
-    expect(withTagAndTheme).toStrictEqual({
-      ...cardProps,
-      tag: { label: "Active", variant: "text" },
-    });
-    expect(makeCardSimpleProps({ ...card, themes: ["resilience"] })).toStrictEqual({
-      ...cardProps,
-      tag: { label: "Build Resilience", variant: "text" },
-    });
-    expect(makeCardSimpleProps(card)).toStrictEqual(cardProps);
+  it("tags with the explicit tag", () => {
+    const props = makeCardSimpleProps({ ...card, contentType: "event", tag: "active" });
+    expect(props.tag).toStrictEqual({ label: "Active", variant: "text" });
   });
 
-  it("shows the subtitle, falling back to the description", () => {
+  it("tags with the theme when there is no explicit tag", () => {
+    const props = makeCardSimpleProps({ ...card, themes: ["resilience"] });
+    expect(props.tag).toStrictEqual({ label: "Build Resilience", variant: "text" });
+  });
+
+  it("tags with the first theme when there are several", () => {
+    const props = makeCardSimpleProps({ ...card, themes: ["resilience", "prepare"] });
+    expect(props.tag).toStrictEqual({ label: "Build Resilience", variant: "text" });
+  });
+
+  it("tags with the content type when there is no explicit tag or theme", () => {
+    expect(makeCardSimpleProps(card).tag).toStrictEqual({ label: "Story", variant: "text" });
+  });
+
+  it("shows the subtitle over the description", () => {
     const withBoth = { ...card, subtitle: "Subtitle", description: "Description" };
-    expect(makeCardSimpleProps(withBoth)).toStrictEqual({ ...cardProps, description: "Subtitle" });
-    expect(makeCardSimpleProps({ ...card, description: "Description" })).toStrictEqual({
-      ...cardProps,
-      description: "Description",
-    });
+    expect(makeCardSimpleProps(withBoth).description).toBe("Subtitle");
+  });
+
+  it("shows the description when there is no subtitle", () => {
+    const props = makeCardSimpleProps({ ...card, description: "Description" });
+    expect(props.description).toBe("Description");
   });
 });
 
