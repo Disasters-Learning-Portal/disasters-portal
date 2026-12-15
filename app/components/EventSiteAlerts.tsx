@@ -10,30 +10,49 @@ export type EventSiteAlertProps = Pick<
   "id" | "title" | "activationStartDate" | "activationEndDate"
 >;
 
+const dismissalKey = ({ id, activationStartDate }: EventSiteAlertProps) =>
+  `event-site-alert-dismissed:${id}:${activationStartDate}`;
+
+// Browsers that block site data throw on any storage access.
+const isDismissed = (event: EventSiteAlertProps) => {
+  try {
+    return localStorage.getItem(dismissalKey(event)) !== null;
+  } catch {
+    return false;
+  }
+};
+
+const saveDismissal = (event: EventSiteAlertProps) => {
+  try {
+    localStorage.setItem(dismissalKey(event), "true");
+  } catch {}
+};
+
 export function EventSiteAlerts({ eventSiteAlerts }: { eventSiteAlerts: EventSiteAlertProps[] }) {
-  // Pages are built at deploy time, so the dates are checked in the browser.
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => setIsMounted(true), []);
+  // Pages are built at deploy time, so dates and dismissals are checked in the browser.
+  const [visibleAlerts, setVisibleAlerts] = useState<EventSiteAlertProps[]>([]);
+  useEffect(() => {
+    setVisibleAlerts(
+      eventSiteAlerts.filter((event) => isEventActive(event) && !isDismissed(event)),
+    );
+  }, [eventSiteAlerts]);
 
   return (
     <div>
-      {isMounted &&
-        eventSiteAlerts
-          .filter((event) => isEventActive(event))
-          .map(({ id, title }) => (
-            <SiteAlert
-              key={id}
-              title="Notice"
-              callToAction={{
-                label: "View Event Page",
-                href: `${CONTENT_TYPES.event.route}/${id}`,
-                as: AppLink,
-              }}
-              onDismiss={() => {}}
-            >
-              The NASA Disasters Program is supporting response for {title}.
-            </SiteAlert>
-          ))}
+      {visibleAlerts.map((event) => (
+        <SiteAlert
+          key={event.id}
+          title="Notice"
+          callToAction={{
+            label: "View Event Page",
+            href: `${CONTENT_TYPES.event.route}/${event.id}`,
+            as: AppLink,
+          }}
+          onDismiss={() => saveDismissal(event)}
+        >
+          The NASA Disasters Program is supporting response for {event.title}.
+        </SiteAlert>
+      ))}
     </div>
   );
 }
