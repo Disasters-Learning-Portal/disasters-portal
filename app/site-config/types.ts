@@ -278,7 +278,7 @@ export type EventContent = Omit<InternalCardContent, "contentType"> &
     isLatest?: boolean;
     /**
      * Activation Start Date: when NASA Disasters began responding to the Disaster.
-     * Every page shows a notice for the event from the start until the end, if there is one.
+     * Every page shows a site alert for the event from the start until the end, if there is one.
      * @label START DATE
      */
     activationStartDate: UTCDateTimeString;

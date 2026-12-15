@@ -2,7 +2,7 @@ import { Footer } from "@teamimpact/veda-ui-blocks";
 import type { Metadata } from "next";
 import "@teamimpact/veda-ui-blocks/hds.css";
 
-import { AppLink, EventNotices, HeaderWithCurrentPath } from "@/app/components";
+import { AppLink, EventSiteAlerts, HeaderWithCurrentPath } from "@/app/components";
 import { withBasePath } from "@/app/site-config/env.helpers";
 import { EVENTS } from "@/app/site-config/event";
 import { MOCK_FOOTER_PROPS } from "@/app/site-config/footer";
@@ -32,11 +32,11 @@ export default function RootLayout({
         style={{
           display: "grid",
           gridTemplateRows:
-            "auto auto auto 1fr auto" /* banner, event notices, header, main, footer */,
+            "auto auto auto 1fr auto" /* banner, event site alerts, header, main, footer */,
         }}
       >
-        <EventNotices
-          events={EVENTS.map(({ id, title, activationStartDate, activationEndDate }) => ({
+        <EventSiteAlerts
+          eventSiteAlerts={EVENTS.map(({ id, title, activationStartDate, activationEndDate }) => ({
             id,
             title,
             activationStartDate,

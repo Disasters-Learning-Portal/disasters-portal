@@ -5,12 +5,12 @@ import { AppLink } from "@/app/components/AppLink";
 import { isEventActive } from "@/app/site-config/event/event.helpers";
 import { CONTENT_TYPES, type EventContent } from "@/app/site-config/types";
 
-export type EventNotice = Pick<
+export type EventSiteAlertProps = Pick<
   EventContent,
   "id" | "title" | "activationStartDate" | "activationEndDate"
 >;
 
-export function EventNotices({ events }: { events: EventNotice[] }) {
+export function EventSiteAlerts({ eventSiteAlerts }: { eventSiteAlerts: EventSiteAlertProps[] }) {
   // Pages are built at deploy time, so the end date is checked in the browser.
   const [now, setNow] = useState<number>();
   useEffect(() => setNow(Date.now()), []);
@@ -18,7 +18,7 @@ export function EventNotices({ events }: { events: EventNotice[] }) {
   return (
     <div>
       {now &&
-        events
+        eventSiteAlerts
           .filter((event) => isEventActive(event, now))
           .map(({ id, title }) => (
             <SiteAlert
