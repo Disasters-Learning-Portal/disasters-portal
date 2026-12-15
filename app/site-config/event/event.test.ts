@@ -6,7 +6,9 @@ import {
   CONTENT_DESCRIPTION_MAX_LENGTH,
   CONTENT_TITLE_MAX_LENGTH,
   HORIZONTAL_IMAGE_RATIO_RANGE,
-  EVENT_TEMPLATE_HERO_IMAGE_SRC as TEMPLATE_HERO_IMAGE_SRC,
+  PLACEHOLDER_HORIZONTAL_SRC,
+  PLACEHOLDER_VERTICAL_SRC,
+  VERTICAL_IMAGE_RATIO_RANGE,
 } from "@/app/site-config/content.constants";
 import type { EventContent as ContentType } from "@/app/site-config/types";
 import { EVENTS as CONTENT_BARREL } from "./index";
@@ -68,12 +70,12 @@ describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) =
   );
 
   describe("horizontalImage", () => {
-    const isTemplate = content.horizontalImage.src === TEMPLATE_HERO_IMAGE_SRC;
+    const isTemplate = content.horizontalImage.src === PLACEHOLDER_HORIZONTAL_SRC;
     if (isTemplate) {
-      console.warn(`${CONTENT_TYPE_NAME} '${content.id}' is still using the template hero image`);
+      console.warn(`${CONTENT_TYPE_NAME} '${content.id}' is still using the placeholder image`);
     }
 
-    it(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
+    it.skipIf(isTemplate)(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
       expect(path.dirname(content.horizontalImage.src)).toBe(`/img/${CONTENT_TYPE_NAME}`);
     });
 
@@ -92,6 +94,34 @@ describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) =
       const ratio = width / height;
       expect(ratio).toBeGreaterThanOrEqual(HORIZONTAL_IMAGE_RATIO_RANGE.min);
       expect(ratio).toBeLessThanOrEqual(HORIZONTAL_IMAGE_RATIO_RANGE.max);
+    });
+  });
+
+  describe("verticalImage", () => {
+    const isTemplate = content.verticalImage.src === PLACEHOLDER_VERTICAL_SRC;
+    if (isTemplate) {
+      console.warn(`${CONTENT_TYPE_NAME} '${content.id}' is still using the placeholder image`);
+    }
+
+    it.skipIf(isTemplate)(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
+      expect(path.dirname(content.verticalImage.src)).toBe(`/img/${CONTENT_TYPE_NAME}`);
+    });
+
+    it.skipIf(isTemplate)(`has a filename prefixed with the ${CONTENT_TYPE_NAME} id`, () => {
+      const filename = path.basename(
+        content.verticalImage.src,
+        path.extname(content.verticalImage.src),
+      );
+      expect(filename.startsWith(content.id)).toBe(true);
+    });
+
+    it(`has a width-to-height ratio between ${VERTICAL_IMAGE_RATIO_RANGE.min} and ${VERTICAL_IMAGE_RATIO_RANGE.max}`, () => {
+      const { width, height } = imageSize(
+        readFileSync(path.join(PUBLIC_DIR, content.verticalImage.src)),
+      );
+      const ratio = width / height;
+      expect(ratio).toBeGreaterThanOrEqual(VERTICAL_IMAGE_RATIO_RANGE.min);
+      expect(ratio).toBeLessThanOrEqual(VERTICAL_IMAGE_RATIO_RANGE.max);
     });
   });
 });
