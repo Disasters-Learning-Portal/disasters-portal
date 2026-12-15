@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppImage } from "@/app/components/AppImage";
 import { AppLink } from "@/app/components/AppLink";
 import type { EventContent } from "@/app/site-config/types";
@@ -23,7 +23,7 @@ const requiredOnlyEvent: EventContent = {
   themes: ["respond"],
   categories: ["flood"],
   dateUpdated: "2025-07-10",
-  activationStartDate: "2025-07-05T02:00:00Z",
+  activationStartDate: "2025-07-04",
   region: "Texas, USA",
 };
 
@@ -42,27 +42,43 @@ const fullEvent: EventContent = {
 };
 
 describe("isEventActive", () => {
-  const activationStartDate = "2026-12-10T18:00:00Z";
-  const event = { activationStartDate, activationEndDate: "2026-12-11T18:00:00Z" } as const;
+  const activationStartDate = "2026-12-10";
+  const event = { activationStartDate, activationEndDate: "2026-12-11" } as const;
 
-  it("is inactive before the activation start date", () => {
-    expect(isEventActive(event, Date.parse("2026-12-10T17:59:59.999Z"))).toBe(false);
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
-  it("is active from the activation start date on", () => {
-    expect(isEventActive(event, Date.parse("2026-12-10T18:00:00Z"))).toBe(true);
+  it("is inactive the day before the activation start date", () => {
+    vi.setSystemTime("2026-12-09T12:00:00Z");
+    expect(isEventActive(event)).toBe(false);
+  });
+
+  it("is active on the activation start date", () => {
+    vi.setSystemTime("2026-12-10T12:00:00Z");
+    expect(isEventActive(event)).toBe(true);
+  });
+
+  it("is active on the activation end date", () => {
+    vi.setSystemTime("2026-12-11T12:00:00Z");
+    expect(isEventActive(event)).toBe(true);
+  });
+
+  it("is inactive the day after the activation end date", () => {
+    vi.setSystemTime("2026-12-12T12:00:00Z");
+    expect(isEventActive(event)).toBe(false);
   });
 
   it("is active when there is no activation end date", () => {
-    expect(isEventActive({ activationStartDate }, Date.parse("2027-12-11T12:00:00Z"))).toBe(true);
+    vi.setSystemTime("2027-12-11T12:00:00Z");
+    expect(isEventActive({ activationStartDate })).toBe(true);
   });
 
-  it("is active before the activation end date", () => {
-    expect(isEventActive(event, Date.parse("2026-12-11T17:59:59.999Z"))).toBe(true);
-  });
-
-  it("is inactive from the activation end date on", () => {
-    expect(isEventActive(event, Date.parse("2026-12-11T18:00:00Z"))).toBe(false);
+  it("changes day at midnight Eastern time, not UTC", () => {
+    vi.setSystemTime("2026-12-12T04:59:59Z");
+    expect(isEventActive(event)).toBe(true);
+    vi.setSystemTime("2026-12-12T05:00:00Z");
+    expect(isEventActive(event)).toBe(false);
   });
 });
 
@@ -135,7 +151,7 @@ describe("transformEventToPageMastHeadProps", () => {
 });
 
 describe("transformEventToPageSidebarDetails", () => {
-  it("lists the region and the start date as the day in Eastern time", () => {
+  it("lists the region and the start date", () => {
     expect(transformEventToPageSidebarDetails(fullEvent)).toStrictEqual([
       { label: "Region", content: "Texas, USA" },
       { label: "Start Date", content: "July 4, 2025" },

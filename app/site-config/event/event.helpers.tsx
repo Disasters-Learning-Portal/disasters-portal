@@ -1,21 +1,19 @@
 import type { SidebarDetail } from "@/app/components/PageSidebar";
 import {
+  contentToday,
   makeCardMastHeadProps,
   makeCardSimpleProps,
-  toEasternDate,
   toNASAStyleDate,
 } from "@/app/site-config/content.helpers";
 import type { EventContent } from "@/app/site-config/types";
 
-export const isEventActive = (
-  {
-    activationStartDate,
-    activationEndDate,
-  }: Pick<EventContent, "activationStartDate" | "activationEndDate">,
-  now: number,
-): boolean =>
-  Date.parse(activationStartDate) <= now &&
-  (!activationEndDate || now < Date.parse(activationEndDate));
+export const isEventActive = ({
+  activationStartDate,
+  activationEndDate,
+}: Pick<EventContent, "activationStartDate" | "activationEndDate">): boolean => {
+  const today = contentToday();
+  return activationStartDate <= today && (!activationEndDate || today <= activationEndDate);
+};
 
 export const transformEventToCardSimpleMiniProps = (
   event: EventContent,
@@ -49,7 +47,7 @@ export const transformEventToPageSidebarDetails = (event: EventContent): Sidebar
 
   return [
     { label: "Region", content: region },
-    { label: "Start Date", content: toNASAStyleDate(toEasternDate(activationStartDate)) },
+    { label: "Start Date", content: toNASAStyleDate(activationStartDate) },
   ];
 };
 

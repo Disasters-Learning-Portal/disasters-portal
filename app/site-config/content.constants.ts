@@ -20,3 +20,9 @@ export const HORIZONTAL_IMAGE_RATIO_RANGE = { min: 1.49, max: 2.55 };
  * that enforce filename conventions skip entries still using this.
  */
 export const EVENT_TEMPLATE_HERO_IMAGE_SRC = "/img/event/template-hero.webp";
+
+/**
+ * Timezone that decides which day "today" is for content dates, per the NASA Stylebook Eastern default.
+ * Changing it shifts every content date, see docs/adr/0001-content-dates.md.
+ */
+export const CONTENT_TIMEZONE = "America/New_York";

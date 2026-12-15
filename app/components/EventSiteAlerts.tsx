@@ -11,15 +11,15 @@ export type EventSiteAlertProps = Pick<
 >;
 
 export function EventSiteAlerts({ eventSiteAlerts }: { eventSiteAlerts: EventSiteAlertProps[] }) {
-  // Pages are built at deploy time, so the end date is checked in the browser.
-  const [now, setNow] = useState<number>();
-  useEffect(() => setNow(Date.now()), []);
+  // Pages are built at deploy time, so the dates are checked in the browser.
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => setIsMounted(true), []);
 
   return (
     <div>
-      {now &&
+      {isMounted &&
         eventSiteAlerts
-          .filter((event) => isEventActive(event, now))
+          .filter((event) => isEventActive(event))
           .map(({ id, title }) => (
             <SiteAlert
               key={id}

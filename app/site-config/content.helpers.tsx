@@ -6,6 +6,7 @@ import type {
 } from "@teamimpact/veda-ui-blocks";
 import { AppImage } from "@/app/components/AppImage";
 import { AppLink } from "@/app/components/AppLink";
+import { CONTENT_TIMEZONE } from "@/app/site-config/content.constants";
 import {
   type Category,
   CONTENT_THEMES,
@@ -17,7 +18,6 @@ import {
   type Image,
   type IterableItemWithId,
   type Theme,
-  type UTCDateTimeString,
 } from "@/app/site-config/types";
 import { isImage, isInternalContent, pickKeys } from "./typed.helpers";
 
@@ -347,9 +347,9 @@ export const toNASAStyleDate = (date: DateString) => {
   return `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 };
 
-/** NASA Stylebook: Eastern time is the default. The en-CA locale writes dates as YYYY-MM-DD. */
-export const toEasternDate = (date: UTCDateTimeString) =>
-  new Date(date).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) as DateString;
+/** The en-CA locale writes dates as YYYY-MM-DD. */
+export const contentToday = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone: CONTENT_TIMEZONE }) as DateString;
 
 export const toTitleCase = (str: string) =>
   str.toLowerCase().replace(/\b\w/g, (match) => match.toUpperCase());

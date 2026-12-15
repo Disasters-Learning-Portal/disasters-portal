@@ -29,8 +29,8 @@ export const EVENT__US_WINTER_STORM_JAN_2026: EventContent = {
 
   region: "U.S., North America",
 
-  activationStartDate: "2026-01-23T05:00:00Z",
-  activationEndDate: "2026-01-23T05:00:00Z",
+  activationStartDate: "2026-01-23",
+  activationEndDate: "2026-01-23",
 
   linkUSGovernment: {
     label: "Learn more",

@@ -67,12 +67,12 @@ describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) =
     },
   );
 
-  it.each(
-    (["activationStartDate", "activationEndDate"] as const).filter((field) => content[field]),
-  )("has a real UTC %s, as YYYY-MM-DDTHH:mm:ssZ", (field) => {
-    const date = String(content[field]);
-    expect(new Date(date).toISOString()).toBe(date.replace("Z", ".000Z"));
-  });
+  it.skipIf(content.activationEndDate === undefined)(
+    "has an activation end date on or after the start date",
+    () => {
+      expect(String(content.activationEndDate) >= content.activationStartDate).toBe(true);
+    },
+  );
 
   describe("horizontalImage", () => {
     const isTemplate = content.horizontalImage.src === TEMPLATE_HERO_IMAGE_SRC;

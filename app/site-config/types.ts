@@ -277,16 +277,17 @@ export type EventContent = Omit<InternalCardContent, "contentType"> &
     /** Adds the `active` tag to the event's card, except in the gallery. */
     isLatest?: boolean;
     /**
-     * Activation Start Date: when NASA Disasters began responding to the Disaster.
-     * Every page shows a site alert for the event from the start until the end, if there is one.
+     * Activation Start Date: the day NASA Disasters began responding to the Disaster.
+     * Every page shows a site alert for the event from this day.
      * @label START DATE
      */
-    activationStartDate: UTCDateTimeString;
+    activationStartDate: DateString;
     /**
-     * Activation End Date: when NASA Disasters stops responding to the Disaster.
+     * Activation End Date: the last day of NASA Disasters' response, planned or actual.
+     * The site alert shows through this day. Leave empty to keep showing it until an end date is set.
      * @label END DATE
      */
-    activationEndDate?: UTCDateTimeString;
+    activationEndDate?: DateString;
     /**
      * Locations impacted. Comma-delimited list. Shown in the sidebar.
      * @label REGION
@@ -353,6 +354,7 @@ export type Image = {
 
 /**
  * Content dates, authored as `YYYY-MM-DD` and formatted at render time.
+ * A calendar day in Eastern time, see docs/adr/0001-content-dates.md.
  * Checks shape, not the calendar: 2026-02-30 passes. Years stay at 20xx to keep
  * the union small enough for TypeScript to represent (ts2590).
  */
@@ -362,6 +364,3 @@ type YYYY = `20${ZeroToNine}${ZeroToNine}`;
 type MM = `0${OneToNine}` | `1${0 | 1 | 2}`;
 type DD = `0${OneToNine}` | `${1 | 2}${ZeroToNine}` | `3${0 | 1}`;
 export type DateString = `${YYYY}-${MM}-${DD}`;
-
-/** The time part stays loose to avoid ts2590, so the content tests check it. */
-export type UTCDateTimeString = `${DateString}T${string}Z`;

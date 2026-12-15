@@ -25,8 +25,8 @@ export const EVENT__TEXAS_FLOODS_JULY_2025: EventContent = {
   themes: ["respond"],
   categories: ["flood"],
   dateUpdated: "2025-07-09",
-  activationStartDate: "2025-07-04T04:00:00Z",
-  activationEndDate: "2025-07-04T04:00:00Z",
+  activationStartDate: "2025-07-04",
+  activationEndDate: "2025-07-04",
   linkUSGovernment: {
     label: "Learn more",
     href: "https://www.fema.gov/disaster/4879",
