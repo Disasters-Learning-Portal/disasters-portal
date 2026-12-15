@@ -4,7 +4,6 @@ import "@teamimpact/veda-ui-blocks/hds.css";
 
 import { AppLink, EventSiteAlerts, HeaderWithCurrentPath } from "@/app/components";
 import { withBasePath } from "@/app/site-config/env.helpers";
-import { EVENTS } from "@/app/site-config/event";
 import { MOCK_FOOTER_PROPS } from "@/app/site-config/footer";
 
 export const metadata: Metadata = {
@@ -35,14 +34,7 @@ export default function RootLayout({
             "auto auto auto 1fr auto" /* banner, event site alerts, header, main, footer */,
         }}
       >
-        <EventSiteAlerts
-          eventSiteAlerts={EVENTS.map(({ id, title, activationStartDate, activationEndDate }) => ({
-            id,
-            title,
-            activationStartDate,
-            activationEndDate,
-          }))}
-        />
+        <EventSiteAlerts />
         <HeaderWithCurrentPath />
         <main>{children}</main>
         <Footer {...MOCK_FOOTER_PROPS} linksAs={AppLink} />
