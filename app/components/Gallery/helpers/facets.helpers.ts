@@ -38,7 +38,7 @@ type FacetConfig = {
    * a single option cannot change results. Multi-value facets keep single
    * options: they can still exclude items with an empty taxonomy.
    */
-  hideWhenSingleOption?: boolean;
+  scalar?: boolean;
 };
 
 const FACETS: Record<keyof FacetSelection, FacetConfig> = {
@@ -68,7 +68,7 @@ const FACETS: Record<keyof FacetSelection, FacetConfig> = {
     title: "Content Type",
     options: Object.keys(CONTENT_TYPES),
     getItemValues: (item) => [item.contentType],
-    hideWhenSingleOption: true,
+    scalar: true,
   },
 };
 
@@ -80,7 +80,7 @@ export function getFacetLabel(value: string): string {
   return toTitleCase(value);
 }
 
-const FACET_KEYS = getTypedEntries(FACETS).map(([key]) => key);
+export const FACET_KEYS = getTypedEntries(FACETS).map(([key]) => key);
 
 export const FACET_PARAMS = FACET_KEYS.map((key) => FACETS[key].param);
 
@@ -176,7 +176,7 @@ export function listFacetOptions(
     toOptionGroup(key, { selected: selection[key], available: availableFacets[key] }),
   );
   const hasEnoughOptions = (group: FacetOptionGroup) =>
-    group.options.length >= (FACETS[group.key].hideWhenSingleOption ? 2 : 1);
+    group.options.length >= (FACETS[group.key].scalar ? 2 : 1);
   return groups.filter(hasEnoughOptions);
 }
 
