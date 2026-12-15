@@ -41,8 +41,8 @@ describe("toNASAStyleDate", () => {
     expect(toNASAStyleDate(date)).toBe(formatted);
   });
 
-  it("drifts a date that does not exist to the next real date", () => {
-    expect(toNASAStyleDate("2026-02-30")).toBe("March 2, 2026");
+  it("throws an error on an invalid date", () => {
+    expect(() => toNASAStyleDate("2026-02-30")).toThrow("Invalid date: 2026-02-30");
   });
 });
 

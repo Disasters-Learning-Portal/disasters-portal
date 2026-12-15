@@ -18,6 +18,7 @@ import {
   type IterableItemWithId,
   type Theme,
 } from "@/app/site-config/types";
+import { validateDateString } from "./content.validators";
 import { isImage, isInternalContent, pickKeys } from "./typed.helpers";
 
 // Takes in prop object with `children`, and rekeys as `label` for components with nested component props.
@@ -328,7 +329,8 @@ export const makeCardSimpleProps = ({
  * Formatted in UTC so the day never shifts.
  */
 export const toNASAStyleDate = (date: DateString) => {
-  const d = new Date(date);
+  validateDateString(date);
+  const dt = new Date(date);
   const months = [
     "Jan.",
     "Feb.",
@@ -343,7 +345,7 @@ export const toNASAStyleDate = (date: DateString) => {
     "Nov.",
     "Dec.",
   ];
-  return `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  return `${months[dt.getUTCMonth()]} ${dt.getUTCDate()}, ${dt.getUTCFullYear()}`;
 };
 
 export const toTitleCase = (str: string) =>
