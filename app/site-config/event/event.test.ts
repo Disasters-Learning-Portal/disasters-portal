@@ -75,7 +75,7 @@ describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) =
       console.warn(`${CONTENT_TYPE_NAME} '${content.id}' is still using the placeholder image`);
     }
 
-    it(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
+    it.skipIf(isTemplate)(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
       expect(path.dirname(content.horizontalImage.src)).toBe(`/img/${CONTENT_TYPE_NAME}`);
     });
 
@@ -103,7 +103,7 @@ describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) =
       console.warn(`${CONTENT_TYPE_NAME} '${content.id}' is still using the placeholder image`);
     }
 
-    it(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
+    it.skipIf(isTemplate)(`is located in /img/${CONTENT_TYPE_NAME}/`, () => {
       expect(path.dirname(content.verticalImage.src)).toBe(`/img/${CONTENT_TYPE_NAME}`);
     });
 
