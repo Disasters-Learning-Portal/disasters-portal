@@ -10,6 +10,7 @@ import { DATA__BLACK_MARBLE_HD } from "./data__black-marble-hd";
 import { DATA__CAPELLA_BACKSCATTER } from "./data__capella-backscatter";
 import { DATA__ECOSTRESS_LAND_SURFACE_TEMPERATURE } from "./data__ecostress-land-surface-temperature";
 import { DATA__GAIA } from "./data__gaia";
+import { DATA__GOES_SEVERE_STORM_SIGNATURE_DETECTION } from "./data__goes-severe-storm-signature-detection";
 import { DATA__GPM_IMERG_PRECIPITATION } from "./data__gpm-imerg-precipitation";
 import { DATA__HYDROSAR_S1_CLASSIFICATIONS } from "./data__hydrosar-s1-classifications";
 import { DATA__ICEYE_BACKSCATTER } from "./data__iceye-backscatter";
@@ -49,6 +50,8 @@ import { DATA__SENTINEL_2_SWIR } from "./data__sentinel-2-swir";
 import { DATA__SENTINEL_2_TRUE_COLOR } from "./data__sentinel-2-true-color";
 import { DATA__SKYSAT_COLOR_INFRARED } from "./data__skysat-color-infrared";
 import { DATA__SKYSAT_TRUE_COLOR } from "./data__skysat-true-color";
+import { DATA__SPORT_LIS_RSM } from "./data__sport-lis-rsm";
+import { DATA__SPORT_LIS_VSM_PCT } from "./data__sport-lis-vsm-percentile";
 import { DATA__UAVSAR_DISPLACEMENT } from "./data__uavsar-displacement";
 import { DATA__UAVSAR_QUICKLOOK_CLASSIFIED } from "./data__uavsar-quicklook-classified";
 import { DATA__UAVSAR_RGB } from "./data__uavsar-rgb";
@@ -71,6 +74,7 @@ export const DATA: DataContent[] = [
   DATA__CAPELLA_BACKSCATTER,
   DATA__ECOSTRESS_LAND_SURFACE_TEMPERATURE,
   DATA__GAIA,
+  DATA__GOES_SEVERE_STORM_SIGNATURE_DETECTION,
   DATA__GPM_IMERG_PRECIPITATION,
   DATA__HYDROSAR_S1_CLASSIFICATIONS,
   DATA__ICEYE_BACKSCATTER,
@@ -110,6 +114,8 @@ export const DATA: DataContent[] = [
   DATA__SENTINEL_2_TRUE_COLOR,
   DATA__SKYSAT_COLOR_INFRARED,
   DATA__SKYSAT_TRUE_COLOR,
+  DATA__SPORT_LIS_RSM,
+  DATA__SPORT_LIS_VSM_PCT,
   DATA__UAVSAR_DISPLACEMENT,
   DATA__UAVSAR_QUICKLOOK_CLASSIFIED,
   DATA__UAVSAR_RGB,
@@ -129,12 +135,14 @@ export const DATA__FLORIDA_FLOODING_DEC_2026: DataContent[] = [
   DATA__LANDSAT_TRUE_COLOR,
   DATA__SENTINEL_2_COLOR_INFRARED,
   DATA__SENTINEL_2_TRUE_COLOR,
+  DATA__SPORT_LIS_VSM_PCT,
 ];
 
 export const DATA__HURRICANE_ISAIAS_OCT_2026: DataContent[] = [
   DATA__BLACK_MARBLE_BLUE_YELLOW,
   DATA__BLACK_MARBLE_BRDF,
   DATA__BLACK_MARBLE_HD,
+  DATA__GOES_SEVERE_STORM_SIGNATURE_DETECTION,
   DATA__HYDROSAR_S1_CLASSIFICATIONS,
   DATA__LANDSAT_COLOR_INFRARED,
   DATA__LANDSAT_MNDWI,
@@ -143,6 +151,8 @@ export const DATA__HURRICANE_ISAIAS_OCT_2026: DataContent[] = [
   DATA__SENTINEL_2_COLOR_INFRARED,
   DATA__SENTINEL_2_TRUE_COLOR,
   DATA__SENTINEL_2_NDVI,
+  DATA__SPORT_LIS_RSM,
+  DATA__SPORT_LIS_VSM_PCT,
 ];
 
 export const DATA__VENEZUELA_EQ_JUN_2026: DataContent[] = [
