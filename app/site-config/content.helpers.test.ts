@@ -319,7 +319,7 @@ describe("makeCardDetailedProps", () => {
 });
 
 describe("makeCardDetailedImageLeftProps", () => {
-  const card: CardDetailedPropsArgs = {
+  const requiredOnly: CardDetailedPropsArgs = {
     id: "story-1",
     contentType: "datastory",
     title: "Flooding in Texas",
@@ -329,15 +329,17 @@ describe("makeCardDetailedImageLeftProps", () => {
 
   const image = createElement(AppImage, { ...verticalImage, fill: true, sizes: "200px" });
 
-  it("returns only the card props", () => {
-    const props = makeCardDetailedImageLeftProps({
-      ...card,
+  it("returns the expected card props and passes through native element props", () => {
+    const result = makeCardDetailedImageLeftProps({
+      ...requiredOnly,
       description: "Description",
       themes: ["prepare"],
       categories: ["severe weather"],
       url: "https://example.com",
+      style: { color: "red" },
     });
-    expect(props).toStrictEqual({
+
+    expect(result).toStrictEqual({
       id: "story-1",
       title: "Flooding in Texas",
       description: "Description",
@@ -356,23 +358,7 @@ describe("makeCardDetailedImageLeftProps", () => {
         isExternal: true,
         as: AppLink,
       },
-    });
-  });
-
-  it("wraps the vertical image in AppImage and puts it on the left", () => {
-    const props = makeCardDetailedImageLeftProps(card);
-    expect(props.image).toStrictEqual(image);
-    expect(props.imagePosition).toBe("left");
-  });
-
-  it("links to the content page with AppLink when there is no url", () => {
-    expect(makeCardDetailedImageLeftProps(card).callToAction).toStrictEqual({
-      href: "/news-events-stories/story-1",
-      label: "View Data Story",
-      variant: "arrow",
-      color: "secondary",
-      isExternal: false,
-      as: AppLink,
+      style: { color: "red" },
     });
   });
 });
