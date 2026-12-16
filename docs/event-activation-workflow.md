@@ -69,3 +69,5 @@ sequenceDiagram
         note over Portal: M-F (<1 hr)
     end
 ```
+
+Event page fields, including the activation dates, are in the [`EventContent` spec](content-specs/event.md).
