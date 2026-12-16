@@ -331,7 +331,7 @@ export const makeCardSimpleProps = ({
  */
 export const toNASAStyleDate = (date: DateString) => {
   validateDateString(date);
-  const dt = new Date(date);
+  const d = new Date(date);
   const months = [
     "Jan.",
     "Feb.",
@@ -346,7 +346,7 @@ export const toNASAStyleDate = (date: DateString) => {
     "Nov.",
     "Dec.",
   ];
-  return `${months[dt.getUTCMonth()]} ${dt.getUTCDate()}, ${dt.getUTCFullYear()}`;
+  return `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 };
 
 export const toTitleCase = (str: string) =>
