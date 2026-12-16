@@ -219,7 +219,7 @@ describe("makeCardSimpleProps", () => {
 });
 
 describe("makeCardDetailedProps", () => {
-  const card: CardDetailedPropsArgs = {
+  const requiredOnly: CardDetailedPropsArgs = {
     id: "story-1",
     contentType: "datastory",
     title: "Flooding in Texas",
@@ -228,7 +228,7 @@ describe("makeCardDetailedProps", () => {
   };
 
   const contentTypeTag = { label: "Data Story", variant: "outline", borderColor: "base-light" };
-  const cardProps = {
+  const expectedCardDetailedProps = {
     id: "story-1",
     title: "Flooding in Texas",
     image: createElement(AppImage, {
@@ -249,69 +249,72 @@ describe("makeCardDetailedProps", () => {
   };
 
   it("returns only the card props", () => {
-    const props = makeCardDetailedProps({
-      ...card,
-      description: "Description",
+    const result = makeCardDetailedProps({
+      ...requiredOnly,
       themes: ["prepare"],
       categories: ["severe weather"],
       url: "https://example.com",
     });
-    expect(props).toStrictEqual({
-      ...cardProps,
-      description: "Description",
-      tags: [
-        { label: "Prepare", variant: "outline", borderColor: "base-light" },
-        { label: "Severe Weather", variant: "outline", borderColor: "base-light" },
-        contentTypeTag,
-      ],
-      callToAction: { ...cardProps.callToAction, href: "https://example.com", isExternal: true },
-    });
+
+    expect(result).not.toHaveProperty("themes");
+    expect(result).not.toHaveProperty("categories");
+    expect(result).not.toHaveProperty("url");
   });
 
-  it("passes through card props (id, title, description) and native element props (style)", () => {
-    const props = makeCardDetailedProps({
-      ...card,
+  it("passes through CardDetailedProps (id, title, description) and native element props (style)", () => {
+    const result = makeCardDetailedProps({
+      ...requiredOnly,
       description: "Description",
       style: { color: "red" },
     });
-    expect(props.id).toBe(card.id);
-    expect(props.title).toBe(card.title);
-    expect(props.description).toBe("Description");
-    expect(props.style).toStrictEqual({ color: "red" });
+    expect(result.id).toBe(requiredOnly.id);
+    expect(result.title).toBe(requiredOnly.title);
+    expect(result.description).toBe("Description");
+    expect(result.style).toStrictEqual({ color: "red" });
   });
 
-  it("wraps the horizontal image in AppImage and puts it on top", () => {
-    const props = makeCardDetailedProps(card);
-    expect(props.image).toStrictEqual(cardProps.image);
-    expect(props.imagePosition).toBe("top");
+  it("wraps the horizontal image in AppImage and sets position to top", () => {
+    const result = makeCardDetailedProps(requiredOnly);
+    expect(result.image).toStrictEqual(expectedCardDetailedProps.image);
+    expect(result.imagePosition).toBe("top");
   });
 
   it("tags the themes, then the categories, then the content type", () => {
-    const props = makeCardDetailedProps({
-      ...card,
+    const result = makeCardDetailedProps({
+      ...requiredOnly,
       themes: ["prepare", "resilience"],
-      categories: ["severe weather"],
+      categories: ["severe weather", "cyclone"],
     });
-    expect(props.tags).toStrictEqual([
+    expect(result.tags).toStrictEqual([
       { label: "Prepare", variant: "outline", borderColor: "base-light" },
       { label: "Build Resilience", variant: "outline", borderColor: "base-light" },
       { label: "Severe Weather", variant: "outline", borderColor: "base-light" },
+      { label: "Cyclone", variant: "outline", borderColor: "base-light" },
       contentTypeTag,
     ]);
   });
 
   it("tags only the content type when themes and categories are left out", () => {
-    expect(makeCardDetailedProps(card).tags).toStrictEqual([contentTypeTag]);
+    expect(makeCardDetailedProps(requiredOnly).tags).toStrictEqual([contentTypeTag]);
   });
 
   it("links to the content page with AppLink when there is no url", () => {
-    expect(makeCardDetailedProps(card).callToAction).toStrictEqual(cardProps.callToAction);
+    // biome-ignore lint/style/noNonNullAssertion: mock sets call to action
+    const result = makeCardDetailedProps(requiredOnly).callToAction!;
+    expect(result.href).toStrictEqual("/news-events-stories/story-1");
+    expect(result.isExternal).toStrictEqual(false);
+    expect(result.as).toStrictEqual(AppLink);
   });
 
-  it("links to the url and marks it external", () => {
-    const { callToAction } = makeCardDetailedProps({ ...card, url: "https://example.com" });
-    expect(callToAction?.href).toBe("https://example.com");
-    expect(callToAction?.isExternal).toBe(true);
+  it("links to the url with AppLink and marks it external", () => {
+    // biome-ignore lint/style/noNonNullAssertion: mock sets call to action
+    const result = makeCardDetailedProps({
+      ...requiredOnly,
+      url: "https://example.com",
+    }).callToAction!;
+    expect(result.href).toBe("https://example.com");
+    expect(result.isExternal).toBe(true);
+    expect(result.as).toStrictEqual(AppLink);
   });
 });
 
