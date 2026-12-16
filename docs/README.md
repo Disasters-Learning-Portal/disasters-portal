@@ -5,6 +5,7 @@
 | [`images.md`](images.md)                                       | How images are used, WebP conversion, and general guidelines to follow                   |
 | [`event-activation-workflow.md`](event-activation-workflow.md) | Who does what, and when, after a disaster activation                                     |
 | [`content-specs/`](content-specs/)                             | Each content type's fields, with label, required, type, length limits and allowed values |
+| [`adr/`](adr/)                                                 | Architecture decisions, with the options considered and why one was chosen               |
 
 ## Content specs
 

@@ -19,7 +19,8 @@ export const EVENT__HURRICANE_ISAIAS_OCT_2026: EventContent = {
   themes: ["respond"],
   categories: ["tropical cyclone", "flood"],
   region: "Florida, Alabama, Georgia, South Carolina",
-  startDate: "2026-10-09",
+  activationStartDate: "2026-10-09",
+  activationEndDate: "2026-10-09",
   linkUSGovernment: {
     label: "Learn more",
     href: "https://www.fema.gov/disaster/3655",
