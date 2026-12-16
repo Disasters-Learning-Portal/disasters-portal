@@ -1,10 +1,13 @@
 ---
 status: proposed
-date: 2026-12-15
+date: 2026-12-16
 decision-makers: "@vgeorge @ifsimicoded @emmalu"
 ---
 
 # Content dates are Eastern calendar days
+
+> [!IMPORTANT]
+> Pending: whether the activation end date is inclusive needs feedback from the Disasters team, see [#711](https://github.com/Disasters-Learning-Portal/disasters-portal/issues/711). Until then the site treats it as inclusive. The alert shows through the end date. This ADR stays `proposed` until it is confirmed.
 
 ## Context and Problem Statement
 
@@ -34,18 +37,18 @@ Open questions are storage format and whether the end date is inclusive. The NAS
 
 No content uses a time of day. Every activation date so far is midnight Eastern.
 
-### End date
+### End date (pending)
 
 With `activationEndDate: "2024-10-24"`:
 
 | Option | End date means | Last day shown | First day hidden | Notes |
 |---|---|---|---|---|
-| Inclusive | Last day of the response | Oct 24 | Oct 25 | Matches the spreadsheet, "responded through Oct 24" |
+| Inclusive | Last day of the response | Oct 24 | Oct 25 | Reads as "responded through Oct 24" |
 | Exclusive | First day after the response | Oct 23 | Oct 24 | Usual for timestamp ranges, authors writing "ends Oct 24" lose a day |
 
 ## Decision Outcome
 
-Chosen option: plain day, Eastern "today", inclusive end date.
+Chosen option: plain day, Eastern "today", inclusive end date (pending, see the note at the top).
 
 Rationale:
 
@@ -53,6 +56,7 @@ Rationale:
 * Rejected timezones: UTC switches alerts the evening before, Central has no NASA source, visitor's local day differs by location
 * Eastern "today" gives every visitor the same moment without timestamps
 * One format for all content dates
+* Inclusive end date reads as the last day of the response, so editors writing "ends Oct 24" keep that day
 
 ## Consequences
 

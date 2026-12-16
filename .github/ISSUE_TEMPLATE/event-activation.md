@@ -32,7 +32,7 @@ These can be found in the documented specifications for [`EventContent`](https:/
 - [ ] [Data Services] Ingest the data and notify Plugins team when available.
 - [ ] [Plugins] Update the Visualization Tool as needed.
 - [ ] [Leads] Review that the event and associated data are accessible and functioning as expected.
-- [ ] [Leads] Set the event's `activationEndDate` when the response ends, or at activation if the end is already planned. The site alert hides after that day.
+- [ ] [Leads] Set the event's `activationEndDate` when the response ends, or at activation if the end is already planned, and bump `dateUpdated`. The site alert hides after that day.
 
 ## Acceptance Criteria
 
