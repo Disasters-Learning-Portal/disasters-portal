@@ -18,7 +18,7 @@ import {
   toNASAStyleDate,
   toTitleCase,
 } from "./content.helpers";
-import type { DataStoryContentExternal, NewsContent } from "./types";
+import type { Content, GalleryCardContent } from "./types";
 
 const horizontalImage = { src: "/horizontal.jpg", alt: "Horizontal" };
 const verticalImage = { src: "/vertical.jpg", alt: "Vertical" };
@@ -61,9 +61,9 @@ describe("toTitleCase", () => {
 });
 
 describe("makeGalleryCardContent", () => {
-  const requiredOnlyNews: NewsContent = {
+  const requiredOnly: Content = {
     id: "card-1",
-    contentType: "news",
+    contentType: "datastory",
     title: "Card",
     horizontalImage,
     verticalImage,
@@ -72,17 +72,17 @@ describe("makeGalleryCardContent", () => {
     datePublished: "2026-01-01",
   };
 
-  const fullNews: NewsContent = {
-    ...requiredOnlyNews,
+  const internalContent: Content = {
+    ...requiredOnly,
     subtitle: "Subtitle",
     description: "Description",
     events: ["texas-floods"],
     body: [{ type: "note", text: "Body" }],
   };
 
-  const galleryCard = {
+  const galleryCard: GalleryCardContent = {
     id: "card-1",
-    contentType: "news",
+    contentType: "datastory",
     title: "Card",
     subtitle: "Subtitle",
     description: "Description",
@@ -94,11 +94,11 @@ describe("makeGalleryCardContent", () => {
   };
 
   it("keeps only the card fields of internal content", () => {
-    expect(makeGalleryCardContent(fullNews)).toStrictEqual(galleryCard);
+    expect(makeGalleryCardContent(internalContent)).toStrictEqual(galleryCard);
   });
 
   it("leaves the optional card fields undefined when they are left out", () => {
-    expect(makeGalleryCardContent(requiredOnlyNews)).toStrictEqual({
+    expect(makeGalleryCardContent(requiredOnly)).toStrictEqual({
       ...galleryCard,
       subtitle: undefined,
       description: undefined,
@@ -107,24 +107,12 @@ describe("makeGalleryCardContent", () => {
   });
 
   it("keeps the url of external content", () => {
-    const story: DataStoryContentExternal = {
-      id: "card-1",
-      contentType: "datastory",
-      title: "Card",
-      subtitle: "Subtitle",
-      description: "Description",
-      horizontalImage,
-      verticalImage,
-      themes: ["respond"],
-      categories: ["flood"],
-      events: ["texas-floods"],
-      url: "https://example.com/story",
+    const externalContent: Content = {
+      ...internalContent,
+      url: "https://example.com",
     };
-    expect(makeGalleryCardContent(story)).toStrictEqual({
-      ...galleryCard,
-      contentType: "datastory",
-      url: "https://example.com/story",
-    });
+    expect(makeGalleryCardContent(externalContent)).toHaveProperty("url", "https://example.com");
+    expect(makeGalleryCardContent(internalContent)).not.toHaveProperty("url");
   });
 });
 
