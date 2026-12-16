@@ -7,7 +7,9 @@ export default function PreparePage() {
 
   return (
     <>
-      <PageMasthead {...makeCardMastHeadProps({ subtitle, theme, image: horizontalImage })} />
+      <PageMasthead
+        {...makeCardMastHeadProps({ subtitle, title: theme, image: horizontalImage })}
+      />
       {PREPARE_CONTENT.body.map((block, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: static content, never reorders
         <ContentBlockRenderer key={index} block={block} />

@@ -28,7 +28,8 @@ export const transformEventToPageMastHeadProps = (
   return makeCardMastHeadProps({
     image: horizontalImage,
     title,
-    subtitle: subtitle ?? description,
+    subtitle,
+    description,
     dateUpdated,
   });
 };
