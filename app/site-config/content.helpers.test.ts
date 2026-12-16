@@ -18,7 +18,7 @@ import {
   toNASAStyleDate,
   toTitleCase,
 } from "./content.helpers";
-import type { Content, GalleryCardContent } from "./types";
+import type { ExternalContent, GalleryCardContent, InternalContent } from "./types";
 
 const horizontalImage = { src: "/horizontal.jpg", alt: "Horizontal" };
 const verticalImage = { src: "/vertical.jpg", alt: "Vertical" };
@@ -61,7 +61,7 @@ describe("toTitleCase", () => {
 });
 
 describe("makeGalleryCardContent", () => {
-  const requiredOnly: Content = {
+  const requiredOnly: InternalContent = {
     id: "card-1",
     contentType: "datastory",
     title: "Card",
@@ -72,7 +72,7 @@ describe("makeGalleryCardContent", () => {
     datePublished: "2026-01-01",
   };
 
-  const internalContent: Content = {
+  const internalContent: InternalContent = {
     ...requiredOnly,
     subtitle: "Subtitle",
     description: "Description",
@@ -93,18 +93,18 @@ describe("makeGalleryCardContent", () => {
     events: ["texas-floods"],
   };
 
-  it("keeps only the card fields of internal content", () => {
+  it("only returns gallery card fields", () => {
     expect(makeGalleryCardContent(internalContent)).toStrictEqual(galleryCard);
   });
 
-  it("leaves the optional card fields undefined when they are left out", () => {
+  it("returns optional gallery card fields as undefined when they are not provided", () => {
     expect(makeGalleryCardContent(requiredOnly).subtitle).toBeUndefined();
     expect(makeGalleryCardContent(requiredOnly).description).toBeUndefined();
     expect(makeGalleryCardContent(requiredOnly).events).toBeUndefined();
   });
 
-  it("keeps the url of external content", () => {
-    const externalContent: Content = {
+  it("returns the url property of external content", () => {
+    const externalContent: ExternalContent = {
       ...internalContent,
       url: "https://example.com",
     };
