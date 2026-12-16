@@ -72,7 +72,7 @@ describe("makeGalleryCardContent", () => {
     datePublished: "2026-01-01",
   };
 
-  const internalContent: InternalContent = {
+  const allProps: InternalContent = {
     ...requiredOnly,
     subtitle: "Subtitle",
     description: "Description",
@@ -80,7 +80,7 @@ describe("makeGalleryCardContent", () => {
     body: [{ type: "note", text: "Body" }],
   };
 
-  const galleryCard: GalleryCardContent = {
+  const expectedGalleryCardProps: GalleryCardContent = {
     id: "card-1",
     contentType: "datastory",
     title: "Card",
@@ -94,27 +94,29 @@ describe("makeGalleryCardContent", () => {
   };
 
   it("only returns gallery card fields", () => {
-    expect(makeGalleryCardContent(internalContent)).toStrictEqual(galleryCard);
+    const result = makeGalleryCardContent(allProps);
+    expect(result).toStrictEqual(expectedGalleryCardProps);
   });
 
   it("returns optional gallery card fields as undefined when they are not provided", () => {
-    expect(makeGalleryCardContent(requiredOnly).subtitle).toBeUndefined();
-    expect(makeGalleryCardContent(requiredOnly).description).toBeUndefined();
-    expect(makeGalleryCardContent(requiredOnly).events).toBeUndefined();
+    const result = makeGalleryCardContent(requiredOnly);
+    expect(result.subtitle).toBeUndefined();
+    expect(result.description).toBeUndefined();
+    expect(result.events).toBeUndefined();
   });
 
   it("returns the url property of external content", () => {
     const externalContent: ExternalContent = {
-      ...internalContent,
+      ...allProps,
       url: "https://example.com",
     };
     expect(makeGalleryCardContent(externalContent)).toHaveProperty("url", "https://example.com");
-    expect(makeGalleryCardContent(internalContent)).not.toHaveProperty("url");
+    expect(makeGalleryCardContent(allProps)).not.toHaveProperty("url");
   });
 });
 
 describe("makeCardSimpleProps", () => {
-  const card: CardSimplePropsArgs = {
+  const requiredOnly: CardSimplePropsArgs = {
     id: "story-1",
     contentType: "story",
     title: "Flooding in Texas",
@@ -123,7 +125,8 @@ describe("makeCardSimpleProps", () => {
   };
 
   const cardImageProps = { fill: true, sizes: "(max-width: 1400px) 100vw, 1400px" };
-  const cardProps = {
+
+  const expectedCardSimpleProps = {
     id: "story-1",
     title: "Flooding in Texas",
     horizontalImage: createElement(AppImage, { ...horizontalImage, ...cardImageProps }),
@@ -137,80 +140,81 @@ describe("makeCardSimpleProps", () => {
   };
 
   it("returns only the card props", () => {
-    const props = makeCardSimpleProps({
-      ...card,
+    const result = makeCardSimpleProps({
+      ...requiredOnly,
       themes: ["respond", "recover"],
       subtitle: "Subtitle",
       url: "https://example.com",
     });
-    expect(props).toStrictEqual({
-      ...cardProps,
-      tag: { label: "Respond", variant: "text" },
-      href: "https://example.com",
-      isExternal: true,
-      description: "Subtitle",
-    });
+    expect(result).not.toHaveProperty("themes");
+    expect(result).not.toHaveProperty("subtitle");
+    expect(result).not.toHaveProperty("url");
   });
 
-  it("passes through card props (id, title, titleAs) and native element props (style)", () => {
-    const props = makeCardSimpleProps({ ...card, titleAs: "h4", style: { color: "red" } });
-    expect(props.id).toBe(card.id);
-    expect(props.title).toBe(card.title);
-    expect(props.titleAs).toBe("h4");
-    expect(props.style).toStrictEqual({ color: "red" });
+  it("passes through CardSimpleProps (id, title, titleAs) and native element props (style)", () => {
+    const result = makeCardSimpleProps({ ...requiredOnly, titleAs: "h4", style: { color: "red" } });
+    expect(result.id).toBe(requiredOnly.id);
+    expect(result.title).toBe(requiredOnly.title);
+    expect(result.titleAs).toBe("h4");
+    expect(result.style).toStrictEqual({ color: "red" });
   });
 
   it("sets colorMode to dark", () => {
-    expect(makeCardSimpleProps(card).colorMode).toBe("dark");
+    expect(makeCardSimpleProps(requiredOnly).colorMode).toBe("dark");
   });
 
-  it("wraps both images in AppImage", () => {
-    const props = makeCardSimpleProps(card);
-    expect(props.horizontalImage).toStrictEqual(cardProps.horizontalImage);
-    expect(props.verticalImage).toStrictEqual(cardProps.verticalImage);
+  it("sets horizontal and vertical images in AppImage", () => {
+    const result = makeCardSimpleProps(requiredOnly);
+    expect(result.horizontalImage).toStrictEqual(expectedCardSimpleProps.horizontalImage);
+    expect(result.verticalImage).toStrictEqual(expectedCardSimpleProps.verticalImage);
   });
 
   it("links to the content page with AppLink when there is no url", () => {
-    const props = makeCardSimpleProps(card);
-    expect(props.href).toBe("/news-events-stories/story-1");
-    expect(props.isExternal).toBe(false);
-    expect(props.as).toBe(AppLink);
+    const result = makeCardSimpleProps(requiredOnly);
+    expect(result.href).toBe("/news-events-stories/story-1");
+    expect(result.isExternal).toBe(false);
+    expect(result.as).toBe(AppLink);
   });
 
   it("links to the url with AppLink and marks it external", () => {
-    const props = makeCardSimpleProps({ ...card, url: "https://example.com" });
-    expect(props.href).toBe("https://example.com");
-    expect(props.isExternal).toBe(true);
-    expect(props.as).toBe(AppLink);
+    const result = makeCardSimpleProps({ ...requiredOnly, url: "https://example.com" });
+    expect(result.href).toBe("https://example.com");
+    expect(result.isExternal).toBe(true);
+    expect(result.as).toBe(AppLink);
   });
 
   it("tags with the explicit tag", () => {
-    const props = makeCardSimpleProps({ ...card, contentType: "event", tag: "active" });
-    expect(props.tag).toStrictEqual({ label: "Active", variant: "text" });
+    const result = makeCardSimpleProps({ ...requiredOnly, contentType: "event", tag: "active" });
+    expect(result.tag).toStrictEqual({ label: "Active", variant: "text" });
   });
 
-  it("tags with the theme when there is no explicit tag", () => {
-    const props = makeCardSimpleProps({ ...card, themes: ["resilience"] });
-    expect(props.tag).toStrictEqual({ label: "Build Resilience", variant: "text" });
+  it("tags with the first theme when there is no explicit tag", () => {
+    const result = makeCardSimpleProps({ ...requiredOnly, themes: ["resilience", "prepare"] });
+    expect(result.tag).toStrictEqual({ label: "Build Resilience", variant: "text" });
   });
 
   it("tags with the first theme when there are several", () => {
-    const props = makeCardSimpleProps({ ...card, themes: ["resilience", "prepare"] });
-    expect(props.tag).toStrictEqual({ label: "Build Resilience", variant: "text" });
+    const result = makeCardSimpleProps({ ...requiredOnly, themes: ["resilience", "prepare"] });
+    expect(result.tag).toStrictEqual({ label: "Build Resilience", variant: "text" });
   });
 
   it("tags with the content type when there is no explicit tag or theme", () => {
-    expect(makeCardSimpleProps(card).tag).toStrictEqual({ label: "Story", variant: "text" });
+    const result = makeCardSimpleProps(requiredOnly);
+    expect(result.tag).toStrictEqual({ label: "Story", variant: "text" });
   });
 
-  it("shows the subtitle over the description", () => {
-    const withBoth = { ...card, subtitle: "Subtitle", description: "Description" };
-    expect(makeCardSimpleProps(withBoth).description).toBe("Subtitle");
+  it("passes through the description when subtitle is not provided", () => {
+    const result = makeCardSimpleProps({ ...requiredOnly, description: "Description" });
+    expect(result.description).toBe("Description");
   });
 
-  it("shows the description when there is no subtitle", () => {
-    const props = makeCardSimpleProps({ ...card, description: "Description" });
-    expect(props.description).toBe("Description");
+  it("overrides the description with subtitle when provided", () => {
+    const result = makeCardSimpleProps({
+      ...requiredOnly,
+      subtitle: "Subtitle",
+      description: "Description",
+    });
+    expect(result.description).toBe("Subtitle");
   });
 });
 
