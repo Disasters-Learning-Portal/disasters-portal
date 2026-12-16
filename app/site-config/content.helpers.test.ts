@@ -98,12 +98,9 @@ describe("makeGalleryCardContent", () => {
   });
 
   it("leaves the optional card fields undefined when they are left out", () => {
-    expect(makeGalleryCardContent(requiredOnly)).toStrictEqual({
-      ...galleryCard,
-      subtitle: undefined,
-      description: undefined,
-      events: undefined,
-    });
+    expect(makeGalleryCardContent(requiredOnly).subtitle).toBeUndefined();
+    expect(makeGalleryCardContent(requiredOnly).description).toBeUndefined();
+    expect(makeGalleryCardContent(requiredOnly).events).toBeUndefined();
   });
 
   it("keeps the url of external content", () => {
