@@ -55,7 +55,9 @@ export default function RespondPage() {
 
   return (
     <>
-      <PageMasthead {...makeCardMastHeadProps({ subtitle, theme, image: horizontalImage })} />
+      <PageMasthead
+        {...makeCardMastHeadProps({ subtitle, title: theme, image: horizontalImage })}
+      />
       <SectionCardSimpleMini
         sectionHeading={
           <SectionHeading

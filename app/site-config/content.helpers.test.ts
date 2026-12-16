@@ -524,10 +524,6 @@ describe("makeCardMastHeadProps", () => {
     expect(makeCardMastHeadProps(card).tag).toBeUndefined();
   });
 
-  it("falls back to the theme label when there is no title", () => {
-    expect(makeCardMastHeadProps({ image, theme: "recover" }).title).toBe("Recover");
-  });
-
   it("shows the subtitle as the description", () => {
     const props = makeCardMastHeadProps({ ...card, subtitle: "Subtitle" });
     expect(props.description).toBe("Subtitle");

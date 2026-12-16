@@ -88,7 +88,7 @@ export type CardMastheadPropsArgs = Omit<
   "title" | "image" | "colorMode" | "isMastHead" | "tag" | "callToActionSecondary"
 > & {
   image: Image | CardProps["image"];
-  title?: string;
+  title: string;
   theme?: Theme;
   datePublished?: DateString;
   dateUpdated?: DateString;
