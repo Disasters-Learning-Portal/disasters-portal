@@ -278,13 +278,18 @@ export type EventContent = Omit<InternalCardContent, "contentType"> &
     isLatest?: boolean;
     /**
      * Activation Start Date: the day NASA Disasters began responding to the Disaster.
-     * Every page shows a site alert for the event from this day.
+     * This date, along with `activationEndDate`, is used to calculate whether an Event is active.
+     * A site alert is shown for an event that is active.
+     * The day is in the site timezone, see [content dates ADR](../adr/0001-content-dates.md).
      * @label START DATE
      */
     activationStartDate: DateString;
     /**
      * Activation End Date: the last day of NASA Disasters' response, planned or actual.
-     * The site alert shows through this day. Leave empty to keep showing it until an end date is set.
+     * This date, along with `activationStartDate`, is used to calculate whether an Event is active.
+     * Leave empty or set to a future date to indicate an Event is active.
+     * A site alert is shown for an event that is active.
+     * The day is in the site timezone, see [content dates ADR](../adr/0001-content-dates.md).
      * @label END DATE
      */
     activationEndDate?: DateString;
@@ -354,7 +359,7 @@ export type Image = {
 
 /**
  * Content dates, authored as `YYYY-MM-DD` and formatted at render time.
- * A calendar day in Eastern time, see docs/adr/0001-content-dates.md.
+ * A calendar day in the site timezone, see docs/adr/0001-content-dates.md.
  * Checks shape, not the calendar: 2026-02-30 passes. Years stay at 20xx to keep
  * the union small enough for TypeScript to represent (ts2590).
  */
