@@ -76,6 +76,18 @@ describe.each(CONTENT_BARREL)(`${CONTENT_TYPE_NAME} $id validation`, (content) =
     },
   );
 
+  describe("dates", () => {
+    it.each([
+      { field: "activationStartDate", value: content.activationStartDate },
+      ...(content.activationEndDate
+        ? [{ field: "activationEndDate", value: content.activationEndDate }]
+        : []),
+    ])("$field ($value) is a real calendar day", ({ value }) => {
+      // DateString checks shape only, and toISOString rolls 2026-02-30 over to March.
+      expect(new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10)).toBe(value);
+    });
+  });
+
   describe("horizontalImage", () => {
     const isTemplate = content.horizontalImage.src === PLACEHOLDER_HORIZONTAL_SRC;
     if (isTemplate) {
