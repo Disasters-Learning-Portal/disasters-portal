@@ -10,21 +10,23 @@ type EventSiteAlertProps = Pick<
   "id" | "title" | "activationStartDate" | "activationEndDate"
 >;
 
-const dismissalKey = ({ id, activationStartDate }: EventSiteAlertProps) =>
-  `event-site-alert-dismissed:${id}:${activationStartDate}`;
+const DISMISSED_IDS_KEY = "event-site-alert-ids-dismissed";
 
 // Browsers that block site data throw on any storage access.
-const isDismissed = (event: EventSiteAlertProps) => {
+const readDismissedIds = (): string[] => {
   try {
-    return localStorage.getItem(dismissalKey(event)) !== null;
+    const ids = JSON.parse(localStorage.getItem(DISMISSED_IDS_KEY) ?? "[]");
+    return Array.isArray(ids) ? ids : [];
   } catch {
-    return false;
+    return [];
   }
 };
 
-const saveDismissal = (event: EventSiteAlertProps) => {
+const isDismissed = (id: string) => readDismissedIds().includes(id);
+
+const updateDismissed = (id: string) => {
   try {
-    localStorage.setItem(dismissalKey(event), "true");
+    localStorage.setItem(DISMISSED_IDS_KEY, JSON.stringify([...readDismissedIds(), id]));
   } catch {}
 };
 
@@ -37,7 +39,7 @@ export function EventSiteAlertsClient({
   const [visibleAlerts, setVisibleAlerts] = useState<EventSiteAlertProps[]>([]);
   useEffect(() => {
     setVisibleAlerts(
-      eventSiteAlerts.filter((event) => isEventActive(event) && !isDismissed(event)),
+      eventSiteAlerts.filter((event) => isEventActive(event) && !isDismissed(event.id)),
     );
   }, [eventSiteAlerts]);
 
@@ -48,11 +50,11 @@ export function EventSiteAlertsClient({
           key={event.id}
           title="Notice"
           callToAction={{
-            label: "View Event Page",
+            label: `View ${CONTENT_TYPES.event.label} Page`,
             href: `${CONTENT_TYPES.event.route}/${event.id}`,
             as: AppLink,
           }}
-          onDismiss={() => saveDismissal(event)}
+          onDismiss={() => updateDismissed(event.id)}
         >
           The NASA Disasters Program is supporting response for {event.title}.
         </SiteAlert>
