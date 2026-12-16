@@ -98,6 +98,7 @@ export const makeCardMastHeadProps = ({
   image,
   title,
   subtitle,
+  description,
   theme,
   datePublished,
   dateUpdated,
@@ -110,7 +111,7 @@ export const makeCardMastHeadProps = ({
     ? makeDateTagProps("Published", datePublished)
     : dateUpdated && makeDateTagProps("Updated", dateUpdated),
   title: title ?? (theme ? CONTENT_THEMES[theme].label : undefined),
-  description: subtitle,
+  description: subtitle ?? description,
   callToAction: callToAction && {
     ...callToAction,
     variant: "button",
