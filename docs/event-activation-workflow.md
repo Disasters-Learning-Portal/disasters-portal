@@ -22,7 +22,7 @@ sequenceDiagram
         Leads-->>Leads: Create GitHub Event Activation Ticket
             note over Leads: < 1 business day
         rect rgb(220, 235, 250)
-            Portal-->>Portal: Create and publish live Event Page <br/> w/ site alert on every page, from activationStartDate
+            Portal-->>Portal: Create and publish live Event Page <br/> w/ site alert behavior determined by activation START and END dates that are set
             note over Portal: M-F (<1 hr)
         end
     end
@@ -65,7 +65,7 @@ sequenceDiagram
         DRCS->>Disasters: Notify of Event De-activation
         Disasters->>Leads: Alert ODSI subteams & collect AAR feedback
         Leads->>Portal: Request the activation end date, if not set yet
-        Portal-->>Portal: Set activationEndDate <br/> the site alert hides after that day
+        Portal-->>Portal: Set activationEndDate if/when known
         note over Portal: M-F (<1 hr)
     end
 ```

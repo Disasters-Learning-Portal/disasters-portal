@@ -8,7 +8,7 @@ decision-makers: "@vgeorge @ifsimicoded @emmalu"
 
 ## Context and Problem Statement
 
-Content date fields are `datePublished`, `dateUpdated`, `activationStartDate` and `activationEndDate`. Activation dates also decide when every page shows an event site alert ([#671](https://github.com/Disasters-Learning-Portal/disasters-portal/issues/671)).
+Currently, the Portal site has several content date fields: `datePublished`, `dateUpdated`, `activationStartDate` and `activationEndDate`. Activation dates also decide when the site shows an event site alert ([#671](https://github.com/Disasters-Learning-Portal/disasters-portal/issues/671)).
 
 The site is a static export, so the alert check runs in the browser. A date with no timezone is a different day in Hawaii than in New York. [#763](https://github.com/Disasters-Learning-Portal/disasters-portal/pull/763) first used UTC timestamps for activation dates only, leaving two date formats.
 
@@ -16,10 +16,10 @@ Open questions are storage format and whether the end date is inclusive. The NAS
 
 ## Decision Criteria
 
-* Same alert start and end moment for every visitor
-* No offsets or daylight saving time for editors
-* One format for all content dates
-* NASA style
+* The site should show the same alert start and end dates for every visitor
+* Content should not require offsets or Daylight Savings Time from editors
+* There should be one format used for all content dates
+* We should comply with the official NASA styles
 
 ## Considered Options
 
