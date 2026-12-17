@@ -15,12 +15,12 @@ export const EVENT__FLORIDA_FLOODING_DEC_2026: EventContent = {
   dateUpdated: "2026-12-02",
 
   horizontalImage: {
-    src: "/img/event/template-hero.webp",
+    src: "/img/placeholder/template-horizontal.webp",
     alt: "Florida Flooding December 2026",
   },
 
   verticalImage: {
-    src: "/img/event/template-hero.webp",
+    src: "/img/placeholder/template-vertical.webp",
     alt: "Florida Flooding December 2026",
   },
 
@@ -30,7 +30,7 @@ export const EVENT__FLORIDA_FLOODING_DEC_2026: EventContent = {
 
   region: "Florida",
 
-  startDate: "2026-12-01",
+  activationStartDate: "2026-12-01",
 
   linkUSGovernment: {
     label: "Learn more",

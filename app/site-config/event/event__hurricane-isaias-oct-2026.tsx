@@ -9,17 +9,18 @@ export const EVENT__HURRICANE_ISAIAS_OCT_2026: EventContent = {
     "Hurricane Isaias made landfall in the Southeastern United States, prompting NASA to support federal response partners to assess flooding, power outages, and other storm impacts in the region.",
   dateUpdated: "2026-10-26",
   horizontalImage: {
-    src: "/img/event/template-hero.webp",
+    src: "/img/placeholder/template-horizontal.webp",
     alt: "Hurricane Isaias October 2026",
   },
   verticalImage: {
-    src: "/img/event/template-hero.webp",
+    src: "/img/placeholder/template-vertical.webp",
     alt: "Hurricane Isaias October 2026",
   },
   themes: ["respond"],
   categories: ["tropical cyclone", "flood"],
   region: "Florida, Alabama, Georgia, South Carolina",
-  startDate: "2026-10-09",
+  activationStartDate: "2026-10-09",
+  activationEndDate: "2026-10-09",
   linkUSGovernment: {
     label: "Learn more",
     href: "https://www.fema.gov/disaster/3655",
