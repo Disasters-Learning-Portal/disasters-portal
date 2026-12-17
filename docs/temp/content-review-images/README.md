@@ -27,14 +27,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** aviris-3-char-and-ash
 - **Image path:** `/img/data/aviris-3-char-and-ash.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-char-and-ash.webp" width="100%"><br><sub>Before: 1447×711 · ratio 2.035 · 217 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_aviris-3-char-and-ash.webp" width="100%"><br><sub>Horizontal (h_aviris-3-char-and-ash.webp): 1447×686 · ratio 2.109 · 258 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-char-and-ash.webp" width="100%"><br><sub>Before: 1447×711 · ratio 2.035 · 217 KB</sub></td>
@@ -52,14 +52,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** aviris-3-dnbr
 - **Image path:** `/img/data/aviris-3-dnbr.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-dnbr.webp" width="100%"><br><sub>Before: 1544×881 · ratio 1.753 · 364 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_aviris-3-dnbr.webp" width="100%"><br><sub>Horizontal (h_aviris-3-dnbr.webp): 1544×732 · ratio 2.109 · 464 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-dnbr.webp" width="100%"><br><sub>Before: 1544×881 · ratio 1.753 · 364 KB</sub></td>
@@ -77,14 +77,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** aviris-3-pca
 - **Image path:** `/img/data/aviris-3-pca.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-pca.webp" width="100%"><br><sub>Before: 1024×538 · ratio 1.903 · 184 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_aviris-3-pca.webp" width="100%"><br><sub>Horizontal (h_aviris-3-pca.webp): 1024×485 · ratio 2.111 · 245 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-pca.webp" width="100%"><br><sub>Before: 1024×538 · ratio 1.903 · 184 KB</sub></td>
@@ -102,14 +102,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** aviris-3-quicklook-color-imagery
 - **Image path:** `/img/data/aviris-3-quicklook-color-imagery.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-quicklook-color-imagery.webp" width="100%"><br><sub>Before: 1068×595 · ratio 1.795 · 153 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_aviris-3-quicklook-color-imagery.webp" width="100%"><br><sub>Horizontal (h_aviris-3-quicklook-color-imagery.webp): 1068×506 · ratio 2.111 · 196 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/aviris-3-quicklook-color-imagery.webp" width="100%"><br><sub>Before: 1068×595 · ratio 1.795 · 153 KB</sub></td>
@@ -127,14 +127,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** black-marble-blue-yellow
 - **Image path:** `/img/data/black-marble-blue-yellow.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/black-marble-blue-yellow.webp" width="100%"><br><sub>Before: 531×376 · ratio 1.412 · 23 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_black-marble-blue-yellow.webp" width="100%"><br><sub>Horizontal (h_black-marble-blue-yellow.webp): 531×251 · ratio 2.116 · 19 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/black-marble-blue-yellow.webp" width="100%"><br><sub>Before: 531×376 · ratio 1.412 · 23 KB</sub></td>
@@ -152,14 +152,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** black-marble-brdf
 - **Image path:** `/img/data/black-marble-brdf.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/black-marble-brdf.webp" width="100%"><br><sub>Before: 960×640 · ratio 1.500 · 130 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_black-marble-brdf.webp" width="100%"><br><sub>Horizontal (h_black-marble-brdf.webp): 960×455 · ratio 2.110 · 122 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/black-marble-brdf.webp" width="100%"><br><sub>Before: 960×640 · ratio 1.500 · 130 KB</sub></td>
@@ -177,14 +177,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** black-marble-hd
 - **Image path:** `/img/data/black-marble-hd.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/black-marble-hd.webp" width="100%"><br><sub>Before: 1000×713 · ratio 1.403 · 117 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_black-marble-hd.webp" width="100%"><br><sub>Horizontal (h_black-marble-hd.webp): 1000×474 · ratio 2.110 · 138 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/black-marble-hd.webp" width="100%"><br><sub>Before: 1000×713 · ratio 1.403 · 117 KB</sub></td>
@@ -202,14 +202,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** capella-backscatter
 - **Image path:** `/img/data/capella-backscatter.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/capella-backscatter.webp" width="100%"><br><sub>Before: 423×479 · ratio 0.883 · 93 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_capella-backscatter.webp" width="100%"><br><sub>Horizontal (h_capella-backscatter.webp): 423×200 · ratio 2.115 · 48 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/capella-backscatter.webp" width="100%"><br><sub>Before: 423×479 · ratio 0.883 · 93 KB</sub></td>
@@ -227,14 +227,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** ecostress-land-surface-temperature
 - **Image path:** `/img/data/ecostress-land-surface-temperature.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/ecostress-land-surface-temperature.webp" width="100%"><br><sub>Before: 843×452 · ratio 1.865 · 36 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_ecostress-land-surface-temperature.webp" width="100%"><br><sub>Horizontal (h_ecostress-land-surface-temperature.webp): 843×400 · ratio 2.107 · 54 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/ecostress-land-surface-temperature.webp" width="100%"><br><sub>Before: 843×452 · ratio 1.865 · 36 KB</sub></td>
@@ -253,14 +253,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image path:** `/img/data/gaia-building-exposure.webp`
 - **Note:** the image ID above (`gaia`) differs from this content item's ID in the site config (`gaia-infrastructure-assets`), which the URL uses.
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/gaia-building-exposure.webp" width="100%"><br><sub>Before: 1440×1135 · ratio 1.269 · 418 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_gaia-building-exposure.webp" width="100%"><br><sub>Horizontal (h_gaia-building-exposure.webp): 1440×683 · ratio 2.108 · 443 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/gaia-building-exposure.webp" width="100%"><br><sub>Before: 1440×1135 · ratio 1.269 · 418 KB</sub></td>
@@ -278,14 +278,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** gpm-imerg-precipitation
 - **Image path:** `/img/data/gpm-imerg-precipitation.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/gpm-imerg-precipitation.webp" width="100%"><br><sub>Before: 1061×539 · ratio 1.968 · 40 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_gpm-imerg-precipitation.webp" width="100%"><br><sub>Horizontal (h_gpm-imerg-precipitation.webp): 1061×503 · ratio 2.109 · 41 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/gpm-imerg-precipitation.webp" width="100%"><br><sub>Before: 1061×539 · ratio 1.968 · 40 KB</sub></td>
@@ -303,14 +303,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** hydrosar-s1-classifications
 - **Image path:** `/img/data/hydrosar-s1-classifications.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/hydrosar-s1-classifications.webp" width="100%"><br><sub>Before: 1920×1114 · ratio 1.724 · 94 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_hydrosar-s1-classifications.webp" width="100%"><br><sub>Horizontal (h_hydrosar-s1-classifications.webp): 1920×911 · ratio 2.108 · 116 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/hydrosar-s1-classifications.webp" width="100%"><br><sub>Before: 1920×1114 · ratio 1.724 · 94 KB</sub></td>
@@ -328,14 +328,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** iceye-backscatter
 - **Image path:** `/img/data/iceye-backscatter.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/iceye-backscatter.webp" width="100%"><br><sub>Before: 1200×582 · ratio 2.062 · 198 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_iceye-backscatter.webp" width="100%"><br><sub>Horizontal (h_iceye-backscatter.webp): 1200×569 · ratio 2.109 · 230 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/iceye-backscatter.webp" width="100%"><br><sub>Before: 1200×582 · ratio 2.062 · 198 KB</sub></td>
@@ -353,14 +353,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** landsat-color-infrared
 - **Image path:** `/img/data/landsat-color-infrared.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-color-infrared.webp" width="100%"><br><sub>Before: 1024×903 · ratio 1.134 · 223 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_landsat-color-infrared.webp" width="100%"><br><sub>Horizontal (h_landsat-color-infrared.webp): 1024×485 · ratio 2.111 · 186 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-color-infrared.webp" width="100%"><br><sub>Before: 1024×903 · ratio 1.134 · 223 KB</sub></td>
@@ -378,14 +378,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** landsat-mndwi
 - **Image path:** `/img/data/landsat-mndwi.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-mndwi.webp" width="100%"><br><sub>Before: 720×480 · ratio 1.500 · 127 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_landsat-mndwi.webp" width="100%"><br><sub>Horizontal (h_landsat-mndwi.webp): 720×341 · ratio 2.111 · 132 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-mndwi.webp" width="100%"><br><sub>Before: 720×480 · ratio 1.500 · 127 KB</sub></td>
@@ -403,14 +403,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** landsat-natural-color
 - **Image path:** `/img/data/landsat-natural-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-natural-color.webp" width="100%"><br><sub>Before: 1247×1677 · ratio 0.744 · 450 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_landsat-natural-color.webp" width="100%"><br><sub>Horizontal (h_landsat-natural-color.webp): 1247×591 · ratio 2.110 · 248 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-natural-color.webp" width="100%"><br><sub>Before: 1247×1677 · ratio 0.744 · 450 KB</sub></td>
@@ -428,14 +428,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** landsat-nbr
 - **Image path:** `/img/data/landsat-nbr.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-nbr.webp" width="100%"><br><sub>Before: 400×266 · ratio 1.504 · 43 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_landsat-nbr.webp" width="100%"><br><sub>Horizontal (h_landsat-nbr.webp): 400×189 · ratio 2.116 · 43 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-nbr.webp" width="100%"><br><sub>Before: 400×266 · ratio 1.504 · 43 KB</sub></td>
@@ -453,14 +453,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** landsat-ndvi
 - **Image path:** `/img/data/landsat-ndvi.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-ndvi.webp" width="100%"><br><sub>Before: 600×600 · ratio 1.000 · 93 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_landsat-ndvi.webp" width="100%"><br><sub>Horizontal (h_landsat-ndvi.webp): 600×284 · ratio 2.113 · 73 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-ndvi.webp" width="100%"><br><sub>Before: 600×600 · ratio 1.000 · 93 KB</sub></td>
@@ -478,14 +478,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** landsat-true-color
 - **Image path:** `/img/data/landsat-true-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-true-color.webp" width="100%"><br><sub>Before: 720×480 · ratio 1.500 · 59 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_landsat-true-color.webp" width="100%"><br><sub>Horizontal (h_landsat-true-color.webp): 720×341 · ratio 2.111 · 67 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/landsat-true-color.webp" width="100%"><br><sub>Before: 720×480 · ratio 1.500 · 59 KB</sub></td>
@@ -503,14 +503,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** nisar-gunw-displacement
 - **Image path:** `/img/data/nisar-gunw-displacement.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/nisar-gunw-displacement.webp" width="100%"><br><sub>Before: 712×406 · ratio 1.754 · 36 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_nisar-gunw-displacement.webp" width="100%"><br><sub>Horizontal (h_nisar-gunw-displacement.webp): 712×337 · ratio 2.113 · 54 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/nisar-gunw-displacement.webp" width="100%"><br><sub>Before: 712×406 · ratio 1.754 · 36 KB</sub></td>
@@ -528,14 +528,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-disp-s1-coherence
 - **Image path:** `/img/data/opera-disp-s1-coherence.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-coherence.webp" width="100%"><br><sub>Before: 900×634 · ratio 1.420 · 141 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-disp-s1-coherence.webp" width="100%"><br><sub>Horizontal (h_opera-disp-s1-coherence.webp): 900×427 · ratio 2.108 · 188 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-coherence.webp" width="100%"><br><sub>Before: 900×634 · ratio 1.420 · 141 KB</sub></td>
@@ -553,14 +553,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-disp-s1-rng
 - **Image path:** `/img/data/opera-disp-s1-rng.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-rng.webp" width="100%"><br><sub>Before: 800×493 · ratio 1.623 · 163 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-disp-s1-rng.webp" width="100%"><br><sub>Horizontal (h_opera-disp-s1-rng.webp): 800×379 · ratio 2.111 · 171 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-rng.webp" width="100%"><br><sub>Before: 800×493 · ratio 1.623 · 163 KB</sub></td>
@@ -578,14 +578,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-disp-s1-unw
 - **Image path:** `/img/data/opera-disp-s1-unw.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-unw.webp" width="100%"><br><sub>Before: 776×796 · ratio 0.975 · 114 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-disp-s1-unw.webp" width="100%"><br><sub>Horizontal (h_opera-disp-s1-unw.webp): 776×368 · ratio 2.109 · 90 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-unw.webp" width="100%"><br><sub>Before: 776×796 · ratio 0.975 · 114 KB</sub></td>
@@ -603,14 +603,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-disp-s1-wrp
 - **Image path:** `/img/data/opera-disp-s1-wrp.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-wrp.webp" width="100%"><br><sub>Before: 636×622 · ratio 1.023 · 120 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-disp-s1-wrp.webp" width="100%"><br><sub>Horizontal (h_opera-disp-s1-wrp.webp): 636×301 · ratio 2.113 · 78 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-disp-s1-wrp.webp" width="100%"><br><sub>Before: 636×622 · ratio 1.023 · 120 KB</sub></td>
@@ -628,14 +628,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-dist-alert-dist-veg-anom
 - **Image path:** `/img/data/opera-dist-alert-dist-veg-anom.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-alert-dist-veg-anom.webp" width="100%"><br><sub>Before: 1920×1202 · ratio 1.597 · 273 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-dist-alert-dist-veg-anom.webp" width="100%"><br><sub>Horizontal (h_opera-dist-alert-dist-veg-anom.webp): 1920×911 · ratio 2.108 · 343 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-alert-dist-veg-anom.webp" width="100%"><br><sub>Before: 1920×1202 · ratio 1.597 · 273 KB</sub></td>
@@ -653,14 +653,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-dist-alert-dist-veg-status
 - **Image path:** `/img/data/opera-dist-alert-dist-veg-status.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-alert-dist-veg-status.webp" width="100%"><br><sub>Before: 1920×1095 · ratio 1.753 · 369 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-dist-alert-dist-veg-status.webp" width="100%"><br><sub>Horizontal (h_opera-dist-alert-dist-veg-status.webp): 1920×911 · ratio 2.108 · 452 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-alert-dist-veg-status.webp" width="100%"><br><sub>Before: 1920×1095 · ratio 1.753 · 369 KB</sub></td>
@@ -678,14 +678,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-dist-alert-gen-dist-status
 - **Image path:** `/img/data/opera-dist-alert-gen-dist-status.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-alert-gen-dist-status.webp" width="100%"><br><sub>Before: 1440×960 · ratio 1.500 · 50 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-dist-alert-gen-dist-status.webp" width="100%"><br><sub>Horizontal (h_opera-dist-alert-gen-dist-status.webp): 1440×683 · ratio 2.108 · 54 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-alert-gen-dist-status.webp" width="100%"><br><sub>Before: 1440×960 · ratio 1.500 · 50 KB</sub></td>
@@ -703,14 +703,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-dist-s1
 - **Image path:** `/img/data/opera-dist-s1.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-s1.webp" width="100%"><br><sub>Before: 1000×606 · ratio 1.650 · 128 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-dist-s1.webp" width="100%"><br><sub>Horizontal (h_opera-dist-s1.webp): 1000×474 · ratio 2.110 · 142 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dist-s1.webp" width="100%"><br><sub>Before: 1000×606 · ratio 1.650 · 128 KB</sub></td>
@@ -728,14 +728,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-dswx
 - **Image path:** `/img/data/opera-dswx.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dswx.webp" width="100%"><br><sub>Before: 716×1024 · ratio 0.699 · 121 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-dswx.webp" width="100%"><br><sub>Horizontal (h_opera-dswx.webp): 716×339 · ratio 2.112 · 54 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-dswx.webp" width="100%"><br><sub>Before: 716×1024 · ratio 0.699 · 121 KB</sub></td>
@@ -753,14 +753,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** opera-rtc-rgb-mosaic
 - **Image path:** `/img/data/opera-rtc-rgb-mosaic.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-rtc-rgb-mosaic.webp" width="100%"><br><sub>Before: 806×539 · ratio 1.495 · 66 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_opera-rtc-rgb-mosaic.webp" width="100%"><br><sub>Horizontal (h_opera-rtc-rgb-mosaic.webp): 806×382 · ratio 2.110 · 85 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/opera-rtc-rgb-mosaic.webp" width="100%"><br><sub>Before: 806×539 · ratio 1.495 · 66 KB</sub></td>
@@ -778,14 +778,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** planet-ndvi
 - **Image path:** `/img/data/planet-ndvi.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-ndvi.webp" width="100%"><br><sub>Before: 1024×494 · ratio 2.073 · 169 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_planet-ndvi.webp" width="100%"><br><sub>Horizontal (h_planet-ndvi.webp): 1024×485 · ratio 2.111 · 187 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-ndvi.webp" width="100%"><br><sub>Before: 1024×494 · ratio 2.073 · 169 KB</sub></td>
@@ -803,14 +803,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** planet-ndvi-change
 - **Image path:** `/img/data/planet-ndvi-change.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-ndvi-change.webp" width="100%"><br><sub>Before: 1024×546 · ratio 1.875 · 91 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_planet-ndvi-change.webp" width="100%"><br><sub>Horizontal (h_planet-ndvi-change.webp): 1024×485 · ratio 2.111 · 108 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-ndvi-change.webp" width="100%"><br><sub>Before: 1024×546 · ratio 1.875 · 91 KB</sub></td>
@@ -828,14 +828,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** planet-ndwi
 - **Image path:** `/img/data/planet-ndwi.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-ndwi.webp" width="100%"><br><sub>Before: 806×539 · ratio 1.495 · 22 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_planet-ndwi.webp" width="100%"><br><sub>Horizontal (h_planet-ndwi.webp): 806×382 · ratio 2.110 · 31 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-ndwi.webp" width="100%"><br><sub>Before: 806×539 · ratio 1.495 · 22 KB</sub></td>
@@ -853,14 +853,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** planet-true-color
 - **Image path:** `/img/data/planet-true-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-true-color.webp" width="100%"><br><sub>Before: 1666×1188 · ratio 1.402 · 151 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_planet-true-color.webp" width="100%"><br><sub>Horizontal (h_planet-true-color.webp): 1666×790 · ratio 2.109 · 181 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/planet-true-color.webp" width="100%"><br><sub>Before: 1666×1188 · ratio 1.402 · 151 KB</sub></td>
@@ -878,14 +878,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** satellogic-color-infrared
 - **Image path:** `/img/data/satellogic-color-infrared.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/satellogic-color-infrared.webp" width="100%"><br><sub>Before: 980×485 · ratio 2.021 · 86 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_satellogic-color-infrared.webp" width="100%"><br><sub>Horizontal (h_satellogic-color-infrared.webp): 980×465 · ratio 2.108 · 140 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/satellogic-color-infrared.webp" width="100%"><br><sub>Before: 980×485 · ratio 2.021 · 86 KB</sub></td>
@@ -903,14 +903,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** satellogic-true-color
 - **Image path:** `/img/data/satellogic-true-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/satellogic-true-color.webp" width="100%"><br><sub>Before: 1200×675 · ratio 1.778 · 134 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_satellogic-true-color.webp" width="100%"><br><sub>Horizontal (h_satellogic-true-color.webp): 1200×569 · ratio 2.109 · 189 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/satellogic-true-color.webp" width="100%"><br><sub>Before: 1200×675 · ratio 1.778 · 134 KB</sub></td>
@@ -928,14 +928,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-1-damage-assessment
 - **Image path:** `/img/data/sentinel-1-damage-assessment.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-1-damage-assessment.webp" width="100%"><br><sub>Before: 1666×1304 · ratio 1.278 · 204 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-1-damage-assessment.webp" width="100%"><br><sub>Horizontal (h_sentinel-1-damage-assessment.webp): 1666×790 · ratio 2.109 · 138 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-1-damage-assessment.webp" width="100%"><br><sub>Before: 1666×1304 · ratio 1.278 · 204 KB</sub></td>
@@ -953,14 +953,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-1-sentinel-2-burn-severity
 - **Image path:** `/img/data/sentinel-1-sentinel-2-burn-severity.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-1-sentinel-2-burn-severity.webp" width="100%"><br><sub>Before: 1896×1178 · ratio 1.610 · 208 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-1-sentinel-2-burn-severity.webp" width="100%"><br><sub>Horizontal (h_sentinel-1-sentinel-2-burn-severity.webp): 1896×899 · ratio 2.109 · 280 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-1-sentinel-2-burn-severity.webp" width="100%"><br><sub>Before: 1896×1178 · ratio 1.610 · 208 KB</sub></td>
@@ -978,14 +978,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-color-infrared
 - **Image path:** `/img/data/sentinel-2-color-infrared.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-color-infrared.webp" width="100%"><br><sub>Before: 930×652 · ratio 1.426 · 117 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-color-infrared.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-color-infrared.webp): 930×441 · ratio 2.109 · 122 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-color-infrared.webp" width="100%"><br><sub>Before: 930×652 · ratio 1.426 · 117 KB</sub></td>
@@ -1003,14 +1003,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-dnbr
 - **Image path:** `/img/data/sentinel-2-dnbr.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-dnbr.webp" width="100%"><br><sub>Before: 972×661 · ratio 1.470 · 25 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-dnbr.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-dnbr.webp): 972×461 · ratio 2.108 · 24 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-dnbr.webp" width="100%"><br><sub>Before: 972×661 · ratio 1.470 · 25 KB</sub></td>
@@ -1028,14 +1028,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-mndwi
 - **Image path:** `/img/data/sentinel-2-mndwi.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-mndwi.webp" width="100%"><br><sub>Before: 1200×564 · ratio 2.128 · 145 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-mndwi.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-mndwi.webp): 1200×564 · ratio 2.128 · 145 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-mndwi.webp" width="100%"><br><sub>Before: 1200×564 · ratio 2.128 · 145 KB</sub></td>
@@ -1053,14 +1053,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-natural-color
 - **Image path:** `/img/data/sentinel-2-natural-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-natural-color.webp" width="100%"><br><sub>Before: 1024×1024 · ratio 1.000 · 380 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-natural-color.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-natural-color.webp): 1024×485 · ratio 2.111 · 210 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-natural-color.webp" width="100%"><br><sub>Before: 1024×1024 · ratio 1.000 · 380 KB</sub></td>
@@ -1078,14 +1078,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-nbr
 - **Image path:** `/img/data/sentinel-2-nbr.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-nbr.webp" width="100%"><br><sub>Before: 645×522 · ratio 1.236 · 84 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-nbr.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-nbr.webp): 645×306 · ratio 2.108 · 58 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-nbr.webp" width="100%"><br><sub>Before: 645×522 · ratio 1.236 · 84 KB</sub></td>
@@ -1103,14 +1103,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-ndvi
 - **Image path:** `/img/data/sentinel-2-ndvi.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-ndvi.webp" width="100%"><br><sub>Before: 858×503 · ratio 1.706 · 157 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-ndvi.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-ndvi.webp): 858×407 · ratio 2.108 · 156 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-ndvi.webp" width="100%"><br><sub>Before: 858×503 · ratio 1.706 · 157 KB</sub></td>
@@ -1128,14 +1128,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-ndvi-change-binary
 - **Image path:** `/img/data/sentinel-2-ndvi-change-binary.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-ndvi-change-binary.webp" width="100%"><br><sub>Before: 1920×1087 · ratio 1.766 · 146 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-ndvi-change-binary.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-ndvi-change-binary.webp): 1920×911 · ratio 2.108 · 153 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-ndvi-change-binary.webp" width="100%"><br><sub>Before: 1920×1087 · ratio 1.766 · 146 KB</sub></td>
@@ -1153,14 +1153,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-swir
 - **Image path:** `/img/data/sentinel-2-swir.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-swir.webp" width="100%"><br><sub>Before: 1250×807 · ratio 1.549 · 158 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-swir.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-swir.webp): 1250×593 · ratio 2.108 · 173 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-swir.webp" width="100%"><br><sub>Before: 1250×807 · ratio 1.549 · 158 KB</sub></td>
@@ -1178,14 +1178,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sentinel-2-true-color
 - **Image path:** `/img/data/sentinel-2-true-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-true-color.webp" width="100%"><br><sub>Before: 827×594 · ratio 1.392 · 148 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_sentinel-2-true-color.webp" width="100%"><br><sub>Horizontal (h_sentinel-2-true-color.webp): 827×392 · ratio 2.110 · 144 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/sentinel-2-true-color.webp" width="100%"><br><sub>Before: 827×594 · ratio 1.392 · 148 KB</sub></td>
@@ -1203,14 +1203,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** skysat-color-infrared
 - **Image path:** `/img/data/skysat-color-infrared.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/skysat-color-infrared.webp" width="100%"><br><sub>Before: 1246×752 · ratio 1.657 · 81 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_skysat-color-infrared.webp" width="100%"><br><sub>Horizontal (h_skysat-color-infrared.webp): 1246×591 · ratio 2.108 · 86 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/skysat-color-infrared.webp" width="100%"><br><sub>Before: 1246×752 · ratio 1.657 · 81 KB</sub></td>
@@ -1228,14 +1228,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** skysat-true-color
 - **Image path:** `/img/data/skysat-true-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/skysat-true-color.webp" width="100%"><br><sub>Before: 906×605 · ratio 1.498 · 134 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_skysat-true-color.webp" width="100%"><br><sub>Horizontal (h_skysat-true-color.webp): 906×429 · ratio 2.112 · 120 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/skysat-true-color.webp" width="100%"><br><sub>Before: 906×605 · ratio 1.498 · 134 KB</sub></td>
@@ -1253,14 +1253,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** uavsar-displacement
 - **Image path:** `/img/data/uavsar-displacement.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-displacement.webp" width="100%"><br><sub>Before: 760×780 · ratio 0.974 · 139 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_uavsar-displacement.webp" width="100%"><br><sub>Horizontal (h_uavsar-displacement.webp): 760×360 · ratio 2.111 · 143 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-displacement.webp" width="100%"><br><sub>Before: 760×780 · ratio 0.974 · 139 KB</sub></td>
@@ -1278,14 +1278,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** uavsar-quicklook-classified
 - **Image path:** `/img/data/uavsar-quicklook-classified.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-quicklook-classified.webp" width="100%"><br><sub>Before: 1440×826 · ratio 1.743 · 153 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_uavsar-quicklook-classified.webp" width="100%"><br><sub>Horizontal (h_uavsar-quicklook-classified.webp): 1440×683 · ratio 2.108 · 219 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-quicklook-classified.webp" width="100%"><br><sub>Before: 1440×826 · ratio 1.743 · 153 KB</sub></td>
@@ -1303,14 +1303,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** uavsar-rgb
 - **Image path:** `/img/data/uavsar-rgb.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-rgb.webp" width="100%"><br><sub>Before: 1000×566 · ratio 1.767 · 97 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_uavsar-rgb.webp" width="100%"><br><sub>Horizontal (h_uavsar-rgb.webp): 1000×474 · ratio 2.110 · 121 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-rgb.webp" width="100%"><br><sub>Before: 1000×566 · ratio 1.767 · 97 KB</sub></td>
@@ -1328,14 +1328,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** uavsar-unet-classified
 - **Image path:** `/img/event/texas-floods-july-2025.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/texas-floods-july-2025.webp" width="100%"><br><sub>Before: 1440×826 · ratio 1.743 · 121 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_texas-floods-july-2025.webp" width="100%"><br><sub>Horizontal (h_texas-floods-july-2025.webp): 1440×683 · ratio 2.108 · 219 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/texas-floods-july-2025.webp" width="100%"><br><sub>Before: 1440×826 · ratio 1.743 · 121 KB</sub></td>
@@ -1353,14 +1353,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** uavsar-unet-classified-grayscale
 - **Image path:** `/img/data/uavsar-unet-classified-grayscale.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-unet-classified-grayscale.webp" width="100%"><br><sub>Before: 1000×560 · ratio 1.786 · 38 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_uavsar-unet-classified-grayscale.webp" width="100%"><br><sub>Horizontal (h_uavsar-unet-classified-grayscale.webp): 1000×474 · ratio 2.110 · 54 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/uavsar-unet-classified-grayscale.webp" width="100%"><br><sub>Before: 1000×560 · ratio 1.786 · 38 KB</sub></td>
@@ -1378,14 +1378,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** umbra-sigma-naught
 - **Image path:** `/img/event/typhoon-sinlaku-apr-2026__umbra-guam.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/typhoon-sinlaku-apr-2026__umbra-guam.webp" width="100%"><br><sub>Before: 624×364 · ratio 1.714 · 78 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_typhoon-sinlaku-apr-2026__umbra-guam.webp" width="100%"><br><sub>Horizontal (h_typhoon-sinlaku-apr-2026__umbra-guam.webp): 624×296 · ratio 2.108 · 89 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/typhoon-sinlaku-apr-2026__umbra-guam.webp" width="100%"><br><sub>Before: 624×364 · ratio 1.714 · 78 KB</sub></td>
@@ -1403,14 +1403,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** vantor-color-infrared
 - **Image path:** `/img/data/vantor-color-infrared.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/vantor-color-infrared.webp" width="100%"><br><sub>Before: 1024×1024 · ratio 1.000 · 398 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_vantor-color-infrared.webp" width="100%"><br><sub>Horizontal (h_vantor-color-infrared.webp): 1024×485 · ratio 2.111 · 225 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/vantor-color-infrared.webp" width="100%"><br><sub>Before: 1024×1024 · ratio 1.000 · 398 KB</sub></td>
@@ -1428,14 +1428,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** vantor-panchromatic
 - **Image path:** `/img/data/vantor-panchromatic.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/vantor-panchromatic.webp" width="100%"><br><sub>Before: 1024×605 · ratio 1.693 · 272 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_vantor-panchromatic.webp" width="100%"><br><sub>Horizontal (h_vantor-panchromatic.webp): 1024×485 · ratio 2.111 · 238 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/vantor-panchromatic.webp" width="100%"><br><sub>Before: 1024×605 · ratio 1.693 · 272 KB</sub></td>
@@ -1453,14 +1453,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** vantor-true-color
 - **Image path:** `/img/data/vantor-true-color.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/vantor-true-color.webp" width="100%"><br><sub>Before: 1024×1024 · ratio 1.000 · 428 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_vantor-true-color.webp" width="100%"><br><sub>Horizontal (h_vantor-true-color.webp): 1024×485 · ratio 2.111 · 242 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/vantor-true-color.webp" width="100%"><br><sub>Before: 1024×1024 · ratio 1.000 · 428 KB</sub></td>
@@ -1478,14 +1478,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** wb57-dynamite
 - **Image path:** `/img/data/wb57-dynamite.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/wb57-dynamite.webp" width="100%"><br><sub>Before: 737×587 · ratio 1.256 · 159 KB</sub></td>
 <td width="50%"><img src="cropped/img/data/h_wb57-dynamite.webp" width="100%"><br><sub>Horizontal (h_wb57-dynamite.webp): 737×349 · ratio 2.112 · 139 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/data/wb57-dynamite.webp" width="100%"><br><sub>Before: 737×587 · ratio 1.256 · 159 KB</sub></td>
@@ -1506,14 +1506,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** tools-you-can-use-mapping-flood-impacts
 - **Image path:** `/img/datastory/mapping-flood-impacts.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/datastory/mapping-flood-impacts.webp" width="100%"><br><sub>Before: 850×507 · ratio 1.677 · 266 KB</sub></td>
 <td width="50%"><img src="cropped/img/datastory/h_mapping-flood-impacts.webp" width="100%"><br><sub>Horizontal (h_mapping-flood-impacts.webp): 850×403 · ratio 2.109 · 156 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/datastory/mapping-flood-impacts.webp" width="100%"><br><sub>Before: 850×507 · ratio 1.677 · 266 KB</sub></td>
@@ -1534,14 +1534,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** hurricane-helene-sept-2024
 - **Image path:** `/img/event/hurricane-helene-sept-2024.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/hurricane-helene-sept-2024.webp" width="100%"><br><sub>Before: 1334×888 · ratio 1.502 · 85 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_hurricane-helene-sept-2024.webp" width="100%"><br><sub>Horizontal (h_hurricane-helene-sept-2024.webp): 1334×632 · ratio 2.111 · 70 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/hurricane-helene-sept-2024.webp" width="100%"><br><sub>Before: 1334×888 · ratio 1.502 · 85 KB</sub></td>
@@ -1559,14 +1559,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** hurricane-milton-oct-2024
 - **Image path:** `/img/event/hurricane-milton-oct-2024.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/hurricane-milton-oct-2024.webp" width="100%"><br><sub>Before: 1289×860 · ratio 1.499 · 99 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_hurricane-milton-oct-2024.webp" width="100%"><br><sub>Horizontal (h_hurricane-milton-oct-2024.webp): 1289×611 · ratio 2.110 · 96 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/hurricane-milton-oct-2024.webp" width="100%"><br><sub>Before: 1289×860 · ratio 1.499 · 99 KB</sub></td>
@@ -1584,14 +1584,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** southern-california-fire-jan-2025
 - **Image path:** `/img/event/southern-california-fire-jan-2025.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/southern-california-fire-jan-2025.webp" width="100%"><br><sub>Before: 1280×734 · ratio 1.744 · 95 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_southern-california-fire-jan-2025.webp" width="100%"><br><sub>Horizontal (h_southern-california-fire-jan-2025.webp): 1280×607 · ratio 2.109 · 214 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/southern-california-fire-jan-2025.webp" width="100%"><br><sub>Before: 1280×734 · ratio 1.744 · 95 KB</sub></td>
@@ -1609,14 +1609,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** texas-floods-july-2025
 - **Image path:** `/img/event/texas-floods-july-2025.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/texas-floods-july-2025.webp" width="100%"><br><sub>Before: 1440×826 · ratio 1.743 · 121 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_texas-floods-july-2025.webp" width="100%"><br><sub>Horizontal (h_texas-floods-july-2025.webp): 1440×683 · ratio 2.108 · 219 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/texas-floods-july-2025.webp" width="100%"><br><sub>Before: 1440×826 · ratio 1.743 · 121 KB</sub></td>
@@ -1634,14 +1634,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** typhoon-sinlaku-apr-2026
 - **Image path:** `/img/event/typhoon-sinlaku-apr-2026.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/typhoon-sinlaku-apr-2026.webp" width="100%"><br><sub>Before: 979×646 · ratio 1.515 · 86 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_typhoon-sinlaku-apr-2026.webp" width="100%"><br><sub>Horizontal (h_typhoon-sinlaku-apr-2026.webp): 979×464 · ratio 2.110 · 100 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/typhoon-sinlaku-apr-2026.webp" width="100%"><br><sub>Before: 979×646 · ratio 1.515 · 86 KB</sub></td>
@@ -1659,14 +1659,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** us-winter-storm-jan-2026
 - **Image path:** `/img/event/us-winter-storm-jan-2026-hero.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/us-winter-storm-jan-2026-hero.webp" width="100%"><br><sub>Before: 1368×878 · ratio 1.558 · 459 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_us-winter-storm-jan-2026-hero.webp" width="100%"><br><sub>Horizontal (h_us-winter-storm-jan-2026-hero.webp): 1368×649 · ratio 2.108 · 468 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/us-winter-storm-jan-2026-hero.webp" width="100%"><br><sub>Before: 1368×878 · ratio 1.558 · 459 KB</sub></td>
@@ -1684,14 +1684,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** venezuela-earthquake-jun-2026
 - **Image path:** `/img/event/venezuela-earthquake-jun-2026-hero.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/venezuela-earthquake-jun-2026-hero.webp" width="100%"><br><sub>Before: 1368×878 · ratio 1.558 · 41 KB</sub></td>
 <td width="50%"><img src="cropped/img/event/h_venezuela-earthquake-jun-2026-hero.webp" width="100%"><br><sub>Horizontal (h_venezuela-earthquake-jun-2026-hero.webp): 1368×649 · ratio 2.108 · 57 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/event/venezuela-earthquake-jun-2026-hero.webp" width="100%"><br><sub>Before: 1368×878 · ratio 1.558 · 41 KB</sub></td>
@@ -1712,14 +1712,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** driving-humanitarian-innovation-and-action-earth-science
 - **Image path:** `/img/news/driving-humanitarian-innovation.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/news/driving-humanitarian-innovation.webp" width="100%"><br><sub>Before: 1920×997 · ratio 1.926 · 226 KB</sub></td>
 <td width="50%"><img src="cropped/img/news/h_driving-humanitarian-innovation.webp" width="100%"><br><sub>Horizontal (h_driving-humanitarian-innovation.webp): 1920×911 · ratio 2.108 · 359 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/news/driving-humanitarian-innovation.webp" width="100%"><br><sub>Before: 1920×997 · ratio 1.926 · 226 KB</sub></td>
@@ -1737,14 +1737,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** nasa-selects-seven-new-projects-advance-disaster-science
 - **Image path:** `/img/news/nasa-seven-new-projects.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/news/nasa-seven-new-projects.webp" width="100%"><br><sub>Before: 1280×1067 · ratio 1.200 · 263 KB</sub></td>
 <td width="50%"><img src="cropped/img/news/h_nasa-seven-new-projects.webp" width="100%"><br><sub>Horizontal (h_nasa-seven-new-projects.webp): 1280×607 · ratio 2.109 · 280 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/news/nasa-seven-new-projects.webp" width="100%"><br><sub>Before: 1280×1067 · ratio 1.200 · 263 KB</sub></td>
@@ -1765,14 +1765,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** building-resilience-coastal-communities-nasa-earth-science
 - **Image path:** `/img/story/coastal-resilience.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/coastal-resilience.webp" width="100%"><br><sub>Before: 1200×800 · ratio 1.500 · 150 KB</sub></td>
 <td width="50%"><img src="cropped/img/story/h_coastal-resilience.webp" width="100%"><br><sub>Horizontal (h_coastal-resilience.webp): 1200×569 · ratio 2.109 · 212 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/coastal-resilience.webp" width="100%"><br><sub>Before: 1200×800 · ratio 1.500 · 150 KB</sub></td>
@@ -1790,14 +1790,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** estimating-loss-recovery
 - **Image path:** `/img/story/estimating-loss-recovery.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/estimating-loss-recovery.webp" width="100%"><br><sub>Before: 1200×740 · ratio 1.622 · 150 KB</sub></td>
 <td width="50%"><img src="cropped/img/story/h_estimating-loss-recovery.webp" width="100%"><br><sub>Horizontal (h_estimating-loss-recovery.webp): 1200×569 · ratio 2.109 · 235 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/estimating-loss-recovery.webp" width="100%"><br><sub>Before: 1200×740 · ratio 1.622 · 150 KB</sub></td>
@@ -1815,14 +1815,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** finding-floods
 - **Image path:** `/img/story/finding-floods.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/finding-floods.webp" width="100%"><br><sub>Before: 800×495 · ratio 1.616 · 62 KB</sub></td>
 <td width="50%"><img src="cropped/img/story/h_finding-floods.webp" width="100%"><br><sub>Horizontal (h_finding-floods.webp): 800×379 · ratio 2.111 · 94 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/finding-floods.webp" width="100%"><br><sub>Before: 800×495 · ratio 1.616 · 62 KB</sub></td>
@@ -1840,14 +1840,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** helping-hampton-roads-face-the-floods
 - **Image path:** `/img/story/helping-hampton-roads-face-the-floods.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/helping-hampton-roads-face-the-floods.webp" width="100%"><br><sub>Before: 1280×752 · ratio 1.702 · 86 KB</sub></td>
 <td width="50%"><img src="cropped/img/story/h_helping-hampton-roads-face-the-floods.webp" width="100%"><br><sub>Horizontal (h_helping-hampton-roads-face-the-floods.webp): 1280×607 · ratio 2.109 · 83 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/helping-hampton-roads-face-the-floods.webp" width="100%"><br><sub>Before: 1280×752 · ratio 1.702 · 86 KB</sub></td>
@@ -1865,14 +1865,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** strengthening-severe-weather-readiness-through-science
 - **Image path:** `/img/story/severe-weather.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/severe-weather.webp" width="100%"><br><sub>Before: 864×486 · ratio 1.778 · 138 KB</sub></td>
 <td width="50%"><img src="cropped/img/story/h_severe-weather.webp" width="100%"><br><sub>Horizontal (h_severe-weather.webp): 864×409 · ratio 2.112 · 211 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/severe-weather.webp" width="100%"><br><sub>Before: 864×486 · ratio 1.778 · 138 KB</sub></td>
@@ -1890,14 +1890,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** study-reveals-heat-risk-to-elderly-in-austin
 - **Image path:** `/img/story/austin-heat-risk.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/austin-heat-risk.webp" width="100%"><br><sub>Before: 1280×858 · ratio 1.492 · 190 KB</sub></td>
 <td width="50%"><img src="cropped/img/story/h_austin-heat-risk.webp" width="100%"><br><sub>Horizontal (h_austin-heat-risk.webp): 1280×607 · ratio 2.109 · 280 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/austin-heat-risk.webp" width="100%"><br><sub>Before: 1280×858 · ratio 1.492 · 190 KB</sub></td>
@@ -1915,14 +1915,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** your-community-may-have-a-disaster-blind-spot
 - **Image path:** `/img/story/your-community-may-have-a-disaster-blind-spot.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/your-community-may-have-a-disaster-blind-spot.webp" width="100%"><br><sub>Before: 1200×674 · ratio 1.780 · 82 KB</sub></td>
 <td width="50%"><img src="cropped/img/story/h_your-community-may-have-a-disaster-blind-spot.webp" width="100%"><br><sub>Horizontal (h_your-community-may-have-a-disaster-blind-spot.webp): 1200×569 · ratio 2.109 · 93 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/story/your-community-may-have-a-disaster-blind-spot.webp" width="100%"><br><sub>Before: 1200×674 · ratio 1.780 · 82 KB</sub></td>
@@ -1943,14 +1943,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** building-climate-risk-assessments
 - **Image path:** `/img/training/building-climate-risk-assessments.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/building-climate-risk-assessments.webp" width="100%"><br><sub>Before: 800×450 · ratio 1.778 · 34 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_building-climate-risk-assessments.webp" width="100%"><br><sub>Horizontal (h_building-climate-risk-assessments.webp): 800×379 · ratio 2.111 · 50 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/building-climate-risk-assessments.webp" width="100%"><br><sub>Before: 800×450 · ratio 1.778 · 34 KB</sub></td>
@@ -1968,14 +1968,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** eo-building-exposure
 - **Image path:** `/img/training/eo-building-exposure.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/eo-building-exposure.webp" width="100%"><br><sub>Before: 800×619 · ratio 1.292 · 113 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_eo-building-exposure.webp" width="100%"><br><sub>Horizontal (h_eo-building-exposure.webp): 800×379 · ratio 2.111 · 117 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/eo-building-exposure.webp" width="100%"><br><sub>Before: 800×619 · ratio 1.292 · 113 KB</sub></td>
@@ -1993,14 +1993,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** eo-insurance-finance-decision-making
 - **Image path:** `/img/training/eo-insurance-finance-decision-making.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/eo-insurance-finance-decision-making.webp" width="100%"><br><sub>Before: 800×450 · ratio 1.778 · 75 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_eo-insurance-finance-decision-making.webp" width="100%"><br><sub>Horizontal (h_eo-insurance-finance-decision-making.webp): 800×379 · ratio 2.111 · 94 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/eo-insurance-finance-decision-making.webp" width="100%"><br><sub>Before: 800×450 · ratio 1.778 · 75 KB</sub></td>
@@ -2018,14 +2018,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** eo-pre-post-fire-monitoring
 - **Image path:** `/img/training/eo-pre-post-fire-monitoring.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/eo-pre-post-fire-monitoring.webp" width="100%"><br><sub>Before: 924×555 · ratio 1.665 · 147 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_eo-pre-post-fire-monitoring.webp" width="100%"><br><sub>Horizontal (h_eo-pre-post-fire-monitoring.webp): 924×438 · ratio 2.110 · 199 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/eo-pre-post-fire-monitoring.webp" width="100%"><br><sub>Before: 924×555 · ratio 1.665 · 147 KB</sub></td>
@@ -2043,14 +2043,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** fundamentals-remote-sensing
 - **Image path:** `/img/training/fundamentals-remote-sensing.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/fundamentals-remote-sensing.webp" width="100%"><br><sub>Before: 800×450 · ratio 1.778 · 16 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_fundamentals-remote-sensing.webp" width="100%"><br><sub>Horizontal (h_fundamentals-remote-sensing.webp): 800×379 · ratio 2.111 · 30 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/fundamentals-remote-sensing.webp" width="100%"><br><sub>Before: 800×450 · ratio 1.778 · 16 KB</sub></td>
@@ -2068,14 +2068,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** introduction-to-sar
 - **Image path:** `/img/training/introduction-to-sar.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/introduction-to-sar.webp" width="100%"><br><sub>Before: 800×592 · ratio 1.351 · 141 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_introduction-to-sar.webp" width="100%"><br><sub>Horizontal (h_introduction-to-sar.webp): 800×379 · ratio 2.111 · 158 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/introduction-to-sar.webp" width="100%"><br><sub>Before: 800×592 · ratio 1.351 · 141 KB</sub></td>
@@ -2093,14 +2093,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** lifelines-wildfire-workflow
 - **Image path:** `/img/training/lifelines-wildfire-workflow.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/lifelines-wildfire-workflow.webp" width="100%"><br><sub>Before: 800×400 · ratio 2.000 · 46 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_lifelines-wildfire-workflow.webp" width="100%"><br><sub>Horizontal (h_lifelines-wildfire-workflow.webp): 800×379 · ratio 2.111 · 89 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/lifelines-wildfire-workflow.webp" width="100%"><br><sub>Before: 800×400 · ratio 2.000 · 46 KB</sub></td>
@@ -2118,14 +2118,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** monitoring-predicting-floods
 - **Image path:** `/img/training/monitoring-predicting-floods.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/monitoring-predicting-floods.webp" width="100%"><br><sub>Before: 487×539 · ratio 0.904 · 51 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_monitoring-predicting-floods.webp" width="100%"><br><sub>Horizontal (h_monitoring-predicting-floods.webp): 487×231 · ratio 2.108 · 39 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/monitoring-predicting-floods.webp" width="100%"><br><sub>Before: 487×539 · ratio 0.904 · 51 KB</sub></td>
@@ -2143,14 +2143,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** portal-101
 - **Image path:** `/img/training/portal-101.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/portal-101.webp" width="100%"><br><sub>Before: 1600×537 · ratio 2.980 · 168 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_portal-101.webp" width="100%"><br><sub>Horizontal (h_portal-101.webp): 1231×537 · ratio 2.292 · 152 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/portal-101.webp" width="100%"><br><sub>Before: 1600×537 · ratio 2.980 · 168 KB</sub></td>
@@ -2168,14 +2168,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** satellite-remote-sensing-urban-heat-islands
 - **Image path:** `/img/training/satellite-remote-sensing-urban-heat-islands.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/satellite-remote-sensing-urban-heat-islands.webp" width="100%"><br><sub>Before: 725×544 · ratio 1.333 · 134 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_satellite-remote-sensing-urban-heat-islands.webp" width="100%"><br><sub>Horizontal (h_satellite-remote-sensing-urban-heat-islands.webp): 725×344 · ratio 2.108 · 99 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/satellite-remote-sensing-urban-heat-islands.webp" width="100%"><br><sub>Before: 725×544 · ratio 1.333 · 134 KB</sub></td>
@@ -2193,14 +2193,14 @@ Originals are referenced from `public/img/`; cropped images are in the `cropped/
 - **Image ID:** sea-level-change-tools
 - **Image path:** `/img/training/sea-level-change-tools.webp`
 
-<h2>☐ Stakeholder will provide alternate horizontal image</h2>
+- [ ] **Stakeholder will provide alternate horizontal image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/sea-level-change-tools.webp" width="100%"><br><sub>Before: 485×473 · ratio 1.025 · 19 KB</sub></td>
 <td width="50%"><img src="cropped/img/training/h_sea-level-change-tools.webp" width="100%"><br><sub>Horizontal (h_sea-level-change-tools.webp): 485×230 · ratio 2.109 · 13 KB</sub></td>
 </tr></table>
 
-<h2>☐ Stakeholder will provide alternate vertical image</h2>
+- [ ] **Stakeholder will provide alternate vertical image**
 
 <table><tr>
 <td width="50%"><img src="../../../public/img/training/sea-level-change-tools.webp" width="100%"><br><sub>Before: 485×473 · ratio 1.025 · 19 KB</sub></td>
