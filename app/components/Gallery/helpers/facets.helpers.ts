@@ -1,6 +1,6 @@
 import { toTitleCase } from "@/app/site-config/content.helpers";
 import { EVENTS } from "@/app/site-config/event";
-import { isContentType, isTheme } from "@/app/site-config/typed.helpers";
+import { getTypedEntries, isContentType, isTheme } from "@/app/site-config/typed.helpers";
 import {
   type Category,
   CONTENT_CATEGORIES,
@@ -38,7 +38,7 @@ type FacetConfig = {
    * a single option cannot change results. Multi-value facets keep single
    * options: they can still exclude items with an empty taxonomy.
    */
-  hideWhenSingleOption?: boolean;
+  scalar?: boolean;
 };
 
 const FACETS: Record<keyof FacetSelection, FacetConfig> = {
@@ -68,7 +68,7 @@ const FACETS: Record<keyof FacetSelection, FacetConfig> = {
     title: "Content Type",
     options: Object.keys(CONTENT_TYPES),
     getItemValues: (item) => [item.contentType],
-    hideWhenSingleOption: true,
+    scalar: true,
   },
 };
 
@@ -80,7 +80,7 @@ export function getFacetLabel(value: string): string {
   return toTitleCase(value);
 }
 
-const FACET_KEYS = Object.keys(FACETS) as (keyof FacetSelection)[];
+const FACET_KEYS = getTypedEntries(FACETS).map(([key]) => key);
 
 export const FACET_PARAMS = FACET_KEYS.map((key) => FACETS[key].param);
 
@@ -165,35 +165,71 @@ export type FacetOptionGroup = {
   key: keyof FacetSelection;
   param: string;
   title: string;
-  options: { value: string; selected: boolean }[];
+  options: { value: string; selected: boolean; disabled: boolean }[];
 };
 
-export function listFacetOptions(
+/**
+ * For each facet value, check whether selecting it would return results,
+ * given the selections in all OTHER sections (AND across sections).
+ * Selections within the same section are ignored (OR within a section),
+ * so checking “flood” doesn't grey out “fire” next to it.
+ */
+function computeCrossFacetAvailability(
+  items: GalleryCardContent[],
   selection: FacetSelection,
-  availableFacets: FacetSelection,
+): Record<keyof FacetSelection, Set<string>> {
+  const result: Record<string, Set<string>> = {};
+  for (const key of FACET_KEYS) {
+    // Build a selection that ignores the current section's picks.
+    const crossFacets = { ...selection, [key]: [] } as FacetSelection;
+    // Pre-filter to items that match all OTHER sections.
+    const candidates = items.filter((item) => matchesFacets(item, crossFacets));
+    const present = new Set(candidates.flatMap((item) => FACETS[key].getItemValues(item)));
+    result[key] = present;
+  }
+  return result as Record<keyof FacetSelection, Set<string>>;
+}
+
+export function listFacetOptions(
+  items: GalleryCardContent[],
+  selection: FacetSelection,
 ): FacetOptionGroup[] {
+  const available = computeCrossFacetAvailability(items, selection);
   const groups = FACET_KEYS.map((key) =>
-    toOptionGroup(key, { selected: selection[key], available: availableFacets[key] }),
+    toOptionGroup(key, {
+      selected: selection[key],
+      available: available[key],
+      allValues: FACETS[key].options,
+    }),
   );
-  const hasEnoughOptions = (group: FacetOptionGroup) =>
-    group.options.length >= (FACETS[group.key].hideWhenSingleOption ? 2 : 1);
+  const hasEnoughOptions = (group: FacetOptionGroup) => {
+    if (FACETS[group.key].scalar) {
+      // A scalar facet with fewer than two available options can't change results.
+      const enabled = group.options.filter((o) => !o.disabled);
+      return enabled.length >= 2;
+    }
+    return group.options.length >= 1;
+  };
   return groups.filter(hasEnoughOptions);
 }
 
 type FacetValues = {
   selected: readonly string[];
-  available: readonly string[];
+  available: ReadonlySet<string>;
+  allValues: readonly string[];
 };
 
 function toOptionGroup(
   key: keyof FacetSelection,
-  { selected, available }: FacetValues,
+  { selected, available, allValues }: FacetValues,
 ): FacetOptionGroup {
-  const { param, title, options: allValues } = FACETS[key];
+  const { param, title } = FACETS[key];
   const isSelected = (value: string) => selected.includes(value);
-  // A selected value absent from the data stays listed so it can be unchecked.
-  const isOffered = (value: string) => available.includes(value) || isSelected(value);
-  const offered = allValues.filter(isOffered);
-  const options = offered.map((value) => ({ value, selected: isSelected(value) }));
+  const isAvailable = (value: string) => available.has(value) || isSelected(value);
+  const options = allValues.map((value) => ({
+    value,
+    selected: isSelected(value),
+    disabled: !isAvailable(value),
+  }));
   return { key, param, title, options };
 }
