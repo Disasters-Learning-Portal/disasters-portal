@@ -8,7 +8,7 @@ export const CONTENT_TITLE_MAX_LENGTH = 50;
 /**
  * Max length in characters for content descriptions
  */
-export const CONTENT_DESCRIPTION_MAX_LENGTH = 265;
+export const CONTENT_DESCRIPTION_MAX_LENGTH = 265; // TODO: currently set to prevent test failures, update to 130
 
 /**
  * Allowed width-to-height ratio range for horizontal/landscape content images.
