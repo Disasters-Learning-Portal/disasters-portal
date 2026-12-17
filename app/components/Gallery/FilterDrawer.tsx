@@ -2,6 +2,7 @@
 
 import { Accordion, Checkbox, Drawer, Link, Select } from "@teamimpact/veda-ui-blocks";
 import { useEffect, useState } from "react";
+import type { GalleryCardContent } from "@/app/site-config/types";
 import {
   EMPTY_FACETS,
   type FacetSelection,
@@ -16,8 +17,8 @@ type FilterDrawerProps = {
   onClose: () => void;
   /** The committed selection, from the URL. */
   appliedFacets: FacetSelection;
-  /** Facet values present in the data; sections only offer these. */
-  availableFacets: FacetSelection;
+  /** All gallery items, used to compute which options would return results. */
+  items: GalleryCardContent[];
   onApply: (facets: FacetSelection) => void;
 };
 
@@ -30,7 +31,7 @@ export function FilterDrawer({
   isOpen,
   onClose,
   appliedFacets,
-  availableFacets,
+  items,
   onApply,
 }: FilterDrawerProps) {
   const [draft, setDraft] = useState(EMPTY_FACETS);
@@ -72,7 +73,7 @@ export function FilterDrawer({
       <Accordion
         titleAs="h3"
         data-allow-multiple
-        items={listFacetOptions(draft, availableFacets).map((group) => {
+        items={listFacetOptions(items, draft).map((group) => {
           const sectionId = `filter-${group.param}`;
           return {
             id: sectionId,
@@ -89,6 +90,7 @@ export function FilterDrawer({
                     ...group.options.map((option) => ({
                       label: getFacetLabel(option.value),
                       value: option.value,
+                      disabled: option.disabled,
                     })),
                   ]}
                   selectProps={{
@@ -107,6 +109,7 @@ export function FilterDrawer({
                     value={option.value}
                     inputProps={{
                       checked: option.selected,
+                      disabled: option.disabled,
                       onChange: () => setDraft(toggleFacetValue(draft, group.key, option.value)),
                     }}
                   />

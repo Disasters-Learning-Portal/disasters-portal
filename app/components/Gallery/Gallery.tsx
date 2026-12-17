@@ -39,7 +39,6 @@ function GalleryInner({ items }: GalleryProps) {
     setQuery,
     facets,
     setFacets,
-    availableFacets,
     appliedFilters,
     clearAllFilters,
   } = useGallery(items);
@@ -70,7 +69,7 @@ function GalleryInner({ items }: GalleryProps) {
         isOpen={isFilterOpen}
         onClose={() => setIsFilterOpen(false)}
         appliedFacets={facets}
-        availableFacets={availableFacets}
+        items={items}
         onApply={setFacets}
       />
       <div className="grid-row grid-gap">

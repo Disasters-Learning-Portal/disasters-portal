@@ -4,11 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import { withBasePath } from "@/app/site-config/env.helpers";
 import type { GalleryCardContent } from "@/app/site-config/types";
-import {
-  collectAvailableFacets,
-  EMPTY_FACETS,
-  type FacetSelection,
-} from "./helpers/facets.helpers";
+import { EMPTY_FACETS, type FacetSelection } from "./helpers/facets.helpers";
 import {
   type AppliedFilter,
   applyFilters,
@@ -41,8 +37,6 @@ export type UseGalleryResult = {
   facets: FacetSelection;
   /** Writes the facet selection to the URL and resets paging. */
   setFacets: (facets: FacetSelection) => void;
-  /** Facet values present in the data; the filter UI only offers these. */
-  availableFacets: FacetSelection;
   /** Pills for the applied query and facet values, in display order. */
   appliedFilters: AppliedFilter[];
   /** Clears the query and every facet in one URL write. */
@@ -87,7 +81,6 @@ export function useGallery(items: GalleryCardContent[]): UseGalleryResult {
     setQuery: (query) => setFilters({ ...filters, query: query.trim() }),
     facets: filters.facets,
     setFacets: (facets) => setFilters({ ...filters, facets }),
-    availableFacets: collectAvailableFacets(items),
     appliedFilters: buildAppliedFilters(filters, setFilters),
     clearAllFilters: () => setFilters({ query: "", facets: EMPTY_FACETS }),
   };

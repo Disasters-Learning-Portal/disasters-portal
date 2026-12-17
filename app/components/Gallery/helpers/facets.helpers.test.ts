@@ -210,67 +210,66 @@ describe("listSelectedFacetValues", () => {
 });
 
 describe("listFacetOptions", () => {
-  it("offers available values and marks the selected ones", () => {
-    const available = {
-      themes: ["prepare" as const, "respond" as const],
-      hazards: [],
-      events: [],
-      contentTypes: [],
-    };
+  it("offers all registry values, disabling ones with no results", () => {
     const selection = { ...EMPTY_FACETS, themes: ["respond" as const] };
-    expect(listFacetOptions(selection, available)).toStrictEqual([
-      {
-        key: "themes",
-        param: "theme",
-        title: "Need",
-        options: [
-          { value: "prepare", selected: false },
-          { value: "respond", selected: true },
-        ],
-      },
-    ]);
+    const groups = listFacetOptions([floodNews, fireData], selection);
+    const themes = groups.find((g) => g.key === "themes")!;
+    // Both prepare and respond appear in the data (fireData has prepare, floodNews has respond)
+    // and are offered; recover is in fireData too. All theme registry values are listed.
+    const offered = themes.options.filter((o) => !o.disabled).map((o) => o.value);
+    expect(offered).toContain("prepare");
+    expect(offered).toContain("respond");
+    expect(offered).toContain("recover");
+    // respond is selected
+    expect(themes.options.find((o) => o.value === "respond")!.selected).toBe(true);
   });
 
-  it("keeps a selected value that is no longer available", () => {
+  it("keeps a selected value enabled so the user can uncheck it", () => {
     const selection = { ...EMPTY_FACETS, hazards: ["fire" as const] };
-    expect(listFacetOptions(selection, EMPTY_FACETS)).toStrictEqual([
-      {
-        key: "hazards",
-        param: "hazard",
-        title: "Hazard",
-        options: [{ value: "fire", selected: true }],
-      },
-    ]);
+    // No items have "fire" — it would return no results — but it stays enabled
+    // so the user can deselect it.
+    const groups = listFacetOptions([floodNews], selection);
+    const hazards = groups.find((g) => g.key === "hazards")!;
+    const fire = hazards.options.find((o) => o.value === "fire")!;
+    expect(fire.selected).toBe(true);
+    expect(fire.disabled).toBe(false);
   });
 
-  it("hides the content type facet with one option but keeps other single-option facets", () => {
-    const available = {
-      ...EMPTY_FACETS,
-      hazards: ["fire" as const],
-      contentTypes: ["news" as const],
-    };
-    expect(listFacetOptions(EMPTY_FACETS, available)).toStrictEqual([
-      {
-        key: "hazards",
-        param: "hazard",
-        title: "Hazard",
-        options: [{ value: "fire", selected: false }],
-      },
-    ]);
+  it("hides the content type facet with only one option in the registry", () => {
+    // With a single content type in the data, the facet is hidden (scalar).
+    const groups = listFacetOptions([floodNews], EMPTY_FACETS);
+    expect(groups.find((g) => g.key === "contentTypes")).toBeUndefined();
   });
 
   it("shows the content type facet when two or more types are available", () => {
-    const available = { ...EMPTY_FACETS, contentTypes: ["data" as const, "news" as const] };
-    expect(listFacetOptions(EMPTY_FACETS, available)).toStrictEqual([
-      {
-        key: "contentTypes",
-        param: "type",
-        title: "Content Type",
-        options: [
-          { value: "data", selected: false },
-          { value: "news", selected: false },
-        ],
-      },
-    ]);
+    const groups = listFacetOptions([floodNews, fireData], EMPTY_FACETS);
+    const ct = groups.find((g) => g.key === "contentTypes")!;
+    expect(ct.options.map((o) => o.value)).toContain("data");
+    expect(ct.options.map((o) => o.value)).toContain("news");
+  });
+
+  it("disables options that would return no results given other facet selections", () => {
+    // Selecting hazard=flood means only floodNews matches. fireData is excluded.
+    // In the themes section, fireData contributed "prepare" and "recover".
+    // With flood selected, only floodNews (respond) remains, so prepare/recover
+    // should be disabled in the themes section.
+    const selection = { ...EMPTY_FACETS, hazards: ["flood" as const] };
+    const groups = listFacetOptions([floodNews, fireData], selection);
+    const themes = groups.find((g) => g.key === "themes")!;
+    // floodNews has theme "respond", so it stays enabled
+    expect(themes.options.find((o) => o.value === "respond")!.disabled).toBe(false);
+    // fireData had "prepare" and "recover" — now disabled because fireData
+    // doesn't match hazard=flood
+    expect(themes.options.find((o) => o.value === "prepare")!.disabled).toBe(true);
+    expect(themes.options.find((o) => o.value === "recover")!.disabled).toBe(true);
+  });
+
+  it("does not disable sibling options within the same section", () => {
+    // Selecting hazard=flood should NOT disable hazard=fire, because within
+    // the hazards section selections are OR — adding fire widens results.
+    const selection = { ...EMPTY_FACETS, hazards: ["flood" as const] };
+    const groups = listFacetOptions([floodNews, fireData], selection);
+    const hazards = groups.find((g) => g.key === "hazards")!;
+    expect(hazards.options.find((o) => o.value === "fire")!.disabled).toBe(false);
   });
 });
