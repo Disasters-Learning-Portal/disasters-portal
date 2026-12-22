@@ -1,9 +1,10 @@
 import { createElement } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppImage } from "@/app/components/AppImage";
 import { AppLink } from "@/app/components/AppLink";
 import type { EventContent } from "@/app/site-config/types";
 import {
+  isEventActive,
   transformEventToCardSimpleMiniProps,
   transformEventToPageMastHeadProps,
   transformEventToPageSidebarDetails,
@@ -22,7 +23,7 @@ const requiredOnlyEvent: EventContent = {
   themes: ["respond"],
   categories: ["flood"],
   dateUpdated: "2025-07-10",
-  startDate: "2025-07-04",
+  activationStartDate: "2025-07-04",
   region: "Texas, USA",
 };
 
@@ -39,6 +40,47 @@ const fullEvent: EventContent = {
   body: [{ type: "note", text: "Body" }],
   relatedContent: ["related-story"],
 };
+
+describe("isEventActive", () => {
+  const activationStartDate = "2026-12-10";
+  const event = { activationStartDate, activationEndDate: "2026-12-11" } as const;
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("is inactive the day before the activation start date", () => {
+    vi.setSystemTime("2026-12-09T12:00:00Z");
+    expect(isEventActive(event)).toBe(false);
+  });
+
+  it("is active on the activation start date", () => {
+    vi.setSystemTime("2026-12-10T12:00:00Z");
+    expect(isEventActive(event)).toBe(true);
+  });
+
+  it("is active on the activation end date", () => {
+    vi.setSystemTime("2026-12-11T12:00:00Z");
+    expect(isEventActive(event)).toBe(true);
+  });
+
+  it("is inactive the day after the activation end date", () => {
+    vi.setSystemTime("2026-12-12T12:00:00Z");
+    expect(isEventActive(event)).toBe(false);
+  });
+
+  it("is active when there is no activation end date", () => {
+    vi.setSystemTime("2027-12-11T12:00:00Z");
+    expect(isEventActive({ activationStartDate })).toBe(true);
+  });
+
+  it("changes day at midnight Eastern time, not UTC", () => {
+    vi.setSystemTime("2026-12-12T04:59:59Z");
+    expect(isEventActive(event)).toBe(true);
+    vi.setSystemTime("2026-12-12T05:00:00Z");
+    expect(isEventActive(event)).toBe(false);
+  });
+});
 
 describe("transformEventToCardSimpleMiniProps", () => {
   const cardImageProps = { fill: true, sizes: "(max-width: 1400px) 100vw, 1400px" };
@@ -109,7 +151,7 @@ describe("transformEventToPageMastHeadProps", () => {
 });
 
 describe("transformEventToPageSidebarDetails", () => {
-  it("lists the region and the formatted start date", () => {
+  it("lists the region and the start date", () => {
     expect(transformEventToPageSidebarDetails(fullEvent)).toStrictEqual([
       { label: "Region", content: "Texas, USA" },
       { label: "Start Date", content: "July 4, 2025" },

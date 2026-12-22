@@ -26,3 +26,9 @@ export const VERTICAL_IMAGE_RATIO_RANGE = { min: 0.9, max: 2.55 }; // TODO: curr
  */
 export const PLACEHOLDER_HORIZONTAL_SRC = "/img/placeholder/template-horizontal.webp";
 export const PLACEHOLDER_VERTICAL_SRC = "/img/placeholder/template-vertical.webp";
+
+/**
+ * Timezone that decides which day "today" is for content dates, per the NASA Stylebook Eastern default.
+ * Changing it shifts every content date, see docs/adr/0001-content-dates.md.
+ */
+export const CONTENT_TIMEZONE = "America/New_York";
