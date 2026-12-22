@@ -22,7 +22,7 @@ sequenceDiagram
         Leads-->>Leads: Create GitHub Event Activation Ticket
             note over Leads: < 1 business day
         rect rgb(220, 235, 250)
-            Portal-->>Portal: Create and publish live Event Page <br/> w/ Homepage Activation Banner
+            Portal-->>Portal: Create and publish live Event Page <br/> w/ site alert behavior determined by activation START and END dates that are set
             note over Portal: M-F (<1 hr)
         end
     end
@@ -64,8 +64,10 @@ sequenceDiagram
         note over DRCS, Plugins: Phase 3: Event De-activation
         DRCS->>Disasters: Notify of Event De-activation
         Disasters->>Leads: Alert ODSI subteams & collect AAR feedback
-        Leads->>Portal: Request Activation Banner removal
-        Portal-->>Portal: Remove Activation Banner associated with Event
+        Leads->>Portal: Request the activation end date, if not set yet
+        Portal-->>Portal: Set activationEndDate if/when known
         note over Portal: M-F (<1 hr)
     end
 ```
+
+Event page fields, including the activation dates, are in the [`EventContent` spec](content-specs/event.md).

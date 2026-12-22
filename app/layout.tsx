@@ -2,7 +2,7 @@ import { Footer } from "@teamimpact/veda-ui-blocks";
 import type { Metadata } from "next";
 import "@teamimpact/veda-ui-blocks/hds.css";
 
-import { AppLink, HeaderWithCurrentPath } from "@/app/components";
+import { AppLink, EventSiteAlerts, HeaderWithCurrentPath } from "@/app/components";
 import { withBasePath } from "@/app/site-config/env.helpers";
 import { MOCK_FOOTER_PROPS } from "@/app/site-config/footer";
 
@@ -30,9 +30,11 @@ export default function RootLayout({
         className="minh-viewport"
         style={{
           display: "grid",
-          gridTemplateRows: "auto auto 1fr auto" /* banner, header, main, footer */,
+          gridTemplateRows:
+            "auto auto auto 1fr auto" /* banner, event site alerts, header, main, footer */,
         }}
       >
+        <EventSiteAlerts />
         <HeaderWithCurrentPath />
         <main>{children}</main>
         <Footer {...MOCK_FOOTER_PROPS} linksAs={AppLink} />

@@ -23,7 +23,7 @@ These can be found in the documented specifications for [`EventContent`](https:/
 
 - Example [EGIS Data Gallery Page URL](https://gis.earthdata.nasa.gov/portal/home/group.html?id=15f22eae89184fb38eaa2118b957bfe9)
 - Possible [`DATA` layers](https://github.com/Disasters-Learning-Portal/disasters-portal/blob/main/app/site-config/data/index.ts)
-- Image URLs should be relative, like `/img/event/template-hero.webp`
+- Image URLs should be relative, like `/img/placeholder/template-horizontal.webp`
 
 ## Tasks per Team
 
@@ -32,6 +32,7 @@ These can be found in the documented specifications for [`EventContent`](https:/
 - [ ] [Data Services] Ingest the data and notify Plugins team when available.
 - [ ] [Plugins] Update the Visualization Tool as needed.
 - [ ] [Leads] Review that the event and associated data are accessible and functioning as expected.
+- [ ] [Leads] Set the event's `activationEndDate` when the response ends, or at activation if the end is already planned, and bump `dateUpdated`. The site alert hides after that day.
 
 ## Acceptance Criteria
 
