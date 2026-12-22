@@ -38,7 +38,9 @@ export default function RecoverPage() {
 
   return (
     <>
-      <PageMasthead {...makeCardMastHeadProps({ subtitle, theme, image: horizontalImage })} />
+      <PageMasthead
+        {...makeCardMastHeadProps({ subtitle, title: theme, image: horizontalImage })}
+      />
       <SectionCardSimple
         sectionHeading={
           <SectionHeading

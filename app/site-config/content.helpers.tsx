@@ -19,6 +19,7 @@ import {
   type IterableItemWithId,
   type Theme,
 } from "@/app/site-config/types";
+import { validateDateString } from "./content.validators";
 import { isImage, isInternalContent, pickKeys } from "./typed.helpers";
 
 // Takes in prop object with `children`, and rekeys as `label` for components with nested component props.
@@ -88,7 +89,7 @@ export type CardMastheadPropsArgs = Omit<
   "title" | "image" | "colorMode" | "isMastHead" | "tag" | "callToActionSecondary"
 > & {
   image: Image | CardProps["image"];
-  title?: string;
+  title: string;
   theme?: Theme;
   datePublished?: DateString;
   dateUpdated?: DateString;
@@ -98,6 +99,7 @@ export const makeCardMastHeadProps = ({
   image,
   title,
   subtitle,
+  description,
   theme,
   datePublished,
   dateUpdated,
@@ -110,7 +112,7 @@ export const makeCardMastHeadProps = ({
     ? makeDateTagProps("Published", datePublished)
     : dateUpdated && makeDateTagProps("Updated", dateUpdated),
   title: title ?? (theme ? CONTENT_THEMES[theme].label : undefined),
-  description: subtitle,
+  description: subtitle ?? description,
   callToAction: callToAction && {
     ...callToAction,
     variant: "button",
@@ -329,6 +331,7 @@ export const makeCardSimpleProps = ({
  * Formatted in UTC so the day never shifts.
  */
 export const toNASAStyleDate = (date: DateString) => {
+  validateDateString(date);
   const d = new Date(date);
   const months = [
     "Jan.",
